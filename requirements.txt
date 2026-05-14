@@ -1,0 +1,7 @@
+# BIPQ Multi-Agent Interview System — Dependencies
+# Install with: pip install -r requirements.txt
+
+langgraph>=0.2.0
+langchain>=0.3.0
+langchain-core>=0.3.0
+langchain-ollama>=0.2.0   # Ollama adapter for LangChain
