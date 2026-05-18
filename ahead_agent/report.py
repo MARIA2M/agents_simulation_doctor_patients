@@ -4,18 +4,24 @@
 # the full conversation transcript to JSON.
 # ─────────────────────────────────────────────
 
+import dataclasses
 import json
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 from .config import BIPQ_QUESTIONS, CONFIG
 
 
-def print_report(scores: Dict[str, Any]) -> None:
+def print_report(
+    scores: Dict[str, Any],
+    causes_score: Optional[Any] = None,
+    ground_truth: Optional[Dict[str, Any]] = None,
+) -> None:
     """Print a visual BIPQ score summary to stdout."""
+    pid = ground_truth.get("patient_id", "unknown") if ground_truth else "unknown"
     print("\n")
     print("═" * 62)
     print("   BRIEF ILLNESS PERCEPTION QUESTIONNAIRE — RESULTS")
-    print(f"   Disease: {CONFIG['disease']}   |   Personality: {CONFIG['personality']}")
+    print(f"   Patient: {pid}")
     print("═" * 62)
 
     for q in BIPQ_QUESTIONS:
@@ -34,19 +40,34 @@ def print_report(scores: Dict[str, Any]) -> None:
             score_int = int(val) if isinstance(val, (int, float)) else 0
             bar = "█" * score_int + "░" * (10 - score_int)
             print(f"\n  {label:<22}  {bar}  {val}/10")
-            print(f"  {'':22}  0 = {q['low'][:30]}")
+            if q["low"]:
+                print(f"  {'':22}  0 = {q['low'][:30]}")
+
+    if causes_score is not None:
+        print(f"\n  Category diversity : {causes_score.category_diversity:.1%}")
+        if causes_score.coverage_score is not None:
+            print(f"  Coverage score     : {causes_score.coverage_score:.1%}")
+        if causes_score.mean_similarity is not None:
+            print(f"  Mean similarity    : {causes_score.mean_similarity:.3f}")
 
     print("\n" + "═" * 62)
 
 
-def save_transcript(conversation: List[Dict], scores: Dict[str, Any], path: str = "") -> None:
+def save_transcript(
+    conversation: List[Dict],
+    scores: Dict[str, Any],
+    causes_score: Optional[Any] = None,
+    ground_truth: Optional[Dict[str, Any]] = None,
+    path: str = "transcripts/transcript.json",
+) -> None:
     """Persist the full conversation and extracted scores to a JSON file."""
-    if not path:
-        path = f"transcripts/transcript_{CONFIG['personality']}.json"
     payload = {
         "config": CONFIG,
+        "patient_id": ground_truth.get("patient_id") if ground_truth else None,
         "conversation": conversation,
         "scores": scores,
+        "causes_score": dataclasses.asdict(causes_score) if causes_score else None,
+        "ground_truth": ground_truth,
     }
     with open(path, "w") as f:
         json.dump(payload, f, indent=2)

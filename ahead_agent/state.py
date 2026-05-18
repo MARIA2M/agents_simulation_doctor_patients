@@ -3,7 +3,7 @@
 # LangGraph shared state definition.
 # ─────────────────────────────────────────────
 
-from typing import Any, Dict, List, TypedDict
+from typing import Any, Dict, List, Optional, TypedDict
 
 
 class State(TypedDict):
@@ -12,3 +12,5 @@ class State(TypedDict):
     conversation: List[Dict]    # full log: [{"role": "doctor"|"patient", "content": "..."}]
     current_exchange: List[str] # patient responses for the current question only
     scores: Dict[str, Any]      # {question_id: int score OR list of causes}
+    ground_truth: Optional[Dict[str, Any]]  # full patient JSON profile
+    causes_score: Optional[Any]             # CausesScore from causes/scorer.py

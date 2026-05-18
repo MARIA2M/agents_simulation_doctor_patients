@@ -24,6 +24,8 @@ def main() -> None:
         "conversation": [],
         "current_exchange": [],
         "scores": {},
+        "ground_truth": None,
+        "causes_score": None,
     }
 
     app = build_graph()

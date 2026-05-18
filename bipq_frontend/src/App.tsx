@@ -1,106 +1,99 @@
 import { useState } from "react";
-import { callDoctor, callPatient, callScorer } from "../runner/api";
-import {
-  BIPQ_QUESTIONS,
-  MAX_FOLLOW_UPS,
-  PERSONALITIES,
-  SHORT_RESPONSE_THRESHOLD,
-} from "../runner/config";
+import { callDoctor, callPatient, callScorer, evaluateScores, saveTranscript } from "../runner/api";
+import { BIPQ_QUESTIONS, MAX_FOLLOW_UPS, SHORT_RESPONSE_THRESHOLD } from "../runner/config";
 import SetupScreen from "../runner/components/SetupScreen";
 import InterviewScreen from "../runner/components/InterviewScreen";
 import ReportScreen from "../runner/components/ReportScreen";
-import type { Disease, Message, PersonalityKey, Phase, Scores, Turn } from "../runner/types";
+import type {
+  Message, PatientProfile, Phase, Scores, Turn, CausesScore,
+} from "../runner/types";
+import type { EvaluationReport } from "../runner/api";
 
 export default function App() {
-  // ── Setup selections ──────────────────────────────────────────────────────
-  const [disease, setDisease] = useState<Disease>("HIV");
-  const [personality, setPersonality] = useState<PersonalityKey>("anxious");
-
-  // ── Conversation state ────────────────────────────────────────────────────
   const [phase, setPhase] = useState<Phase>("setup");
+  const [profile, setProfile] = useState<PatientProfile | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
   const [scores, setScores] = useState<Scores>({});
+  const [causesScore, setCausesScore] = useState<CausesScore | null>(null);
+  const [evalReport, setEvalReport] = useState<EvaluationReport | null>(null);
   const [qIndex, setQIndex] = useState(0);
   const [currentTurn, setCurrentTurn] = useState<Turn>(null);
   const [error, setError] = useState<string | null>(null);
+  const [saveEnabled, setSaveEnabled] = useState(true);
 
-  // ── Conversation runner ───────────────────────────────────────────────────
-  // Fully recursive async function — all state is passed as parameters
-  // so there are no stale closure issues.
+  const disease = profile
+    ? (profile.disease_profile.diagnosis.includes("HIV") ? "HIV" : "CLL")
+    : "HIV";
 
   const runConversation = async (
-    qi: number,
-    followUps: number,
-    msgs: Message[],
-    exchange: string[],
-    sc: Scores,
-    dis: Disease,
-    pers: PersonalityKey
-  ): Promise<Scores> => {
-    if (qi >= BIPQ_QUESTIONS.length) return sc;
-
+    qi: number, followUps: number,
+    msgs: Message[], exchange: string[],
+    sc: Scores, prof: PatientProfile
+  ): Promise<{ scores: Scores; messages: Message[] }> => {
+    if (qi >= BIPQ_QUESTIONS.length) return { scores: sc, messages: msgs };
     setQIndex(qi);
 
-    // Doctor asks
     setCurrentTurn("doctor");
-    const doctorMsg = await callDoctor(qi, followUps > 0, dis);
-    const m1: Message[] = [...msgs, { role: "doctor", content: doctorMsg }];
+    const dm = await callDoctor(qi, followUps > 0, disease);
+    const m1: Message[] = [...msgs, { role: "doctor", content: dm }];
     setMessages([...m1]);
 
-    // Patient responds
     setCurrentTurn("patient");
-    const patientMsg = await callPatient(m1, dis, PERSONALITIES[pers].prompt);
-    const m2: Message[] = [...m1, { role: "patient", content: patientMsg }];
-    const ex2 = [...exchange, patientMsg];
+    const pm = await callPatient(m1, disease, "", prof as unknown as Record<string, unknown>);
+    const m2: Message[] = [...m1, { role: "patient", content: pm }];
+    const ex2 = [...exchange, pm];
     setMessages([...m2]);
 
-    // Trigger a follow-up if the response is too short and budget allows
-    const tooShort = patientMsg.split(" ").length < SHORT_RESPONSE_THRESHOLD;
+    const tooShort = pm.split(" ").length < SHORT_RESPONSE_THRESHOLD;
     if (tooShort && followUps < MAX_FOLLOW_UPS) {
-      return runConversation(qi, followUps + 1, m2, ex2, sc, dis, pers);
+      return runConversation(qi, followUps + 1, m2, ex2, sc, prof);
     }
 
-    // Extract score
     setCurrentTurn("scoring");
-    const result = await callScorer(qi, ex2);
+    const gtCauses = prof.belief_profile.b_ipq["causes"] as string[] | undefined;
+    const result = await callScorer(qi, ex2, gtCauses);
     const sc2: Scores = { ...sc, [result.id]: result.value };
+    if (result.causesAnalysis) setCausesScore(result.causesAnalysis);
     setScores({ ...sc2 });
 
-    // Advance to next question
-    return runConversation(qi + 1, 0, m2, [], sc2, dis, pers);
+    return runConversation(qi + 1, 0, m2, [], sc2, prof);
   };
 
-  // ── Handlers ──────────────────────────────────────────────────────────────
-
-  const saveTranscript = (msgs: Message[], sc: Scores, dis: Disease, pers: PersonalityKey) => {
-    const payload = {
-      config: { disease: dis, personality: pers, model: "llama3.2" },
-      conversation: msgs,
-      scores: sc,
-    };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `transcript_${pers}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-
-  const handleStart = async () => {
+  const handleStart = async (selectedProfile: PatientProfile) => {
+    setProfile(selectedProfile);
     setPhase("running");
     setMessages([]);
     setScores({});
+    setCausesScore(null);
+    setEvalReport(null);
     setQIndex(0);
-    setCurrentTurn(null);
     setError(null);
 
     try {
-      const finalScores = await runConversation(0, 0, [], [], {}, disease, personality);
+      const { scores: finalScores, messages: finalMessages } = await runConversation(0, 0, [], [], {}, selectedProfile);
+
+      // Run evaluation against ground truth
+      const gtBipq = selectedProfile.belief_profile.b_ipq as Record<string, number>;
+      const inferredNumeric = Object.fromEntries(
+        Object.entries(finalScores).filter(([, v]) => typeof v === "number")
+      ) as Record<string, number>;
+      const report = await evaluateScores({ belief_profile: { b_ipq: gtBipq } }, inferredNumeric);
+      setEvalReport(report);
+
+      if (saveEnabled) {
+        await saveTranscript(
+          selectedProfile.patient_id,
+          finalMessages,
+          finalScores as Record<string, unknown>,
+          causesScore ? (causesScore as unknown as Record<string, unknown>) : null,
+          selectedProfile as unknown as Record<string, unknown>,
+          report as unknown as Record<string, unknown>,
+        );
+      }
+
       setPhase("complete");
-      saveTranscript(messages, finalScores, disease, personality);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "An unexpected error occurred.");
+      setError(e instanceof Error ? e.message : "An error occurred.");
       setPhase("setup");
     } finally {
       setCurrentTurn(null);
@@ -111,30 +104,26 @@ export default function App() {
     setPhase("setup");
     setMessages([]);
     setScores({});
+    setCausesScore(null);
+    setEvalReport(null);
     setError(null);
   };
-
-  // ── Render ────────────────────────────────────────────────────────────────
 
   return (
     <div className="app-root">
       {error && (
         <div className="error-banner">
-          <span>Error: {error}</span>
+          <span>{error}</span>
           <button onClick={() => setError(null)}>Dismiss</button>
         </div>
       )}
-
       {phase === "setup" && (
         <SetupScreen
-          disease={disease}
-          setDisease={setDisease}
-          personality={personality}
-          setPersonality={setPersonality}
           onStart={handleStart}
+          saveEnabled={saveEnabled}
+          onToggleSave={() => setSaveEnabled((v) => !v)}
         />
       )}
-
       {phase === "running" && (
         <InterviewScreen
           messages={messages}
@@ -143,14 +132,14 @@ export default function App() {
           scores={scores}
         />
       )}
-
-      {phase === "complete" && (
+      {phase === "complete" && profile && (
         <ReportScreen
           scores={scores}
+          causesScore={causesScore}
+          evalReport={evalReport}
+          patientId={profile.patient_id}
           disease={disease}
-          personality={personality}
           onRestart={handleRestart}
-          onSave={() => saveTranscript(messages, scores, disease, personality)}
         />
       )}
     </div>

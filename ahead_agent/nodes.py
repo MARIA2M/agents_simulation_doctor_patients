@@ -6,10 +6,11 @@
 
 import json
 import re
+from typing import List, Optional
 
 from langchain_core.messages import HumanMessage, SystemMessage
 
-from .config import BIPQ_QUESTIONS, CONFIG, PERSONALITIES
+from .config import BIPQ_QUESTIONS, CONFIG, OLLAMA_URL
 from .llm import get_chat_llm, get_scorer_llm
 from .state import State
 
@@ -33,7 +34,7 @@ def doctor_node(state: State) -> State:
     else:
         instruction = (
             f'Ask the patient about: "{q["text"]}". '
-            "Phrase it naturally and empathetically. Do NOT mention a numeric scale. "
+            "Phrase it naturally and empathetically. Do NOT repeat the question verbatim. Do NOT mention a numeric scale. "
             "One or two sentences only."
         )
 
@@ -56,14 +57,21 @@ def doctor_node(state: State) -> State:
 # ── Patient ──────────────────────────────────
 
 def patient_node(state: State) -> State:
-    """Respond to the doctor's last message, staying in character."""
-    personality = PERSONALITIES.get(CONFIG["personality"], PERSONALITIES["anxious"])
+    """
+    Respond to the doctor's last message using the patient profile loaded from
+    the JSON file.  The profile's B-IPQ scores are translated into behavioural
+    descriptors by build_patient_prompt(), so the patient's speech directly
+    reflects the ground-truth values.
+    """
+    ground_truth = state.get("ground_truth")
+    if not ground_truth:
+        raise ValueError(
+            "No patient profile found in state. "
+            "Run with: python main.py --patient patients/HIV-001.json"
+        )
 
-    system = SystemMessage(content=(
-        f"You are a patient with {CONFIG['disease']}. {personality}\n"
-        "Respond to your doctor naturally in 2–4 sentences. "
-        "Never mention numbers or rating scales. Speak as a real patient would."
-    ))
+    from .patient_profile import build_patient_prompt
+    system = SystemMessage(content=build_patient_prompt(ground_truth))
 
     # Build full conversation so the patient stays contextually coherent
     messages = [system]
@@ -122,9 +130,27 @@ def scorer_node(state: State) -> State:
     raw = re.sub(r"```(?:json)?|```", "", raw).strip()  # strip accidental fences
 
     scores = dict(state["scores"])
+    causes_score = state.get("causes_score")
+
     try:
         result = json.loads(raw)
-        scores[q["id"]] = result.get("causes", []) if q["is_causes"] else int(result.get("score", 5))
+        if q["is_causes"]:
+            raw_causes = result.get("causes", [])
+            scores[q["id"]] = raw_causes
+
+            # Run causes scoring (categorical + optional semantic similarity)
+            gt_causes: list[str] | None = None
+            gt = state.get("ground_truth")
+            if gt:
+                gt_causes = gt.get("belief_profile", {}).get("b_ipq", {}).get("causes")
+
+            from .causes import score_causes
+            try:
+                causes_score = score_causes(raw_causes, gt_causes)
+            except Exception as exc:
+                print(f"  ⚠ Causes scoring failed: {exc}")
+        else:
+            scores[q["id"]] = int(result.get("score", 5))
     except (json.JSONDecodeError, ValueError):
         if not q["is_causes"]:
             found = re.findall(r"\b(10|[0-9])\b", raw)
@@ -135,6 +161,7 @@ def scorer_node(state: State) -> State:
     return {
         **state,
         "scores": scores,
+        "causes_score": causes_score,
         "q_index": state["q_index"] + 1,
         "follow_up_count": 0,
         "current_exchange": [],

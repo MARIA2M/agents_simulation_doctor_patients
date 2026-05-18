@@ -31,10 +31,6 @@
   --neutral-bg:     rgba(120, 150, 184, 0.08);
   --neutral-border: rgba(120, 150, 184, 0.25);
 
-  --depressed:        #8b8ec7;
-  --depressed-bg:     rgba(139, 142, 199, 0.12);
-  --depressed-border: rgba(139, 142, 199, 0.4);
-
   --doctor-bg:      rgba(18, 197, 217, 0.07);
   --doctor-border:  rgba(18, 197, 217, 0.25);
   --doctor-text:    #a5e8f0;
@@ -97,9 +93,9 @@ button { font-family: var(--font-body); cursor: pointer; }
 
 /* ── Setup screen ──────────────────────────────────────────────────────────── */
 
-.setup { max-width: 680px; margin: 0 auto; }
+.setup { max-width: 680px; }
 
-.setup__header { margin-bottom: 2.5rem; text-align: center; }
+.setup__header { margin-bottom: 2.5rem; }
 
 .setup__title {
   font-family: var(--font-display);
@@ -114,7 +110,6 @@ button { font-family: var(--font-body); cursor: pointer; }
   color: var(--text-2);
   line-height: 1.7;
   max-width: 560px;
-  margin: 0 auto;
 }
 
 .setup__section { margin-bottom: 2rem; }
@@ -126,7 +121,6 @@ button { font-family: var(--font-body); cursor: pointer; }
   text-transform: uppercase;
   color: var(--text-3);
   margin-bottom: 10px;
-  text-align: center;
 }
 
 /* Disease toggle */
@@ -134,7 +128,6 @@ button { font-family: var(--font-body); cursor: pointer; }
 .toggle-group {
   display: flex;
   gap: 8px;
-  justify-content: center;
 }
 
 .toggle-btn {
@@ -163,14 +156,9 @@ button { font-family: var(--font-body); cursor: pointer; }
 
 .personality-grid {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
   gap: 10px;
 }
-
-.personality-card { grid-column: span 2; }
-
-.personality-card:nth-child(4) { grid-column: 2 / span 2; }
-.personality-card:nth-child(5) { grid-column: 4 / span 2; }
 
 .personality-card {
   background: var(--surface);
@@ -226,20 +214,40 @@ button { font-family: var(--font-body); cursor: pointer; }
 .personality-card.accent-danger.personality-card--selected .personality-card__desc  { color: var(--danger); opacity: 0.75; }
 
 .personality-card.accent-neutral.personality-card--selected {
-  background: rgba(120, 150, 184, 0.18);
-  border-color: rgba(120, 150, 184, 0.55);
+  background: var(--neutral-bg);
+  border-color: var(--neutral-border);
 }
-.personality-card.accent-neutral.personality-card--selected .personality-card__label { color: #c8d8ec; }
+.personality-card.accent-neutral.personality-card--selected .personality-card__label { color: var(--text); }
 .personality-card.accent-neutral.personality-card--selected .personality-card__desc  { color: var(--text-2); }
 
-.personality-card.accent-depressed.personality-card--selected {
-  background: var(--depressed-bg);
-  border-color: var(--depressed-border);
-}
-.personality-card.accent-depressed.personality-card--selected .personality-card__label { color: var(--depressed); }
-.personality-card.accent-depressed.personality-card--selected .personality-card__desc  { color: var(--depressed); opacity: 0.75; }
-
 /* Start button */
+
+.save-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-2);
+  font-size: 13px;
+  padding: 7px 14px;
+  margin-bottom: 10px;
+  transition: all 0.15s;
+}
+
+.save-toggle:hover { border-color: var(--border-light); color: var(--text); }
+
+.save-toggle__indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-3);
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+
+.save-toggle__indicator--on { background: var(--success); }
 
 .start-btn {
   width: 100%;
@@ -555,4 +563,280 @@ button { font-family: var(--font-body); cursor: pointer; }
   color: var(--text-3);
   min-width: 18px;
   padding-top: 2px;
+}
+
+/* ── Causes panel ──────────────────────────────────────────────────────────── */
+
+.causes-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.causes-panel__title {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: 1rem;
+}
+
+/* Table header */
+.causes-table-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr 140px;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 6px;
+}
+
+/* Match rows */
+.causes-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 140px;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: start;
+}
+
+.causes-row--match { border-left: 2px solid var(--success); padding-left: 8px; }
+.causes-row--miss  { border-left: 2px solid var(--danger);  padding-left: 8px; }
+
+.causes-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.causes-cell--sim {
+  justify-content: center;
+  padding-top: 4px;
+}
+
+.cause-text  { font-size: 13px; color: var(--text); line-height: 1.4; }
+.cause-missing { font-size: 13px; color: var(--text-3); font-style: italic; }
+
+/* Category badge */
+.cause-badge {
+  display: inline-block;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 500;
+  width: fit-content;
+}
+
+/* Similarity bar */
+.sim-bar-wrap  { display: flex; align-items: center; gap: 8px; }
+.sim-bar-track { flex: 1; height: 4px; background: var(--surface-2); border-radius: 2px; overflow: hidden; }
+.sim-bar-fill  { height: 100%; border-radius: 2px; }
+.sim-bar-label { font-size: 11px; font-family: var(--font-mono); min-width: 32px; text-align: right; }
+
+/* Unmatched */
+.causes-unmatched { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.causes-unmatched__label { font-size: 12px; color: var(--text-3); }
+.cause-chip { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-2); }
+
+/* Metrics row */
+.causes-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 1.25rem;
+}
+.causes-metrics--single { grid-template-columns: 1fr; max-width: 180px; }
+
+.causes-metric {
+  background: var(--surface-2);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.causes-metric__label { font-size: 11px; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.06em; }
+.causes-metric__value { font-size: 20px; font-family: var(--font-mono); font-weight: 500; color: var(--accent); }
+.causes-metric__sub   { font-size: 11px; color: var(--text-3); }
+
+/* Two-column (category-only) view */
+.causes-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1rem; }
+.causes-col-label { font-size: 12px; font-weight: 500; color: var(--text-3); margin-bottom: 8px; }
+
+.cause-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.cause-rank { font-family: var(--font-mono); font-size: 12px; color: var(--text-3); min-width: 18px; padding-top: 1px; }
+
+/* Embed note */
+.causes-embed-note {
+  font-size: 12px;
+  color: var(--text-3);
+  margin-top: 0.5rem;
+}
+.causes-embed-note code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: var(--surface-2);
+  padding: 1px 5px;
+  border-radius: 3px;
+  color: var(--accent);
+}
+
+/* Loading / error states */
+.causes-loading { font-size: 13px; color: var(--text-3); font-style: italic; padding: 1rem 0; }
+.causes-error   { font-size: 13px; color: var(--danger); padding: 0.5rem 0; }
+
+/* ── Patient selector ──────────────────────────────────────────────────────── */
+
+.setup__loading { font-size: 14px; color: var(--text-3); padding: 1rem 0; }
+
+.patient-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 8px;
+}
+
+.patient-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px 10px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.patient-card:hover:not(.patient-card--selected) { border-color: var(--border-light); }
+
+.patient-card--selected {
+  background: var(--accent-bg);
+  border: 2px solid var(--accent-border);
+}
+
+.patient-card__id {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.patient-card--selected .patient-card__id { color: var(--accent); }
+
+.patient-card__demo {
+  font-size: 12px;
+  color: var(--text-2);
+}
+
+.patient-card__occupation {
+  font-size: 11px;
+  color: var(--text-3);
+  line-height: 1.3;
+}
+
+.patient-card__symptoms {
+  font-size: 11px;
+  color: var(--text-3);
+  line-height: 1.3;
+  font-style: italic;
+}
+
+/* ── Evaluation section ────────────────────────────────────────────────────── */
+
+.eval-section {
+  margin-top: 2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.5rem;
+}
+
+.eval-section__title {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: 1rem;
+}
+
+.eval-table { margin-bottom: 1.25rem; }
+
+.eval-row {
+  display: grid;
+  grid-template-columns: 1fr repeat(6, 48px);
+  gap: 4px;
+  padding: 7px 8px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  align-items: center;
+}
+
+.eval-row--header {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  margin-bottom: 4px;
+}
+
+.eval-row--ok   { background: transparent; }
+.eval-row--miss { background: rgba(240,82,82,0.04); }
+
+.eval-row span:not(:first-child) {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-align: center;
+  color: var(--text-2);
+}
+
+.bias--over  { color: var(--danger) !important; }
+.bias--under { color: var(--accent) !important; }
+
+.eval-metrics {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.eval-metric {
+  background: var(--surface-2);
+  border-radius: var(--radius);
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: center;
+}
+
+.eval-metric__label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-3);
+}
+
+.eval-metric__value {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--accent);
 }
