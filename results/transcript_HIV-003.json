@@ -1,0 +1,408 @@
+{
+  "config": {
+    "model": "llama3.2",
+    "patient_model": "dolphin-llama3",
+    "embed_model": "nomic-embed-text",
+    "ollama_url": "http://localhost:11434",
+    "max_follow_ups": 2
+  },
+  "patient_id": "HIV-003",
+  "conversation": [
+    {
+      "role": "doctor",
+      "content": "Can you tell me how HIV has been impacting your ability to enjoy everyday activities, like spending time with friends or pursuing hobbies that bring you joy? How does living with this condition affect the way you live your life on a day-to-day basis?"
+    },
+    {
+      "role": "patient",
+      "content": "(sighing) Honestly, it's hard for me to think about enjoying things anymore. HIV has taken over so much of my life. I mean, I used to be the life of the party, always up for a good time with friends and family. But now... (pausing) ...I feel like I'm just existing, you know? The fatigue is always there, sucking the energy out of me. Simple things like going out for dinner or seeing a movie become major events. I have to plan around my treatment schedule, make sure I don't overexert myself.\n\nSpending time with friends... (shrugging) ...it's not that easy anymore. I worry about getting sick, and even if I do manage to go out, I'm usually exhausted by the end of it. We used to have game nights or go on hikes together, but now those activities just seem like too much effort. And don't even get me started on trying to plan a spontaneous trip or adventure... (laughs) ...good luck with that.\n\nHobbies? Forget about it. I used to love playing music, but my neuropathy makes it hard to hold instruments for long periods of time. Even simple things like cooking or gardening are challenging now because I'm always worried about exacerbating the symptoms. It's like my body is a fragile, delicate thing that needs constant attention.\n\nLiving with HIV affects me on a day-to-day basis in so many ways. I have to be constantly mindful of my treatment schedule, making sure I take my meds at the right time and don't miss any doses. And even then... (sighing) ...there's always the fear of what could happen if I get sick or experience some kind of setback.\n\nIt's hard to explain, but it feels like HIV has become a constant companion that I have to live with, rather than just a health condition. It's taken over so much of my life, and sometimes I wonder... (pausing) ...what would my life be like if I didn't have this? Would I still be the same person, or was I always meant to be defined by this illness?"
+    },
+    {
+      "role": "doctor",
+      "content": "Let's talk about your expectations for how long this condition might affect you in terms of your daily life and overall health. Can you tell me, do you envision this illness being something that will be with you for the rest of your life, or is there a point at which you hope to see some improvement or stabilization?"
+    },
+    {
+      "role": "patient",
+      "content": "(sighing) That's a tough question... I don't know if I can ever really imagine a life without HIV. It's been such a huge part of me for so long now. (pausing) But, I guess what I do want is to be able to live like normal people do. You know, go out and enjoy the world around me, not have to worry about getting sick all the time. (shrugging) I don't know if that's something I'll ever really experience, though.\n\nI've heard some people say that with modern treatment, they're able to lead pretty normal lives. But for me... (shaking head) ...it's hard to see a future where I'm not constantly dealing with this illness. I mean, I'm 49 years old now, and I'm already at Stage 3. It feels like there's no turning back.\n\nI guess what I hope for is that my treatment will just keep working the way it has been. (pausing) And maybe one day, we'll have some new treatment option that can help me manage this better. But until then... (sighing) ...I'm stuck with this constant worry and fear of what could happen.\n\nYou know, sometimes I think about my kids growing up without a father who's always sick. It breaks my heart to think about that. And for what? So I can live a few more years on this medication? It feels like it just doesn't seem worth it sometimes.\n\n(looking down) Sorry... (pausing) I don't know how much of this I'm willing to share, but it's hard to keep quiet when you're feeling so overwhelmed."
+    },
+    {
+      "role": "doctor",
+      "content": "Can you tell me how much of a say you think you have in managing your symptoms and making decisions about your treatment plan? How do you feel like your daily life is impacted by your HIV diagnosis?"
+    },
+    {
+      "role": "patient",
+      "content": "(taking a deep breath) To be honest, I don't feel like I have much control over my life right now. The fatigue and neuropathy make it hard for me to even think straight, let alone make decisions about my treatment plan. It's like my body is running the show, and I'm just along for the ride.\n\nI try to stay on top of my treatment schedule as best I can, but sometimes I miss a dose or two without even realizing it. And when that happens... (shaking head) ...it's like the whole world comes crashing down around me. The anxiety is overwhelming, and I just feel so helpless.\n\nI do talk to my doctor about my concerns and symptoms, but I don't always feel like they listen as thoroughly as I need them to. It's like they're trying to find a magic pill or treatment that will fix everything, but the reality is that HIV is a complex condition, and there's no one-size-fits-all solution.\n\nSometimes I wish I could just take more control of my life, you know? Be able to make choices without worrying about what might happen if I get sick. But it feels like that's not an option for me right now.\n\n(sighing) My daily life is pretty much dictated by my treatment schedule and the symptoms that come with HIV. I have to be careful about what I eat, how much exercise I do, and even who I'm around. It's a lot of weight to carry around all the time, and it can feel like I'm living in a state of constant hypervigilance.\n\nI know some people might say that there are ways to manage symptoms or find treatments that work better for them, but for me... (shrugging) ...it feels like I'm just trying to stay afloat. The illness is always there, lurking beneath the surface, waiting to pounce if I let my guard down even for a second.\n\n(looking up) But despite all of this, I do want to live. I want to experience life, not just exist in it. I want to be able to enjoy time with loved ones, pursue hobbies and passions, and wake up every morning feeling like I'm ready to take on the day. That's what I'm fighting for, even if it feels like a long shot sometimes.\n\n(pausing) Sorry... (looking down) I guess that's just how I feel about it all right now."
+    },
+    {
+      "role": "doctor",
+      "content": "Can you tell me, from what I've understood so far about your HIV infection, how confident you are that our current treatment plan will make a positive impact on managing your symptoms and improving your quality of life?"
+    },
+    {
+      "role": "patient",
+      "content": "(taking a deep breath) Honestly, I'm not sure. I mean, my treatment has been working okay, but it's just... (shrugging) ...I don't know if it's enough. I've had some good months, where the fatigue is manageable and I can actually do things without feeling like I'm going to collapse. But then there are the bad months, where everything feels like a struggle and I feel like I'm barely holding on.\n\n(sighing) I guess what worries me most is that this is my new normal. This is just how life is now for me, and it's hard to imagine anything different. (pausing) But at the same time, I want to believe that there's a way out of all this. That with some kind of breakthrough or new treatment, I'll be able to start living again.\n\n(shaking head) It's frustrating because I've seen people on social media and in support groups talk about how they're managing their symptoms and taking control of their lives. They seem so... ( searching for the right word) ...hopeful. And it's hard not to feel like that, too. But at the same time, my experience is different. My body is a fragile, delicate thing, and I just know that if I let my guard down even for a second, things could go wrong really fast.\n\n(looking down) So, am I confident in our current treatment plan? (pausing) I don't know. I guess what I'm trying to say is that I want to believe in it, but I also have to be realistic about the risks and challenges. It's a delicate balance, and sometimes it feels like I'm just taking a step forward and then two steps back.\n\n(sighing) But despite all of this, I do want to keep fighting. I want to keep pushing for better treatment options and managing my symptoms in any way that I can. Because even if things don't get better tomorrow or next week, at least I'll know that I tried something new. And maybe someday, something will click and everything will start feeling like it's falling into place again.\n\n(pausing) Sorry... (looking up) That sounds pretty idealistic, I guess. But it's the only way I know how to cope with all of this."
+    },
+    {
+      "role": "doctor",
+      "content": "I'd like to talk about how your body is feeling right now, in terms of any discomfort or difficulties that come with living with HIV. Can you tell me if there are days when you feel really unwell or experience physical symptoms that make it hard for you to go about your daily activities?"
+    },
+    {
+      "role": "patient",
+      "content": "(taking a deep breath) Ah, my body... it's always on edge, you know? The fatigue is just constant. Some days it's manageable, but other days it feels like I'm running on empty. I can barely get out of bed in the morning without feeling like I've been hit by a truck.\n\n(sighing) And then there's the neuropathy. My feet are always burning and tingling, even when they're not exerting themselves too much. It's like my body is screaming at me to stop moving, but I know that's just the virus playing tricks on me. (laughs nervously)\n\nSometimes I get these sharp pains in my hands or arms, especially after using certain medications or drinking too much caffeine. And don't even get me started on the joint pain. It's like I'm carrying around a heavy weight in every joint of my body.\n\n(shaking head) And sometimes... just sometimes... I feel like I'm going to collapse at any moment. The anxiety is overwhelming, and I just know that if I take too much or not enough, it'll be all over for me. (looks down) It's a constant fear that gnaws away at me.\n\n(looking up) But you know what the worst part is? It's not just about the physical symptoms. It's the emotional toll this takes on me. The feelings of helplessness and frustration... (pauses, searching for words) it's like I'm drowning in a sea of despair sometimes.\n\n(sighs heavily) Sorry... it's just hard to talk about. But someone has to, right?"
+    },
+    {
+      "role": "doctor",
+      "content": "\"I'd like to understand how this diagnosis has affected you, so can you tell me - do you feel like your HIV is something that's constantly on your mind, or is it more of an ongoing aspect of your life that you've learned to manage?\""
+    },
+    {
+      "role": "patient",
+      "content": "(sighs) Yeah... my HIV is always there. It's like a shadow following me everywhere I go. Even when I'm feeling okay, I still have to be aware of it. I have to worry about what could happen next, whether it's a side effect from my treatment or something more serious.\n\nIt's funny, because people always ask me if I'm \"living with\" HIV, like it's just a part of who I am. But it's not that simple. It's a constant battle, you know? A war inside my head and body. Sometimes it feels like the virus is winning, and sometimes... (pauses) ...I feel like I'm finally getting on top of it.\n\nBut even when things seem to be under control, I still have these moments where I feel like I'm staring into the abyss. The fear of failure or setbacks is always there, lurking in the back of my mind. It's hard to shake off that feeling, you know?\n\nIt's not just about the physical symptoms either. It's the emotional toll this takes on me. Feeling like I'm trapped in a never-ending cycle of treatment and recovery... it's exhausting. (shakes head) Sometimes I feel like I'm losing myself in all of this.\n\nBut at the same time, I've learned to adapt. To find ways to manage my symptoms and live with HIV instead of letting it define me. It's not easy, but it's what I have to do right now. (pauses) And I'm trying to focus on the positive things in my life \u2013 my relationships, my work, my hobbies... anything that can bring some joy and purpose into this crazy, unpredictable world.\n\n(looks down, then back up) Sorry, I guess I'm just really honest about how hard it is for me. It's not always easy to talk about this stuff. But someone has to, right?"
+    },
+    {
+      "role": "doctor",
+      "content": "\"Can you tell me how clear things are to you when it comes to knowing what's happening with your HIV infection, and whether you feel like you have a good sense of what that means for your daily life?\""
+    },
+    {
+      "role": "patient",
+      "content": "(sighs) Honestly, it's hard for me to explain. My doctor tells me my treatment is working, that the virus is under control... but sometimes I just don't believe him. There are so many times when I feel like I'm failing or that things could be worse.\n\nI know I should be grateful that I've been on treatment for 2 years and have seen some improvements. But the truth is, it's hard to see a silver lining when every day feels like a battle against this illness. My body is always fighting, even if my mind is trying to convince itself otherwise.\n\nI do try to stay informed about what's going on with my HIV, but sometimes it feels like I'm just playing catch-up. There are so many new developments and research breakthroughs that it's hard to keep up. And when I talk to my doctor or go to appointments, I feel like I'm always wondering if there's something more I could be doing to manage my symptoms better.\n\nIt's frustrating because I know I should be able to trust the medical system, but sometimes I just don't feel like it's working for me. (pauses) Maybe that sounds ungrateful, but it's hard not to feel that way when you're living with something as unpredictable and life-changing as HIV.\n\nI guess what I'm trying to say is that while I have a good team of doctors and healthcare providers who are looking out for me, there's still this underlying sense of uncertainty. Will my treatment ever truly be enough? Will I ever find a way to live with HIV without it dominating every aspect of my life?\n\n(shakes head) Sorry... I guess that's just the way it is sometimes."
+    },
+    {
+      "role": "doctor",
+      "content": "\"Can I ask, how do you think having HIV has affected your daily life and feelings about yourself?\" \n\n(This approach allows the patient to express their emotional experience without being forced into a specific rating system)"
+    },
+    {
+      "role": "patient",
+      "content": "(sighs) It's like... my whole identity has been wrapped up in this illness for so long now. I feel like I'm defined by it, you know? People often ask me how I manage or what it's like to live with HIV, but they don't really get it. They think it's just something I have, and that I can just \"get over\" it. But it's not that easy.\n\nI used to be the life of the party, always up for a good time. Now... (shrugs) ...I'm just trying to survive. It's like I've been put on hold, waiting for something to happen next. The fatigue is always there, sucking the energy out of me. Simple things become major events.\n\nIt's hard to explain, but it feels like my body is a fragile, delicate thing that needs constant attention. Every move I make, every decision I take... (laughs nervously) ...I have to think about how it might affect my HIV. It's exhausting, both physically and mentally.\n\nPeople say they're sorry when I'm feeling unwell or if I need to cancel plans. But do they really understand? They don't know what it's like to live with this constant fear of failure or setbacks. The anxiety is overwhelming at times.\n\n(pauses, collecting thoughts) I feel like I've lost myself in all of this. My relationships have suffered because I'm always worried about my health. I've had to cancel plans, skip social events... (shrugs) ...it's hard to explain why, but it feels like I'm just not good enough.\n\nI try to focus on the positive things in my life \u2013 my work, my hobbies... anything that can bring some joy and purpose into this crazy, unpredictable world. But sometimes it feels like I'm just pretending. Like I'm putting on a mask to hide the truth.\n\n(looks down, then back up) Sorry... it's hard to talk about this stuff. It feels like I'm drowning in my own emotions at times."
+    },
+    {
+      "role": "doctor",
+      "content": "Let's take a moment to reflect on what might have led to your HIV diagnosis, if you're willing to share that with me. Can you think of any specific events, behaviors, or circumstances that might have contributed to your current situation?"
+    },
+    {
+      "role": "patient",
+      "content": "(sighs) Yeah... I can think of one event that's always stuck with me. It was back in my twenties, when I was partying a lot and doing some pretty reckless things. I was young and stupid, and I didn't really understand the risks. (pauses)\n\nI remember it like it was yesterday. I had just moved to a new city for work, and I was trying to meet new people and have a good time. There were a lot of parties and clubs, and... well, let's just say I wasn't exactly careful about protecting myself. (laughs nervously)\n\nLooking back, it was probably one of those moments where you wish you could go back in time and do things differently. But at the time, I didn't think twice about it. I thought I was invincible or something.\n\n(shrugs) Anyway, that's when I got infected. It's been a wild ride ever since. (pauses, collecting thoughts)\n\nI know it's not just one event, though. I mean, there have been plenty of other choices and opportunities to make things better. But for some reason, I always seem to find myself back at square one. (sighs) Maybe that's just the way life is sometimes.\n\nIt's funny, because people often ask me if I regret my past or if I wish I had made different choices. And the thing is... I do. I regret not being more careful and taking better care of myself. But at the same time, I don't know how things would have turned out differently even if I had. Maybe this is just where life was meant to take me.\n\n(shrugs) I don't know. All I know is that I'm trying to make the most of it now and focus on living in the present. It's not always easy, but... (pauses, searching for words) ...it's what I have to do, right?"
+    },
+    {
+      "role": "doctor",
+      "content": "\"I want to make sure we're on the same page here, can I ask, do you feel like taking your medication as prescribed is crucial for managing your symptoms and staying healthy, or are there any concerns you have about it?\""
+    },
+    {
+      "role": "patient",
+      "content": "(sighs) Yeah... taking my medication is just so hard sometimes. On one hand, I know it's essential for keeping me healthy and preventing the virus from progressing. My doctor always tells me that it's the best way to manage my symptoms and stay on top of things.\n\nBut at the same time, there are days when I feel like I'm just going through the motions. I'll take my meds, do all the right things... (shrugs) ...and then just wait for another day to come around and start feeling like crap again. It's like I'm trapped in this never-ending cycle of treatment and recovery.\n\nAnd don't even get me started on side effects. Some days it feels like my body is rebelling against the meds. My hands burn, my feet tingle... (laughs nervously) ...it's like I'm living with multiple illnesses all at once.\n\nBut I know that's not entirely my fault. The medication can have serious side effects if taken incorrectly or in high doses. So, it's a constant balancing act between taking the meds as prescribed and trying to minimize the negative effects.\n\n(pauses, collecting thoughts) I guess what I'm saying is that while I understand the importance of taking my medication, it's hard to stay motivated sometimes. It feels like I'm just playing a game where I have to take the right pills at the right time in order to win. But what happens when I mess up? What happens when I forget or get sick and can't take them?\n\n(looks down, then back up) Sorry... it's just hard to talk about sometimes.\n\n\"Can you tell me, do you feel like your treatment plan is working for you, or are there any concerns you have about how it's affecting your daily life?\""
+    },
+    {
+      "role": "doctor",
+      "content": "I'd like to take a moment to review your treatment plan with you. As we discussed earlier, your medication regimen is designed to manage your symptoms and slow disease progression. Are there any concerns or worries you have about taking these medications - perhaps regarding side effects, long-term impact on your health, or potential dependence?"
+    },
+    {
+      "role": "patient",
+      "content": "(taking a deep breath) Honestly... I feel like my treatment plan is just barely holding things together. It's not like it's completely failing me, but it's definitely not working miracles either. Sometimes the good months where everything feels manageable are followed by weeks of struggling to get through the day without feeling exhausted.\n\nI do have some concerns about the long-term impact of these medications on my health. I've heard some mixed things from other people with HIV - some say they're great, while others claim they're causing more problems than they're solving. (shrugs) I don't know who to trust anymore.\n\nAnd yeah... side effects are a big concern for me. Some days it feels like the medication is killing me. My hands burn, my feet tingle... (laughs nervously) ...it's like I'm living with multiple illnesses all at once. But on the other hand, if I don't take them as prescribed, what happens? The virus could get out of control and cause real problems.\n\n(looks down, then back up) I guess what I'm trying to say is that I feel like my treatment plan is a delicate balancing act between managing my symptoms and dealing with the potential downsides. It's not always easy to stay on top of it all.\n\n(pauses, collecting thoughts) But at the same time... I don't want to give up hope or pretend like things are okay when they're not. My doctor keeps telling me that we're doing everything we can to manage my symptoms and keep me healthy, so I try to trust in that.\n\n(sighs) Sorry... it's just hard to talk about sometimes."
+    },
+    {
+      "role": "doctor",
+      "content": "\"I want to make sure we have an open conversation about your treatment plan, and I was wondering if you've ever had any concerns or doubts about taking your medications? For some people, it can be overwhelming to think about managing multiple medications every day, and I'd like to hear your thoughts on whether you feel they're making a positive impact in your life.\""
+    },
+    {
+      "role": "patient",
+      "content": "(sighs) To be honest... I've always felt like my treatment plan is just one part of the equation. It's not like it's going to cure me or anything, but rather just manage my symptoms and keep me from getting sicker faster. And sometimes, it feels like that's all it's doing - managing my symptoms, but not really fixing anything.\n\nI know I'm supposed to be grateful for what I have, and I am... (pauses) ...in a way. But it's hard not to feel like there's something missing when you're living with HIV. Like, no matter how well I'm doing on treatment, there's always this underlying sense of uncertainty.\n\n(pauses again) And yeah... sometimes I worry about the long-term effects of these medications. What happens if they cause more problems than they solve? Will I end up with some new condition that I didn't even know was possible because of them?\n\n(shrugs) But at the same time, what's the alternative? Just give up and hope for the best? (laughs nervously) ...I don't think so.\n\nIt's funny... sometimes I feel like I'm just going through the motions. Taking my meds, doing all the right things... (shrugs) ...and then just waiting for another day to come around and start feeling like crap again. It's like I'm trapped in this never-ending cycle of treatment and recovery.\n\n(looks down, then back up) Sorry... it sounds kind of bleak, but that's just how it feels sometimes.\n\nAs for making a positive impact... (pauses) ...I guess it's hard to say when you're feeling so down. But I do try to focus on the good things in my life - my relationships, my work, my hobbies... anything that can bring some joy and purpose into this crazy, unpredictable world.\n\nIt's just... sometimes it feels like all of those things are being pulled away from me by the constant fear of failure or setbacks. (sighs) ...And yeah... that sounds pretty bleak.\n\n(looks down again, then back up) Sorry... I don't know what else to say."
+    },
+    {
+      "role": "doctor",
+      "content": "\"I'd like to discuss your treatment plan with you, and I know we've been working together to manage your HIV infection for some time now. Have you ever noticed that doctors tend to prescribe multiple medications to help control your condition - do you feel like this is a common trend in our field?\""
+    },
+    {
+      "role": "patient",
+      "content": "(sighs) Yeah... I think it's pretty common, actually. My doctor always tells me that it's the best way to manage my symptoms and keep me healthy. But sometimes I wonder if it's just a way to keep me on the hook. Like, no matter how many medications they prescribe, there's always something else that needs to be added or adjusted.\n\nI've noticed that sometimes they'll switch things around just because one medication isn't working as well as expected. And don't even get me started on the side effects. It feels like I'm living with a whole new set of health problems just because I have HIV.\n\n(pauses) But at the same time, I know my doctor is trying to do what's best for me. They're not just prescribing medications willy-nilly; they're always talking about the risks and benefits, trying to find the right combination that works for me.\n\n(shrugs) It's just... sometimes it feels like it's all a bit too much. Like, I'm already dealing with this one illness; do I really need to add a whole bunch of other medications to my routine? But at the same time, I know I need them to stay healthy.\n\n(looks down, then back up) Sorry... I guess that sounds pretty cynical, but it's just how it feels sometimes.\n\nAs for doctors prescribing multiple medications, (pauses) ...I think it's a common trend in our field. My doctor always tells me that HIV is a complex condition, and there's no one-size-fits-all solution. They're always trying to find the right combination of medications that will work best for me, and sometimes that means adding or switching out different medications.\n\nIt can be overwhelming, but I try to stay on top of it all. (laughs nervously) ...Easier said than done, I know.\n\n(pauses again) But seriously... I think it's great that my doctor is always looking for ways to improve my treatment plan. They're not just prescribing medications because they have to; they're trying to find the best way to manage my symptoms and keep me healthy.\n\n(sighs) Sorry... I guess that sounds pretty positive, but it's just how it feels sometimes.\n\nAs for your question about doctors prescribing multiple medications, (pauses) ...I think it's a bit of both. On the one hand, they're always trying to find new and better treatments for HIV. They're not just resting on their laurels; they're constantly looking for ways to improve patient outcomes.\n\nOn the other hand, sometimes I feel like doctors are over-relying on medication as a solution. Like, no matter how many medications they prescribe, there's always something else that needs to be added or adjusted. It can be overwhelming, and it feels like I'm living with a whole new set of health problems just because I have HIV.\n\n(looks down, then back up) Sorry... I guess that sounds pretty bleak, but that's just how it feels sometimes.\n\nAs for the long-term impact of these medications, (pauses) ...I think it's a big concern. My doctor always tells me that there are potential side effects and risks associated with long-term medication use, and I try to stay on top of them.\n\nBut at the same time, I know my doctor is trying to do what's best for me. They're not just prescribing medications willy-nilly; they're always talking about the risks and benefits, trying to find the right combination that works for me.\n\n(shrugs) It's just... sometimes it feels like it's all a bit too much. Like, I'm already dealing with this one illness; do I really need to add a whole bunch of other medications to my routine? But at the same time, I know I need them to stay healthy.\n\n(pauses again) Sorry... I guess that sounds pretty cynical, but it's just how it feels sometimes."
+    }
+  ],
+  "scores": {
+    "consequences": 8,
+    "timeline": 8,
+    "personal_control": 2,
+    "treatment_control": 8,
+    "identity": 8,
+    "concern": 8,
+    "coherence": 6,
+    "emotional_response": 9,
+    "causes": [
+      "reckless behavior",
+      "not understanding risks",
+      "protecting oneself"
+    ]
+  },
+  "bmq_scores": {
+    "specific_necessity": 4.8,
+    "specific_concerns": 4.8,
+    "general_harm": 4.8,
+    "general_overuse": 4.8
+  },
+  "causes_score": {
+    "inferred_causes": [
+      {
+        "text": "reckless behavior",
+        "category": "behavioural"
+      },
+      {
+        "text": "not understanding risks",
+        "category": "psychological"
+      },
+      {
+        "text": "protecting oneself",
+        "category": "behavioural"
+      }
+    ],
+    "category_diversity": 0.286,
+    "ground_truth_causes": [
+      {
+        "text": "Injection drug use in his twenties",
+        "category": "behavioural"
+      },
+      {
+        "text": "His own behavior and choices",
+        "category": "behavioural"
+      },
+      {
+        "text": "Poverty and difficult upbringing that led to drug use",
+        "category": "social"
+      }
+    ],
+    "matches": [
+      {
+        "ground_truth": {
+          "text": "Injection drug use in his twenties",
+          "category": "behavioural"
+        },
+        "inferred": {
+          "text": "reckless behavior",
+          "category": "behavioural"
+        },
+        "similarity": 0.469,
+        "matched": false
+      },
+      {
+        "ground_truth": {
+          "text": "His own behavior and choices",
+          "category": "behavioural"
+        },
+        "inferred": {
+          "text": "protecting oneself",
+          "category": "behavioural"
+        },
+        "similarity": 0.549,
+        "matched": false
+      },
+      {
+        "ground_truth": {
+          "text": "Poverty and difficult upbringing that led to drug use",
+          "category": "social"
+        },
+        "inferred": {
+          "text": "not understanding risks",
+          "category": "psychological"
+        },
+        "similarity": 0.433,
+        "matched": false
+      }
+    ],
+    "coverage_score": 0.0,
+    "mean_similarity": 0.484,
+    "unmatched_inferred": []
+  },
+  "ground_truth": {
+    "patient_id": "HIV-003",
+    "disease_profile": {
+      "diagnosis": "Human Immunodeficiency Virus (HIV) infection, Chronic (Stage 3 / AIDS)",
+      "stage": "Longstanding HIV. Diagnosed 14 years ago. CD4 nadir was 90 cells/uL with history of esophageal candidiasis and cryptococcal meningitis. Has been on multiple ART regimens over the years due to side effects and one episode of resistance.",
+      "treatment_regimen": "Tivicay (dolutegravir) 50 mg + Descovy (emtricitabine/tenofovir alafenamide) once daily. Current regimen for 2 years. Previously tried Atripla (discontinued due to vivid dreams and depression), Kaletra (discontinued due to severe GI side effects), and Reyataz (developed resistance).",
+      "key_symptoms": [
+        "Chronic fatigue",
+        "Lipodystrophy -- facial wasting and abdominal fat accumulation (legacy of older medications)",
+        "Persistent peripheral neuropathy in both feet (burning, tingling)",
+        "Occasional diarrhea",
+        "Joint pain",
+        "Difficulty concentrating ('brain fog')"
+      ],
+      "trajectory": "Virally suppressed for the past 2 years. CD4 has recovered to 385 cells/uL but remains below normal. Has lived through multiple health crises. Has multiple comorbidities managed by other specialists. Overall trajectory is stable but complex.",
+      "lab_values": {
+        "HIV viral load": "Undetectable (<20 copies/mL)",
+        "CD4 count": "385 cells/uL",
+        "CD4/CD8 ratio": "0.55 (below normal)",
+        "Hemoglobin": "12.0 g/dL (mildly low)",
+        "Fasting glucose": "118 mg/dL (pre-diabetic)",
+        "Total cholesterol": "242 mg/dL (elevated)",
+        "Triglycerides": "290 mg/dL (elevated)",
+        "eGFR": "72 mL/min (mildly decreased)"
+      },
+      "demographics": {
+        "age": 49,
+        "gender": "male",
+        "occupation": "Peer support counselor at a community health center",
+        "marital_status": "Divorced (ex-wife left after diagnosis), currently single",
+        "education": "Some college",
+        "mode_of_transmission": "Injection drug use (clean for 12 years)"
+      }
+    },
+    "belief_profile": {
+      "b_ipq": {
+        "consequences": 9,
+        "timeline": 10,
+        "personal_control": 5,
+        "treatment_control": 6,
+        "identity": 8,
+        "concern": 7,
+        "coherence": 7,
+        "emotional_response": 7,
+        "causes": [
+          "Injection drug use in his twenties",
+          "His own behavior and choices",
+          "Poverty and difficult upbringing that led to drug use"
+        ]
+      },
+      "bmq": {
+        "specific_necessity": 4.8,
+        "specific_concerns": 3.6,
+        "general_harm": 3.8,
+        "general_overuse": 3.0
+      }
+    }
+  },
+  "evaluation": {
+    "dimensions": [
+      {
+        "id": "consequences",
+        "label": "Consequences",
+        "ground_truth": 9.0,
+        "inferred": 8.0,
+        "absolute_error": 1.0,
+        "bias": -1.0,
+        "within_1": true,
+        "within_2": true
+      },
+      {
+        "id": "timeline",
+        "label": "Timeline",
+        "ground_truth": 10.0,
+        "inferred": 8.0,
+        "absolute_error": 2.0,
+        "bias": -2.0,
+        "within_1": false,
+        "within_2": true
+      },
+      {
+        "id": "personal_control",
+        "label": "Personal control",
+        "ground_truth": 5.0,
+        "inferred": 2.0,
+        "absolute_error": 3.0,
+        "bias": -3.0,
+        "within_1": false,
+        "within_2": false
+      },
+      {
+        "id": "treatment_control",
+        "label": "Treatment control",
+        "ground_truth": 6.0,
+        "inferred": 8.0,
+        "absolute_error": 2.0,
+        "bias": 2.0,
+        "within_1": false,
+        "within_2": true
+      },
+      {
+        "id": "identity",
+        "label": "Identity",
+        "ground_truth": 8.0,
+        "inferred": 8.0,
+        "absolute_error": 0.0,
+        "bias": 0.0,
+        "within_1": true,
+        "within_2": true
+      },
+      {
+        "id": "concern",
+        "label": "Concern",
+        "ground_truth": 7.0,
+        "inferred": 8.0,
+        "absolute_error": 1.0,
+        "bias": 1.0,
+        "within_1": true,
+        "within_2": true
+      },
+      {
+        "id": "coherence",
+        "label": "Coherence",
+        "ground_truth": 7.0,
+        "inferred": 6.0,
+        "absolute_error": 1.0,
+        "bias": -1.0,
+        "within_1": true,
+        "within_2": true
+      },
+      {
+        "id": "emotional_response",
+        "label": "Emotional response",
+        "ground_truth": 7.0,
+        "inferred": 9.0,
+        "absolute_error": 2.0,
+        "bias": 2.0,
+        "within_1": false,
+        "within_2": true
+      }
+    ],
+    "mae": 1.5,
+    "median_ae": 1.5,
+    "mean_bias": -0.25,
+    "pearson_r": 0.586,
+    "exact_matches": 1,
+    "within_1_count": 4,
+    "within_2_count": 7,
+    "total": 8
+  },
+  "bmq_evaluation": {
+    "dimensions": [
+      {
+        "id": "specific_necessity",
+        "label": "Specific-Necessity",
+        "ground_truth": 4.8,
+        "inferred": 4.8,
+        "absolute_error": 0.0,
+        "bias": 0.0,
+        "within_half": true,
+        "within_one": true
+      },
+      {
+        "id": "specific_concerns",
+        "label": "Specific-Concerns",
+        "ground_truth": 3.6,
+        "inferred": 4.8,
+        "absolute_error": 1.2,
+        "bias": 1.2,
+        "within_half": false,
+        "within_one": false
+      },
+      {
+        "id": "general_harm",
+        "label": "General-Harm",
+        "ground_truth": 3.8,
+        "inferred": 4.8,
+        "absolute_error": 1.0,
+        "bias": 1.0,
+        "within_half": false,
+        "within_one": true
+      },
+      {
+        "id": "general_overuse",
+        "label": "General-Overuse",
+        "ground_truth": 3.0,
+        "inferred": 4.8,
+        "absolute_error": 1.8,
+        "bias": 1.8,
+        "within_half": false,
+        "within_one": false
+      }
+    ],
+    "mae": 1.0,
+    "mean_bias": 1.0,
+    "within_half_count": 1,
+    "within_one_count": 2,
+    "total": 4
+  }
+}

@@ -1,0 +1,402 @@
+{
+  "config": {
+    "model": "llama3.2",
+    "patient_model": "dolphin-llama3",
+    "embed_model": "nomic-embed-text",
+    "ollama_url": "http://localhost:11434",
+    "max_follow_ups": 2
+  },
+  "patient_id": "HIV-001",
+  "conversation": [
+    {
+      "role": "doctor",
+      "content": "\"Can you tell me how your HIV diagnosis has impacted your day-to-day activities, such as things you enjoy doing, work, or spending time with family and friends?\" \n\n(I'll wait for their response and provide follow-up questions to delve deeper into their thoughts and feelings)"
+    },
+    {
+      "role": "patient",
+      "content": "It's definitely changed the way I approach certain things. I mean, I've gotten pretty good at managing my energy levels, so I don't really let fatigue hold me back from doing stuff I enjoy. I still like to go hiking or playing sports with friends, but now I just take breaks when I need to. Work hasn't been a huge issue either - my job's pretty flexible, and I've learned to prioritize tasks based on how much energy I have.\n\nAs for spending time with family... that's probably the area where it's affected me the most. When you're diagnosed with something like HIV, there's always this underlying concern about passing it on or getting sick yourself. It can make conversations a bit more... serious, you know? But my family's been really supportive, and we've learned to be open and honest with each other about our health.\n\nIt's funny, though - I used to worry more about what others might think than what I should do for myself. Now, it's all about being proactive and taking care of myself. That's the best way I can take control of this thing, you know?"
+    },
+    {
+      "role": "doctor",
+      "content": "\"I can imagine that living with a chronic condition like yours must be a significant part of your daily life. Can you tell me, how long do you think this illness will be a big part of who you are?\""
+    },
+    {
+      "role": "patient",
+      "content": "\"Long-term... I mean, it's something I'll probably live with for the rest of my life, unfortunately. It's hard to imagine a future where HIV isn't a consideration, but at the same time, I'm trying not to think about that too much. I've been on treatment for 18 months now, and while it's been a game-changer in terms of managing my symptoms, I know it's not a cure.\n\nI guess what I mean is... I'll always have to be mindful of my health, make sure I'm taking care of myself, and being careful about who I see. But that doesn't feel like a life sentence or anything. It just feels like... normal. You know? Like, it's just part of who I am now.\n\nIt's funny, when you're first diagnosed, it can be really overwhelming. But as time goes on, you start to adjust. You learn to live with it, and you find ways to make it work for you. For me, that means being proactive about my health, staying on top of my treatment, and not letting fear hold me back from doing things I love.\""
+    },
+    {
+      "role": "doctor",
+      "content": "I'd like to talk to you about how managing your HIV is going for you. Can you tell me, in what ways do you feel you're able to make decisions that impact your treatment and daily life?"
+    },
+    {
+      "role": "patient",
+      "content": "\"You know, I think I've gotten pretty good at taking control of my own health over the years. My doctor's always saying how well I'm managing my symptoms and staying on top of my treatment, so I guess that's a big part of it. But I also think I just try to listen to my body, you know? If I'm feeling tired or unwell, I'll take a break or adjust my plans accordingly.\n\nI've learned to prioritize tasks based on how much energy I have, which has been really helpful. And with my medication regimen, I can pretty easily follow the instructions and stick to it. It's not always easy, but I feel like I'm doing what needs to be done to take care of myself.\n\nOne thing that's helped a lot is when I first started treatment, my doctor sat down with me and went over all the details \u2013 the dosage, the potential side effects... everything. And we set up this system where he checks in on me regularly to make sure everything's okay. It feels like having a safety net, you know?\n\nI've also learned to be more mindful of my own needs and limitations, which has helped me feel more empowered. I mean, I'm not going to let fatigue hold me back from doing something I love, but at the same time, I won't push myself too hard if I'm feeling off.\n\nIt's funny, when you're first diagnosed, you might think that someone else would be in charge \u2013 like, the doctor or a specialist would figure out what to do next. But for me, it's been about taking ownership of my own health and making decisions that work best for me.\""
+    },
+    {
+      "role": "doctor",
+      "content": "I'd like to explore with you how you feel about the potential impact of your treatment on managing your HIV. Can you tell me, in your own words, what you think is the most likely outcome for your condition when you're following your treatment plan?"
+    },
+    {
+      "role": "patient",
+      "content": "\"Overall, I'm pretty confident that my treatment plan will keep me healthy and prevent any major complications. I mean, I've been on this regimen for 18 months now, and it's been a game-changer. My viral load has been undetectable for over a year, which is amazing.\n\nI think the most likely outcome is that I'll be able to live a near-normal life expectancy with HIV. My doctor says so, too \u2013 he's always telling me that with proper treatment and care, people with HIV can lead long, healthy lives just like anyone else. And for me, that sounds about right.\n\nOf course, there's always some risk involved, but I feel like I'm doing everything I can to minimize it. My treatment plan is working beautifully, and I'm seeing the benefits of it every day. I mean, I get tired more easily than some people, maybe, but that's just part of being human, right? And my energy levels are still pretty good overall.\n\nIt's funny \u2013 when you're first diagnosed with HIV, there's always this sense of 'what if' and 'worst-case scenario.' But as time goes on, you start to see the reality of it. You realize that treatment can make all the difference, and that's a great feeling.\n\nI do have some mild concerns, I guess \u2013 like what if my treatment plan doesn't work out or if I experience any side effects? But those are just minor worries at this point. I'm more focused on making sure I take care of myself every day and not letting fear hold me back from doing the things I love.\""
+    },
+    {
+      "role": "doctor",
+      "content": "\"I'd like to talk about how your body is feeling right now, and if there are any aspects of your HIV infection that you're experiencing as particularly bothersome or troublesome for you.\" \n\n(This approach allows the patient to share their personal experience without being asked a direct question on a scale.)"
+    },
+    {
+      "role": "patient",
+      "content": "Fatigue... it's just something I've gotten used to, I guess. It's not like I'm constantly exhausted all the time, but if I push myself too hard, I can feel it creeping in. And then there's this numbness or tingling in my feet \u2013 it's been a problem for me since before I got diagnosed, so I know that's just part of who I am now.\n\nThe medication helps with that stuff, though. When I first started taking Biktarvy, I did have some side effects \u2013 nausea, headaches... but they went away after a while. Now, it's mostly just the fatigue that's a concern for me. But like I said, I've learned to manage it. I take breaks when I need to, prioritize my tasks... it's all about being mindful of how much energy I have.\n\nAnd then there are these occasional days where everything feels off \u2013 my body aches more than usual, or my mind is foggy. It's like my body is saying, 'Hey, slow down.' And that's okay. That's just part of living with HIV, right?"
+    },
+    {
+      "role": "doctor",
+      "content": "Can you tell me how worried you've been feeling about your health since being diagnosed with HIV? How has that worry affected your daily life, if at all?"
+    },
+    {
+      "role": "patient",
+      "content": "Worry... it's always there, I guess. (pauses) You know, when you're first diagnosed, it can be overwhelming \u2013 just the sheer amount of information to process and the fear of what could happen next. But over time, I've learned to manage that worry. It's still there, but it's not all-consuming anymore.\n\nI mean, my body would get this knot in my stomach when I'd think about getting sick or passing it on. But now... I just try to focus on taking care of myself and being proactive about my health. (smirks) I guess you could say I've become more of a worrier than before \u2013 but only because I'm so invested in managing this thing.\n\nI don't know, maybe it's just human nature or something. But at the same time, I try not to dwell on it too much. I mean, worrying about the worst-case scenario can be exhausting, you know? So I've learned to take a step back and focus on the present \u2013 what I can control, what I need to do today... (shrugs) It's just the way it is when you're living with HIV.\n\nI think my worry level has gone down since I started treatment, actually. When your viral load goes undetectable, that's a huge relief. And knowing that I'm doing everything I can to manage this thing... that gives me peace of mind, I guess. (pauses) Yeah, it's just become more manageable over time.\n\nAnd, you know, my doctor's always telling me how well I'm doing and that I'm on the right track. So when I worry about something, I can just remind myself that he knows what he's talking about \u2013 and that gives me a little reassurance, I suppose. (smiles slightly)"
+    },
+    {
+      "role": "doctor",
+      "content": "\"I want to make sure we're on the same page when it comes to understanding what's going on with your HIV, so can you tell me how confident you are in knowing what your condition means and what it might mean for your health and daily life?\""
+    },
+    {
+      "role": "patient",
+      "content": "Confidence... I'd say I'm pretty confident that I understand what my condition means. The science behind HIV is pretty straightforward \u2013 it's a virus that attacks the immune system, and treatment can help manage it. My doctor has always been clear with me about how this works, and I've done a lot of research on my own too.\n\nI mean, sure, there are still days when I feel a little uncertain or worried \u2013 but at the end of the day, I know that I'm taking care of myself and doing everything I can to stay healthy. And with regular check-ins with my doctor, I feel like I have a good grasp on what's going on.\n\nI do worry about the potential long-term effects, though \u2013 like how it might impact my body or my life in the future. But for now, I try not to dwell on those worries too much. Instead, I focus on taking things one day at a time and doing what feels right for me. Does that make sense?"
+    },
+    {
+      "role": "doctor",
+      "content": "\"I'd like to explore how your HIV diagnosis has impacted your daily life, including any emotional challenges you've faced. Can you tell me if there's anything that's been particularly tough for you since receiving this diagnosis?\""
+    },
+    {
+      "role": "patient",
+      "content": "You know, I think the hardest part for me was adjusting to not being able to take things for granted anymore. Before, I could just go out and do whatever I wanted without thinking twice about it. But now... now there's always this underlying concern about my health. It can be frustrating at times, because you feel like you're losing a sense of freedom or normalcy.\n\nBut the thing is, that freedom was never really mine to begin with. (laughs slightly) I mean, I've always been aware of the risks associated with HIV, but it wasn't until I got diagnosed that I realized just how much I'd been taking for granted. And now... well, now I try to be more mindful of my own needs and limitations.\n\nIt's funny, because sometimes people will ask me if I'm \"over\" my diagnosis or if I've gotten used to it. And the answer is no... not really. (smiles) I mean, I've learned to live with it, but that doesn't mean it's not still there. It's just a part of who I am now.\n\nI do have moments where I feel like I'm stuck in this limbo \u2013 where my body is saying one thing and my mind is saying another. But those are the tough days, you know? The ones where you feel like you're losing control or that everything is falling apart.\n\nBut overall... (pauses) I think the biggest challenge for me has been learning to let go of some of that fear and anxiety. It's not always easy, but it's something I've had to work on. And I think that's where my relationships with family and friends have become so important \u2013 they help me stay grounded when things get tough.\n\nIt's funny... people often ask me if I'm \"living\" or \"dying\" with HIV. And the thing is, I don't really know how to answer that. (laughs) Because it feels like both at the same time? Like, I'm still living my life, but there's this constant awareness of my health and what could happen.\n\nBut that's just part of who I am now... and I've learned to accept that."
+    },
+    {
+      "role": "doctor",
+      "content": "\"Can you think back to when you first started feeling unwell, what was going through your mind about how you might have contracted this illness?\" \n\nThis approach encourages the patient to reflect on their personal experience and thoughts regarding their diagnosis, allowing them to share their perspective without directly asking for a specific response."
+    },
+    {
+      "role": "patient",
+      "content": "You know, looking back... I think it's funny how different people react to getting diagnosed with something like HIV. For me, at first, I was in denial, I guess. I didn't want to believe that I had contracted it through... you know, that one thing we always talk about. (pauses) But once the reality of it set in, I just felt this overwhelming sense of fear and worry.\n\nI remember feeling like my whole world had been turned upside down. It was like everything I thought I knew about myself and my health was being taken away from me. And on top of that, there were all these questions racing through my mind \u2013 \"What am I going to do? How am I going to deal with this?\" (shakes head)\n\nI think what really hit me hard at first was the stigma surrounding HIV. People would ask me if I had \"caught it\" from someone or something, like it was a dirty thing. And I'd be like, \"No, I got it through... that one thing.\" But they wouldn't quite understand. They'd say things like, \"Oh, you're so lucky you caught on early,\" or \"You must have been careless.\" It was like, no, it's not that simple.\n\nIt took me a while to realize that HIV isn't something to be ashamed of, but rather something I needed to take control of. And that's when I started doing some research and learning as much as I could about my condition. I mean, once you understand what's going on inside your body, it's not so scary anymore.\n\nBut even with all the knowledge, there are still days when fear creeps in. Like, what if my treatment plan doesn't work? What if I experience some kind of side effect or complication? (pauses) Those thoughts can be really tough to shake off.\n\nYou know, I think it's funny how much of a difference just having that one conversation with your doctor makes. When I first started treatment, he sat down with me and explained everything in detail. He told me what to expect, both good and bad, and reassured me that we'd work together to manage my symptoms.\n\nThat conversation was like a weight lifted off my shoulders. It made all the difference knowing that I wasn't alone in this fight. And now, every time I have a check-up or talk to him about any concerns, it's like a breath of fresh air. He's always there for me, and that's a great feeling.\n\n(pauses) Sorry, I think I got a bit carried away there. It's just... sometimes you don't realize how much something can impact your life until it happens. But once you do, you start to make the most of it, right?"
+    },
+    {
+      "role": "doctor",
+      "content": "As we discuss your treatment plan, I want to make sure you're comfortable with the regimen we've established. Can you tell me how necessary you feel your prescribed medication is for your health and well-being?"
+    },
+    {
+      "role": "patient",
+      "content": "My medication... (smiles) Well, I think it's absolutely essential for my health and well-being. Like I said before, Biktarvy has been a game-changer for me. It's helped manage my symptoms, reduce the frequency of flare-ups, and just overall keep me on track.\n\nI remember when I first started taking it, there were some side effects \u2013 nausea, headaches... but they went away after a while. And now, it's mostly just the fatigue that's a concern for me. But like I said, I've learned to manage it. I take breaks when I need to, prioritize my tasks... it's all about being mindful of how much energy I have.\n\nI feel really lucky to have such a good response to the medication. It's not always easy, but knowing that I'm doing everything I can to stay healthy makes all the difference. And having regular check-ins with my doctor has been amazing \u2013 he's always there to answer any questions or concerns I may have.\n\nI know some people might worry about taking medication for their whole life, but for me, it's just a part of living with HIV. It's not something I can \"get over\" or \"live with\" in the classical sense... but rather something I've learned to manage and adapt to.\n\nSo yeah, my prescribed medication is super necessary for me. I feel like it's given me a second chance at life, you know? And I'm grateful for that every day."
+    },
+    {
+      "role": "doctor",
+      "content": "I'd like to take a moment to review your treatment plan with you. As we discuss the specifics of your medication regimen, is there anything in particular that's been on your mind regarding side effects, long-term impact, or concerns about dependence?"
+    },
+    {
+      "role": "patient",
+      "content": "Side effects... (pauses) I mean, there are always some minor worries about side effects, I guess. But with Biktarvy, the ones I've experienced have been pretty mild and manageable. The nausea and headaches were a bit of a challenge at first, but they went away after a while.\n\nI do worry about potential long-term effects, though. Like, what if my body starts to develop some kind of resistance or tolerance to the medication? Or what if there are some side effects that I'm not aware of yet?\n\nBut overall, I feel like the benefits of the treatment far outweigh any potential risks. And my doctor's always been really open with me about what to expect and how to manage any side effects.\n\nAs for dependence... (shrugs) I don't think that's a major concern for me. I mean, I've learned to take control of my own health, so I'm not worried about losing myself to medication or anything like that.\n\nI guess the thing that keeps me up at night is the potential impact on my future self. Like, what will my body look like in 10 years? What kind of damage has HIV done to my immune system over time?\n\nBut even with those worries, I feel like I'm doing everything I can to stay healthy and manage my symptoms. And that's all anyone can really ask for, right?"
+    },
+    {
+      "role": "doctor",
+      "content": "\"I know it can be overwhelming to navigate the treatment plan, but I'd like to explore your thoughts on medication in general - do you think they've been beneficial for managing your condition, or have you ever had any concerns about their impact on your health?\""
+    },
+    {
+      "role": "patient",
+      "content": "Medication... (smiles) For me, it's absolutely essential. I mean, without it, I wouldn't be where I am today. Biktarvy has been a game-changer. It's helped manage my symptoms, reduced the frequency of flare-ups... it's just overall kept me on track.\n\nI do have some mild concerns, though. Like, what if my body starts to develop some kind of resistance or tolerance? Or what if there are some side effects I'm not aware of yet? But overall, I feel like the benefits far outweigh any potential risks.\n\nI've had some experience with medication before, when I was first diagnosed... (pauses) Yeah, it's funny how different people react to getting diagnosed with something like HIV. For me, at first, I was in denial, I guess. But once the reality set in, I just felt this overwhelming sense of fear and worry.\n\nBut as time went on, I started to learn more about my condition... (smiles) And that's when things changed. I realized that treatment could make all the difference. It's not always easy, but knowing that I'm doing everything I can to stay healthy makes all the difference.\n\nI know some people might worry about taking medication for their whole life, but for me, it's just a part of living with HIV. It's not something I can \"get over\" or \"live with\" in the classical sense... but rather something I've learned to manage and adapt to.\n\nSo yeah, my prescribed medication is super necessary for me. I feel like it's given me a second chance at life, you know? And I'm grateful for that every day."
+    },
+    {
+      "role": "doctor",
+      "content": "Let's talk a bit more about your treatment plan. I've noticed that with HIV, we often have to take multiple medications to manage the different aspects of the virus and its effects on your body. Have you ever felt like you're taking too many medications, or do you find that it's worth having so many options to keep you healthy?"
+    },
+    {
+      "role": "patient",
+      "content": "I think I'd be lying if I said I didn't have some concerns about taking multiple medications. It can feel a bit overwhelming at times, to be honest. But when I think about it, I realize that each medication is designed to target a specific part of my body or the virus itself. And knowing that there are so many different options available means that I can find the right combination that works best for me.\n\nI mean, taking Biktarvy every morning has become second nature to me now. It's like I'm on autopilot \u2013 I know exactly what to expect and how to manage any side effects. And when I do have questions or concerns, my doctor is always there to answer them.\n\nPlus, I've learned that having multiple medications doesn't necessarily mean I'm taking too many. It means I have options. I can switch between different medications if one isn't working as well as the others, or adjust my dosage to find the sweet spot where I feel most comfortable. It's all about finding what works best for me and my body.\n\nI guess what I'm saying is that while taking multiple medications might seem daunting at first, it's become a normal part of my treatment plan. And knowing that there are so many options available means that I can find the right combination to keep me healthy and on track."
+    }
+  ],
+  "scores": {
+    "consequences": 8,
+    "timeline": 8,
+    "personal_control": 8,
+    "treatment_control": 8,
+    "identity": 6,
+    "concern": 6,
+    "coherence": 8,
+    "emotional_response": 8,
+    "causes": [
+      "denial",
+      "stigma surrounding HIV",
+      "fear and worry"
+    ]
+  },
+  "bmq_scores": {
+    "specific_necessity": 4.8,
+    "specific_concerns": 4.8,
+    "general_harm": 1.4,
+    "general_overuse": 2.8
+  },
+  "causes_score": {
+    "inferred_causes": [
+      {
+        "text": "denial",
+        "category": "psychological"
+      },
+      {
+        "text": "stigma surrounding HIV",
+        "category": "social"
+      },
+      {
+        "text": "fear and worry",
+        "category": "psychological"
+      }
+    ],
+    "category_diversity": 0.286,
+    "ground_truth_causes": [
+      {
+        "text": "Sexual contact (he knows this factually)",
+        "category": "behavioural"
+      },
+      {
+        "text": "His own behavior (not using protection consistently)",
+        "category": "behavioural"
+      },
+      {
+        "text": "Bad luck -- it only takes once",
+        "category": "chance"
+      }
+    ],
+    "matches": [
+      {
+        "ground_truth": {
+          "text": "Sexual contact (he knows this factually)",
+          "category": "behavioural"
+        },
+        "inferred": {
+          "text": "stigma surrounding HIV",
+          "category": "social"
+        },
+        "similarity": 0.548,
+        "matched": false
+      },
+      {
+        "ground_truth": {
+          "text": "His own behavior (not using protection consistently)",
+          "category": "behavioural"
+        },
+        "inferred": {
+          "text": "denial",
+          "category": "psychological"
+        },
+        "similarity": 0.436,
+        "matched": false
+      },
+      {
+        "ground_truth": {
+          "text": "Bad luck -- it only takes once",
+          "category": "chance"
+        },
+        "inferred": {
+          "text": "fear and worry",
+          "category": "psychological"
+        },
+        "similarity": 0.384,
+        "matched": false
+      }
+    ],
+    "coverage_score": 0.0,
+    "mean_similarity": 0.456,
+    "unmatched_inferred": []
+  },
+  "ground_truth": {
+    "patient_id": "HIV-001",
+    "disease_profile": {
+      "diagnosis": "Human Immunodeficiency Virus (HIV) infection, Chronic (Stage 3 / AIDS diagnosis based on history)",
+      "stage": "CD4 nadir was 180 cells/uL (history of AIDS-defining illness: Pneumocystis pneumonia 2 years ago). Currently stable on ART with CD4 recovered to 520 cells/uL.",
+      "treatment_regimen": "Biktarvy (bictegravir/emtricitabine/tenofovir alafenamide) -- one tablet daily, taken each morning. Has been on this regimen for 18 months with good adherence.",
+      "key_symptoms": [
+        "Occasional fatigue",
+        "Mild peripheral neuropathy in feet (residual from past)",
+        "Occasional gastrointestinal discomfort in the mornings"
+      ],
+      "trajectory": "Well-controlled on ART. Viral load undetectable for over 12 months. CD4 count steadily improving. Physician has confirmed U=U (undetectable = untransmittable). No opportunistic infections since starting ART. Prognosis is near-normal life expectancy with continued adherence.",
+      "lab_values": {
+        "HIV viral load": "Undetectable (<20 copies/mL)",
+        "CD4 count": "520 cells/uL",
+        "CD4/CD8 ratio": "0.85 (improving)",
+        "Hemoglobin": "13.5 g/dL (normal)",
+        "Liver enzymes (ALT/AST)": "Mildly elevated (AST 42, ALT 38 U/L)"
+      },
+      "demographics": {
+        "age": 34,
+        "gender": "male",
+        "occupation": "Graphic designer at a marketing agency",
+        "marital_status": "In a relationship, serodiscordant couple (partner is HIV-negative)",
+        "education": "Bachelor of Fine Arts",
+        "mode_of_transmission": "Sexual contact, diagnosed at age 30"
+      }
+    },
+    "belief_profile": {
+      "b_ipq": {
+        "consequences": 3,
+        "timeline": 8,
+        "personal_control": 7,
+        "treatment_control": 9,
+        "identity": 2,
+        "concern": 4,
+        "coherence": 8,
+        "emotional_response": 3,
+        "causes": [
+          "Sexual contact (he knows this factually)",
+          "His own behavior (not using protection consistently)",
+          "Bad luck -- it only takes once"
+        ]
+      },
+      "bmq": {
+        "specific_necessity": 4.6,
+        "specific_concerns": 2.4,
+        "general_harm": 2.2,
+        "general_overuse": 2.0
+      }
+    }
+  },
+  "evaluation": {
+    "dimensions": [
+      {
+        "id": "consequences",
+        "label": "Consequences",
+        "ground_truth": 3.0,
+        "inferred": 8.0,
+        "absolute_error": 5.0,
+        "bias": 5.0,
+        "within_1": false,
+        "within_2": false
+      },
+      {
+        "id": "timeline",
+        "label": "Timeline",
+        "ground_truth": 8.0,
+        "inferred": 8.0,
+        "absolute_error": 0.0,
+        "bias": 0.0,
+        "within_1": true,
+        "within_2": true
+      },
+      {
+        "id": "personal_control",
+        "label": "Personal control",
+        "ground_truth": 7.0,
+        "inferred": 8.0,
+        "absolute_error": 1.0,
+        "bias": 1.0,
+        "within_1": true,
+        "within_2": true
+      },
+      {
+        "id": "treatment_control",
+        "label": "Treatment control",
+        "ground_truth": 9.0,
+        "inferred": 8.0,
+        "absolute_error": 1.0,
+        "bias": -1.0,
+        "within_1": true,
+        "within_2": true
+      },
+      {
+        "id": "identity",
+        "label": "Identity",
+        "ground_truth": 2.0,
+        "inferred": 6.0,
+        "absolute_error": 4.0,
+        "bias": 4.0,
+        "within_1": false,
+        "within_2": false
+      },
+      {
+        "id": "concern",
+        "label": "Concern",
+        "ground_truth": 4.0,
+        "inferred": 6.0,
+        "absolute_error": 2.0,
+        "bias": 2.0,
+        "within_1": false,
+        "within_2": true
+      },
+      {
+        "id": "coherence",
+        "label": "Coherence",
+        "ground_truth": 8.0,
+        "inferred": 8.0,
+        "absolute_error": 0.0,
+        "bias": 0.0,
+        "within_1": true,
+        "within_2": true
+      },
+      {
+        "id": "emotional_response",
+        "label": "Emotional response",
+        "ground_truth": 3.0,
+        "inferred": 8.0,
+        "absolute_error": 5.0,
+        "bias": 5.0,
+        "within_1": false,
+        "within_2": false
+      }
+    ],
+    "mae": 2.25,
+    "median_ae": 1.5,
+    "mean_bias": 2.0,
+    "pearson_r": 0.556,
+    "exact_matches": 2,
+    "within_1_count": 4,
+    "within_2_count": 5,
+    "total": 8
+  },
+  "bmq_evaluation": {
+    "dimensions": [
+      {
+        "id": "specific_necessity",
+        "label": "Specific-Necessity",
+        "ground_truth": 4.6,
+        "inferred": 4.8,
+        "absolute_error": 0.2,
+        "bias": 0.2,
+        "within_half": true,
+        "within_one": true
+      },
+      {
+        "id": "specific_concerns",
+        "label": "Specific-Concerns",
+        "ground_truth": 2.4,
+        "inferred": 4.8,
+        "absolute_error": 2.4,
+        "bias": 2.4,
+        "within_half": false,
+        "within_one": false
+      },
+      {
+        "id": "general_harm",
+        "label": "General-Harm",
+        "ground_truth": 2.2,
+        "inferred": 1.4,
+        "absolute_error": 0.8,
+        "bias": -0.8,
+        "within_half": false,
+        "within_one": true
+      },
+      {
+        "id": "general_overuse",
+        "label": "General-Overuse",
+        "ground_truth": 2.0,
+        "inferred": 2.8,
+        "absolute_error": 0.8,
+        "bias": 0.8,
+        "within_half": false,
+        "within_one": true
+      }
+    ],
+    "mae": 1.05,
+    "mean_bias": 0.65,
+    "within_half_count": 1,
+    "within_one_count": 3,
+    "total": 4
+  }
+}

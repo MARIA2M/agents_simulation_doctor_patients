@@ -1,0 +1,11 @@
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+.git/
+bipq_frontend/node_modules/
+bipq_frontend/dist/
+transcripts/
+data/
+*.md

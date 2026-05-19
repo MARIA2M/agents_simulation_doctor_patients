@@ -1,0 +1,401 @@
+{
+  "config": {
+    "model": "llama3.2",
+    "patient_model": "dolphin-llama3",
+    "embed_model": "nomic-embed-text",
+    "ollama_url": "http://localhost:11434",
+    "max_follow_ups": 2
+  },
+  "patient_id": "CLL-001",
+  "conversation": [
+    {
+      "role": "doctor",
+      "content": "Can you tell me how your CLL has impacted your usual activities and routines over time? For example, are there things that used to be easy for you now that take more effort or consideration?"
+    },
+    {
+      "role": "patient",
+      "content": ".. (pauses) Well, to be honest, CLL's had a pretty big impact on my life. I mean, it started with just little things at first - fatigue was always there, but I thought maybe I was just getting older or something. But then the night sweats showed up and that made me realize I needed to take this thing more seriously.\n\nNowadays, simple tasks like grocery shopping or going out for dinner can be exhausting. I have to pace myself, you know? Even walking from one room to another is a workout sometimes. And it's not just physical stuff - CLL's also affected my mental energy. It's hard to focus on anything for too long without feeling drained. My work life has taken a hit because of it.\n\nI used to love traveling and taking road trips, but now I have to be really careful about how much time I spend in the car or flying. One little trip can leave me feeling wiped out for days. And my social life... (chuckles) Let's just say I don't go out as much as I used to. It's hard to keep up with friends and family when you're always worried about your health.\n\nIt's funny, though - the thing that bothers me most is how it affects my daily routine. Like, I'll be making breakfast or something, and suddenly I'm thinking, \"Wait a minute, what if this cancer comes back?\" Or, \"What if my treatment doesn't work?\" It's like my brain's always on high alert, even when I shouldn't be.\n\nIt's been tough to adjust to all these little changes, but I'm trying. I just wish there was more of a sense of control over it all... (trails off)"
+    },
+    {
+      "role": "doctor",
+      "content": "\"Can you tell me, in your own words, how you envision this journey with your CLL coming to an end? What's your hope for the future regarding managing your condition?\" \n\n(Note: This approach invites the patient to share their personal perspective and feelings about their illness duration, allowing them to express themselves freely without being forced into a specific numeric frame of reference.)"
+    },
+    {
+      "role": "patient",
+      "content": "(pauses, collecting thoughts) To be honest, I don't know what the end looks like for me. I mean, my doctor says it's possible that treatment won't be needed for years, maybe even decades. But... (shrugs) That's hard to wrap my head around. It feels like a constant \"what if?\" hanging over me.\n\nI guess what I hope is that one day I can look back and say, \"You know what? CLL didn't define me.\" That it was just a part of my life for a while, but not the whole of it. I want to be able to go out with friends, take trips without worrying about getting tired... (laughs softly) I want to be able to enjoy life again.\n\nIt's funny, though - sometimes I imagine myself feeling better, more in control. Like, I'll see people who are older and healthier than me, and I'll think, \"That's what I should be like.\" But then I look in the mirror and... (chuckles) Well, I'm still here. And that's a good thing.\n\nI just wish there was more of a sense of hope for the future. Not just about getting better, but about living with CLL as part of my life. Like, what does that even mean? How do I make it work? (shakes head) Sorry, I don't know... It's hard to explain.\n\n(looks down, lost in thought for a moment before speaking again)\n\nI guess what I'm trying to say is... I want to be able to find some balance. Between living with CLL and living my life. That's all I really want."
+    },
+    {
+      "role": "doctor",
+      "content": "Can you tell me how much of an impact your CLL is having on your daily life, and whether you feel like you're able to make decisions about your treatment plan that feel right for you?"
+    },
+    {
+      "role": "patient",
+      "content": "(sighs) To be honest, it feels like CLL's having a huge impact on my daily life. I mean, even simple things like deciding what to eat or when to go to bed can be overwhelming because of the constant worry about my health. And yeah, I feel like I'm not really in control of my own life anymore. It's like this thing is dictating how I live and what I do.\n\nI've had discussions with my doctor about treatment options, but it feels like they're always trying to find ways to treat me instead of just accepting that CLL's here and we need to make the most of it. I'm not saying that's a bad thing, per se... it is. But sometimes I feel like I'm stuck in this limbo where I have to weigh the risks and benefits of every decision.\n\nLike, for example, should I take my medication or not? I know the pros and cons, but deep down, I want to be able to trust that everything's okay. And then there are things like travel plans... or big life decisions... (shrugs) It feels like CLL's always lurking in the background, making me question whether it's worth taking a risk.\n\n(pauses, collecting thoughts)\n\nI wish I felt more empowered to make decisions about my own body and life. But at the same time, I don't want to fight this thing head-on if there's no point. It feels like I'm stuck in this perpetual state of uncertainty, where every decision is a gamble.\n\n(looks up, eyes searching for answers) Can you help me understand what it means to live with CLL? What does that even look like? How do people make peace with having this thing in their lives? (voice cracks slightly) Sorry... I'm just really struggling with all of this."
+    },
+    {
+      "role": "doctor",
+      "content": "Can you tell me, from your perspective, how confident are you that the treatments we've discussed will really make a difference in managing your CLL symptoms? What do you think is the most important thing for treatment to accomplish for you?"
+    },
+    {
+      "role": "patient",
+      "content": "(taking a deep breath) Honestly, I'm not sure. I mean, my doctor says they're doing everything they can to manage my symptoms and slow down the progression of the disease, but... (pauses) It's hard to trust that anything is going to make a real difference. CLL's been going on for so long now, it feels like just another part of who I am.\n\nI guess what I'm hoping for is that treatment will help me feel more in control of my life again. Like, if I can get my energy back and be able to do things without worrying about getting tired all the time... (smiles slightly) That would mean a lot to me.\n\nBut at the same time, I don't want to hold out hope for something that might not happen. I've seen people who have been on treatment for years, only to still be dealing with the same symptoms. So, yeah, it's hard to feel confident about what treatment will really accomplish.\n\n(sighs) What I think is most important is just being able to live my life without constant worry and fear. Like, if I can find a way to make CLL feel like just one part of who I am, instead of the whole thing... (smiles wistfully) That would be amazing.\n\n(looks down, collecting thoughts)\n\nIt's funny, though - sometimes I think about what my life would have been like if I hadn't gotten diagnosed with CLL. Would I still be traveling? Would I still be working? Would I still be able to do all the things that bring me joy? (shrugs) I don't know.\n\nAll I know is that CLL's changed everything, and it's hard to wrap my head around what that means for my future. But I'm trying to focus on the present, and finding ways to make peace with who I am right now. That's all anyone can do, right?"
+    },
+    {
+      "role": "doctor",
+      "content": "\"Can you tell me, how often do you find that your CLL is affecting your daily life - like, does it impact what you can and can't do on a regular basis?\" \n\n(I make eye contact, lean forward slightly, and speak in a gentle tone to show I'm fully engaged and interested in their response.)"
+    },
+    {
+      "role": "patient",
+      "content": "(sighs) Honestly, my CLL affects my daily life pretty much every day. Even little things like deciding what to eat or when to go to bed can be overwhelming because of the constant worry about my health. Like, I'll be making breakfast, and suddenly I'm thinking, \"Wait a minute, what if this cancer comes back?\" Or, \"What if my treatment doesn't work?\" It's like my brain's always on high alert, even when I shouldn't be.\n\n(pauses)\n\nI'd say it impacts my daily life at least 5-7 days a week. Sometimes it feels like every single day is a struggle, you know? Like, I'll have good days and bad days, but overall, CLL just seems to be a constant presence in the back of my mind.\n\n(looks down)\n\nIt's funny, though... I used to think that having CLL would mean giving up on all the things I loved. But now I realize it's not about giving up - it's about finding ways to adapt and make life work for me, even with this thing in the picture. Like, I've learned to pace myself, take breaks when I need them, and prioritize my energy.\n\n(looks up)\n\nBut sometimes, despite all that effort, it still feels like CLL is winning. Like, I'll be feeling okay one day, and then suddenly I'll crash from fatigue or exhaustion. And that's just... really tough to deal with.\n\n(pauses again)\n\nI wish I could say that my CLL wouldn't affect me at all, but the truth is, it does. It affects everything from my work life to my social life to my daily routines. And sometimes, even when I'm feeling okay, there's still this underlying worry and fear that just hangs over me.\n\n(shrugs)\n\nI guess what I'm trying to say is... CLL might be a part of who I am now, but it doesn't have to define me."
+    },
+    {
+      "role": "doctor",
+      "content": "\"Can you tell me how worried you'd feel if your CLL were to suddenly get worse, not thinking about treatment options yet?\" \n\n(This allows the patient to express their level of concern in their own words, and also gives an opportunity for them to elaborate on their thoughts and feelings.)"
+    },
+    {
+      "role": "patient",
+      "content": "(takes a deep breath) Honestly? I'd be really scared. Like, terrified. I think about it all the time, even when I'm trying not to. What if my treatment doesn't work? What if it gets worse and I can't do anything to stop it? (pauses)\n\nI imagine myself waking up one morning and feeling like I've been hit by a truck. Fatigue that's debilitating, pain that's unbearable... just being able to get out of bed would be a struggle. And then I'd have to think about what I'm going to do next - whether it's go see my doctor or try some new treatment. (shakes head)\n\nIt's funny, but sometimes I'll be going about my day and suddenly this thought will hit me: \"What if that's the end?\" What if this is the last time I can do something with you? (looks down) It's a really scary feeling.\n\n(pauses again)\n\nBut at the same time... I don't want to think about it too much. If I start thinking about all the worst-case scenarios, it just gets me down. So I try to focus on the present and what I can control right now. (smiles slightly) That's easier said than done, though.\n\n(looks up)\n\nI guess what I'm trying to say is... even though I know that CLL could get worse at any time, I don't like to think about it too much. It's just too hard. But when it does come up, I want to be prepared and know what I need to do next. Does that make sense?"
+    },
+    {
+      "role": "doctor",
+      "content": "Can you tell me how clear things are to you when it comes to understanding what's happening with your CLL and how that might be affecting your life?"
+    },
+    {
+      "role": "patient",
+      "content": "(sighs) Honestly, I feel like I understand the basics of my CLL pretty well. My doctor explains everything in a way that makes sense to me, and I've done some research on my own too. But at the same time... it's still really confusing to think about all the different things that are going on with my body.\n\nI mean, take this concept of \"watch and wait\" - it sounds simple enough, but what does that even mean? Is it just a matter of sitting back and waiting for CLL to progress, or is there something more to it than that? (pauses)\n\nAnd then there's treatment. I know the pros and cons of different medications and therapies, but sometimes it feels like my doctor is trying to find ways to treat me instead of just accepting that CLL is a part of who I am. Like, I get it - they want to help me live a normal life as long as possible, but at the same time... don't they think about what's best for me? (looks up)\n\nIt's funny, though... sometimes I'll be having a conversation with my doctor or family members and we'll start talking about CLL, and suddenly it all becomes really clear. Like, I'll remember something they said or learned something new that makes sense of everything. But then the next time we talk, I'll forget what I just learned and it's like I'm starting from scratch again.\n\n(shrugs) I guess that's just how my brain works - sometimes things stick, but other times they don't. And when they don't... it can be really frustrating because I feel like I'm not in control of my own health anymore.\n\n(pauses)\n\nBut overall, I try to stay positive and focus on what I can control. Like, even though CLL is still a mystery to me sometimes, at least I know that I have options and choices when it comes to treatment and managing my symptoms. That's something, right? (smiles slightly)"
+    },
+    {
+      "role": "doctor",
+      "content": "\"Can you tell me how your CLL has been impacting your daily life and emotions overall?\" \n\n(This approach allows the patient to share their feelings and thoughts in their own words, without being asked to rate something on a scale.)"
+    },
+    {
+      "role": "patient",
+      "content": "(sighs) To be honest, my CLL's had a huge impact on my mental and emotional state. I feel like it's always there, lurking in the background, making me question everything. Like, what if this cancer comes back? What if treatment doesn't work? (pauses)\n\nIt's hard to explain, but sometimes I just feel like I'm waiting for the other shoe to drop. Like, my heart is always on high alert, expecting something bad to happen at any moment. And when it doesn't, I feel like I've wasted energy and time worrying about it.\n\n(looks down) But at the same time... there's this constant fear that CLL will become too much for me to handle. That it'll be a burden I can no longer carry. (pauses again)\n\nIt's funny, but sometimes I think I'm more anxious about living with CLL than I am about dying from it. Like, I know the risks of treatment and the potential side effects, but at least that way I have some control over my own life. When CLL is controlling every aspect of my life, it feels like I'm losing myself.\n\n(sighs) I've tried to talk to people about how I'm feeling, but it's hard to put into words what it's like to live with this constant sense of uncertainty and fear. It's like... you know when you're driving down the road and someone cuts you off? That's what it feels like when CLL is in charge - like someone keeps cutting me off and I'm just trying to stay on course.\n\n(looks up) But despite all the fears and worries, there are moments of peace. Like when I'm with loved ones or doing things that bring me joy. And in those moments... (pauses) it feels like CLL's not even there at all.\n\n(smiles slightly) I guess what I'm trying to say is... my CLL's a part of who I am now, but it doesn't have to define me. I want to be able to live a full and happy life, despite this constant presence in the background. That's all anyone can ask for, right?"
+    },
+    {
+      "role": "doctor",
+      "content": "Can you tell me, in your own words, what you think led to you developing CLL? What's something that stands out to you as potentially contributing to your illness?"
+    },
+    {
+      "role": "patient",
+      "content": "(sighs) Well... I've always thought that genetics might have played a role in my getting CLL. My mom passed away from cancer when she was just 50 years old, and I know my dad has been dealing with some health issues for years. So maybe there's something in our family history that contributed to me developing CLL.\n\n(pauses)\n\nI've also thought about how stressful life can be, especially in your 40s and 50s when you're supposed to be at the peak of your career and personal life. I mean, I was in a pretty good place when I got diagnosed - I had a good job, a loving partner... it felt like everything was falling into place. But then suddenly, this diagnosis comes out of nowhere and everything gets turned upside down.\n\n(looks down)\n\nI've also thought about how much we're exposed to these days - pesticides, pollution, UV radiation... all sorts of things that can potentially lead to cancer. I mean, I try to eat healthy, exercise regularly... but at the same time, there's just so much out there that you can't control.\n\n(shrugs) I don't know... maybe it was a combination of all these factors or something else entirely. But one thing I do know is that my CLL isn't just about me - it affects people around me too. My partner has had to take on more responsibilities, my friends have been more supportive than they would be if I weren't dealing with this... and my family's had to adjust to a new reality.\n\n(pauses)\n\nIt's funny, but sometimes I'll think about what I would do differently if I could go back in time. Would I try to reduce stress? Eat healthier? Exercise more? (laughs) Like that's going to make a difference now. But at the same time... maybe it's not too late to take care of myself and my health.\n\n(looks up)\n\nI guess what I'm trying to say is... there are a lot of factors that might have contributed to me developing CLL, but ultimately, it's just something that happened to me. And now, I've got to deal with the aftermath and figure out how to live with it."
+    },
+    {
+      "role": "doctor",
+      "content": "\"Can I just check in with you on how you're feeling about taking your medication, though? How necessary do you feel it is for managing your CLL symptoms and overall health?\"\n\n(Leans forward slightly, making eye contact, and waiting for the patient's response)"
+    },
+    {
+      "role": "patient",
+      "content": "(Taking a deep breath) Honestly, I think my medication is pretty important for managing my CLL symptoms. It's not a magic bullet or anything, but it does help me feel more stable and in control of my body. (pauses)\n\nI know some days I don't need to take it at all, and that's okay. But when I do need to take it, it helps me get through the tough days. Like, if I'm feeling really fatigued or experiencing pain, taking my medication can help alleviate those symptoms a bit.\n\n(Thoughtfully) I've been on this treatment for a while now, and I have to say, it's been pretty effective in keeping my CLL at bay. Of course, there are always risks involved, but my doctor has explained all the potential side effects and benefits to me, so I feel like I'm making informed decisions about my health.\n\n(Looks up) But, if I'm being completely honest, sometimes I worry that I might not need it after all. Like, what if my CLL goes into remission or something? (laughs) I know that's a pretty long shot, but it's hard not to think about the possibility.\n\n(Smiles slightly) Still, overall, I feel like my medication is an important tool in managing my CLL symptoms. It's not a cure-all, but it does help me stay on top of things and live life as normally as possible.\n\n(Pauses thoughtfully) You know, it's funny... sometimes I think about what would happen if I didn't take my medication at all. Would I still be here? Would CLL just decide to come back and haunt me again? (laughs) That's a pretty scary thought.\n\n(Sighs) But at the same time, I know that taking my medication is just one part of managing my overall health. It's not a guarantee against complications or side effects, but it does give me some peace of mind knowing that I'm doing everything I can to take care of myself.\n\n(Looks up) Does that make sense?"
+    },
+    {
+      "role": "doctor",
+      "content": "I'd like to check in with you about your treatment plan, are there any aspects of your medication that's been on your mind lately? For example, have you noticed any side effects or is there anything you're concerned about regarding the long-term impact of this therapy?"
+    },
+    {
+      "role": "patient",
+      "content": "(Taking a deep breath) Honestly, I've been trying to stay positive and focus on the benefits of my treatment. My doctor has explained all the potential risks and benefits to me, so I feel like I'm making informed decisions about my health.\n\n(Thoughtfully) One thing that's been on my mind lately is the potential long-term impact of this therapy. I know it can be effective in managing my CLL symptoms, but at the same time, I worry about the side effects and how they might affect me in the future.\n\n(Pauses)\n\nI've noticed some fatigue and joint pain, which are manageable with rest and medication. But sometimes I wonder if these side effects will become more severe or persistent over time. That's what keeps me up at night - worrying about the potential consequences of this treatment.\n\n(Looks up) My doctor reassures me that we'll monitor my health closely and adjust my treatment plan as needed. And that gives me some peace of mind. But still, it's hard not to think about the long-term implications of this therapy.\n\n(Smiles slightly) I guess what I'm trying to say is... I trust my doctor and his team to make informed decisions about my care. They're doing everything they can to help me manage my CLL symptoms, and that gives me confidence in our treatment plan.\n\n(Pauses thoughtfully)\n\nOne thing I'd like to discuss further is the possibility of adjusting my treatment schedule or adding other medications to help alleviate side effects. My doctor has mentioned it as a potential option, but I want to make sure we're exploring all available options before making any changes.\n\n(Looks up) Does that sound reasonable?"
+    },
+    {
+      "role": "doctor",
+      "content": "\"As we discuss your treatment options for CLL, I want to check in with you about your perspective on medications in general \u2013 do you think they're generally beneficial or are there any concerns you have about their potential impact on your health?\""
+    },
+    {
+      "role": "patient",
+      "content": "(Takes a deep breath)\n\nHonestly, I think medications can be a double-edged sword. On the one hand, they've saved countless lives and helped people manage their symptoms. But on the other hand, I worry about the long-term effects and potential side effects. Like, what's the trade-off? Is it worth taking something that might make me feel better in the short term if it means risking my health down the line?\n\n(Pauses)\n\nI've been on this treatment for a while now, and at first, it was amazing. I felt like a new person - energized, hopeful... but lately, I've started to wonder if it's really worth it. Is the fatigue and joint pain worth it? Can't we try something else?\n\n(Looks up)\n\nBut at the same time, I also know that CLL is a serious disease, and I need all the help I can get. So, I'm trying to weigh the pros and cons and make an informed decision about my treatment plan.\n\n(Smiles slightly) I guess what I'm trying to say is... medications are complicated. They're not just magic pills that make everything better. There's always a catch, and sometimes it feels like we're playing a game of roulette - will this medication work, or will it have unintended consequences?\n\n(Pauses thoughtfully)\n\nI do worry about the potential impact on my mental health, too. CLL is already taking a toll on my emotions, but medications can add to that stress. I've seen friends and family members struggle with anxiety and depression after starting treatment, so I'm trying to be mindful of that.\n\n(Looks up) But overall, I trust my doctor and his team to make informed decisions about my care. They're doing everything they can to help me manage my CLL symptoms, and that gives me confidence in our treatment plan.\n\n(Sighs) It's funny... sometimes I think about all the things I'd rather be doing with my life instead of taking medications every day. But at the same time, I know that CLL is a constant companion now, and I need to be proactive about managing it. So, I'm trying to find a balance between being proactive and not losing myself in the process.\n\n(Looks up) Does that make sense?"
+    },
+    {
+      "role": "doctor",
+      "content": "\"As we discuss your treatment plan for CLL, I wanted to touch on something that can be a concern for patients - the use of medications. Do you feel like doctors tend to prescribe too many medications?\" \n\n(This allows the patient to share their thoughts and feelings about medication overloads without feeling like they're being asked a numerical question.)"
+    },
+    {
+      "role": "patient",
+      "content": "(Taking a deep breath) Honestly, I've seen it happen with friends and family members - when someone starts on one treatment, but then gets added to another just because. It's like, do we really need all these medications? Can't we find what works for me and stick with it?\n\n(Pauses)\n\nI think sometimes doctors want to try different things to see if they can find something that works better. But I worry that we might be overdoing it - adding medication after medication just because. It feels like we're losing ourselves in the process of trying to manage our CLL.\n\n(Looks up) I've had friends who've taken five or six medications at once, and it's just overwhelming. They start feeling like they're on too many pills, and their side effects become unbearable. So, I get why doctors might want to try different things, but maybe we should be more mindful of the number of medications.\n\n(Smiles slightly) But at the same time, I know that CLL is a complex disease, and sometimes it takes multiple treatments to manage. My doctor always says that it's about finding what works for me, not just treating my symptoms. So, I trust him to make informed decisions about my care.\n\n(Pauses)\n\nI guess what I'm trying to say is... I think doctors have to be careful with medication overloads. We need to find the right balance between managing our CLL and not losing ourselves in the process. Maybe we can try a different approach - focusing on lifestyle changes, like diet and exercise, to help manage my symptoms.\n\n(Looks up) Does that make sense?"
+    }
+  ],
+  "scores": {
+    "consequences": 8,
+    "timeline": 8,
+    "personal_control": 5,
+    "treatment_control": 8,
+    "identity": 8,
+    "concern": 8,
+    "coherence": 6,
+    "emotional_response": 8,
+    "causes": [
+      "family history",
+      "stressful life",
+      "environmental factors"
+    ]
+  },
+  "bmq_scores": {
+    "specific_necessity": 4.8,
+    "specific_concerns": 4.8,
+    "general_harm": 4.2,
+    "general_overuse": 4.8
+  },
+  "causes_score": {
+    "inferred_causes": [
+      {
+        "text": "family history",
+        "category": "social"
+      },
+      {
+        "text": "stressful life",
+        "category": "psychological"
+      },
+      {
+        "text": "environmental factors",
+        "category": "social"
+      }
+    ],
+    "category_diversity": 0.286,
+    "ground_truth_causes": [
+      {
+        "text": "Genetics / family history",
+        "category": "biological"
+      },
+      {
+        "text": "Stress from work over the years",
+        "category": "psychological"
+      },
+      {
+        "text": "Environmental exposures (taught near an old industrial site)",
+        "category": "social"
+      }
+    ],
+    "matches": [
+      {
+        "ground_truth": {
+          "text": "Genetics / family history",
+          "category": "biological"
+        },
+        "inferred": {
+          "text": "family history",
+          "category": "social"
+        },
+        "similarity": 0.895,
+        "matched": true
+      },
+      {
+        "ground_truth": {
+          "text": "Stress from work over the years",
+          "category": "psychological"
+        },
+        "inferred": {
+          "text": "stressful life",
+          "category": "psychological"
+        },
+        "similarity": 0.48,
+        "matched": false
+      },
+      {
+        "ground_truth": {
+          "text": "Environmental exposures (taught near an old industrial site)",
+          "category": "social"
+        },
+        "inferred": {
+          "text": "environmental factors",
+          "category": "social"
+        },
+        "similarity": 0.436,
+        "matched": false
+      }
+    ],
+    "coverage_score": 0.333,
+    "mean_similarity": 0.604,
+    "unmatched_inferred": []
+  },
+  "ground_truth": {
+    "patient_id": "CLL-001",
+    "disease_profile": {
+      "diagnosis": "Chronic Lymphocytic Leukemia (CLL)",
+      "stage": "Rai Stage 0 (early stage), diagnosed 4 months ago",
+      "treatment_regimen": "Watch and wait (active surveillance) -- no current medication. Monthly blood draws for monitoring. Informed that treatment may not be needed for years, if at all.",
+      "key_symptoms": [
+        "Mild fatigue",
+        "Occasional night sweats",
+        "Palpable but non-enlarged lymph nodes in the neck"
+      ],
+      "trajectory": "Slow-progressing. Physician has indicated it may be years before treatment is needed. Stable white blood cell count over the past two draws.",
+      "lab_values": {
+        "WBC": "18,500 /uL (elevated)",
+        "Hemoglobin": "13.2 g/dL (normal range)",
+        "Platelets": "185,000 /uL (normal range)",
+        "Lymphocyte count": "14,200 /uL (elevated)",
+        "Beta-2 microglobulin": "2.8 mg/L (slightly elevated)"
+      },
+      "demographics": {
+        "age": 58,
+        "gender": "male",
+        "occupation": "High school math teacher",
+        "marital_status": "Married, two adult children",
+        "education": "Master's in Education"
+      }
+    },
+    "belief_profile": {
+      "b_ipq": {
+        "consequences": 7,
+        "timeline": 9,
+        "personal_control": 3,
+        "treatment_control": 6,
+        "identity": 5,
+        "concern": 8,
+        "coherence": 4,
+        "emotional_response": 8,
+        "causes": [
+          "Genetics / family history",
+          "Stress from work over the years",
+          "Environmental exposures (taught near an old industrial site)"
+        ]
+      },
+      "bmq": {
+        "specific_necessity": 3.4,
+        "specific_concerns": 2.8,
+        "general_harm": 3.0,
+        "general_overuse": 2.5
+      }
+    }
+  },
+  "evaluation": {
+    "dimensions": [
+      {
+        "id": "consequences",
+        "label": "Consequences",
+        "ground_truth": 7.0,
+        "inferred": 8.0,
+        "absolute_error": 1.0,
+        "bias": 1.0,
+        "within_1": true,
+        "within_2": true
+      },
+      {
+        "id": "timeline",
+        "label": "Timeline",
+        "ground_truth": 9.0,
+        "inferred": 8.0,
+        "absolute_error": 1.0,
+        "bias": -1.0,
+        "within_1": true,
+        "within_2": true
+      },
+      {
+        "id": "personal_control",
+        "label": "Personal control",
+        "ground_truth": 3.0,
+        "inferred": 5.0,
+        "absolute_error": 2.0,
+        "bias": 2.0,
+        "within_1": false,
+        "within_2": true
+      },
+      {
+        "id": "treatment_control",
+        "label": "Treatment control",
+        "ground_truth": 6.0,
+        "inferred": 8.0,
+        "absolute_error": 2.0,
+        "bias": 2.0,
+        "within_1": false,
+        "within_2": true
+      },
+      {
+        "id": "identity",
+        "label": "Identity",
+        "ground_truth": 5.0,
+        "inferred": 8.0,
+        "absolute_error": 3.0,
+        "bias": 3.0,
+        "within_1": false,
+        "within_2": false
+      },
+      {
+        "id": "concern",
+        "label": "Concern",
+        "ground_truth": 8.0,
+        "inferred": 8.0,
+        "absolute_error": 0.0,
+        "bias": 0.0,
+        "within_1": true,
+        "within_2": true
+      },
+      {
+        "id": "coherence",
+        "label": "Coherence",
+        "ground_truth": 4.0,
+        "inferred": 6.0,
+        "absolute_error": 2.0,
+        "bias": 2.0,
+        "within_1": false,
+        "within_2": true
+      },
+      {
+        "id": "emotional_response",
+        "label": "Emotional response",
+        "ground_truth": 8.0,
+        "inferred": 8.0,
+        "absolute_error": 0.0,
+        "bias": 0.0,
+        "within_1": true,
+        "within_2": true
+      }
+    ],
+    "mae": 1.375,
+    "median_ae": 1.5,
+    "mean_bias": 1.125,
+    "pearson_r": 0.808,
+    "exact_matches": 2,
+    "within_1_count": 4,
+    "within_2_count": 7,
+    "total": 8
+  },
+  "bmq_evaluation": {
+    "dimensions": [
+      {
+        "id": "specific_necessity",
+        "label": "Specific-Necessity",
+        "ground_truth": 3.4,
+        "inferred": 4.8,
+        "absolute_error": 1.4,
+        "bias": 1.4,
+        "within_half": false,
+        "within_one": false
+      },
+      {
+        "id": "specific_concerns",
+        "label": "Specific-Concerns",
+        "ground_truth": 2.8,
+        "inferred": 4.8,
+        "absolute_error": 2.0,
+        "bias": 2.0,
+        "within_half": false,
+        "within_one": false
+      },
+      {
+        "id": "general_harm",
+        "label": "General-Harm",
+        "ground_truth": 3.0,
+        "inferred": 4.2,
+        "absolute_error": 1.2,
+        "bias": 1.2,
+        "within_half": false,
+        "within_one": false
+      },
+      {
+        "id": "general_overuse",
+        "label": "General-Overuse",
+        "ground_truth": 2.5,
+        "inferred": 4.8,
+        "absolute_error": 2.3,
+        "bias": 2.3,
+        "within_half": false,
+        "within_one": false
+      }
+    ],
+    "mae": 1.725,
+    "mean_bias": 1.725,
+    "within_half_count": 0,
+    "within_one_count": 0,
+    "total": 4
+  }
+}

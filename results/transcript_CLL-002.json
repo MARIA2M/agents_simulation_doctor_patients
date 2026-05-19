@@ -1,0 +1,402 @@
+{
+  "config": {
+    "model": "llama3.2",
+    "patient_model": "dolphin-llama3",
+    "embed_model": "nomic-embed-text",
+    "ollama_url": "http://localhost:11434",
+    "max_follow_ups": 2
+  },
+  "patient_id": "CLL-002",
+  "conversation": [
+    {
+      "role": "doctor",
+      "content": "\"Can you tell me a bit more about how CLL has impacted your ability to do everyday things, like work, spend time with family and friends, or engage in hobbies? How does it feel to live with this illness on a day-to-day basis?\""
+    },
+    {
+      "role": "patient",
+      "content": "(sigh) It's just... everything's different now. I used to be so active, loved my job, was always on the go. Now, just getting out of bed feels like an accomplishment. Simple things like taking a shower or doing laundry are exhaustion-inducing activities. And don't even get me started on trying to keep up with family events or social gatherings... it's like I'm constantly playing catch-up, making excuses. (pauses)\n\nI feel so stuck. Like, I'm just going through the motions of life, but I'm not really living anymore. The fatigue is constant, it doesn't even get worse on days when I have appointments or treatments. It's just... there. All the time. And the infections, I've lost count of how many sinus infections I've had in the past year alone. It's like my body just can't fight anything off anymore.\n\n(looks down, her voice barely above a whisper) I feel so grateful to be alive, but at the same time... what's the point? I mean, I'm not getting any younger, and this illness is just going to keep getting worse. (pauses again, collecting herself)\n\nBut, you know, the treatment has been a game-changer for me. Ibrutinib's really made all the difference. The swollen lymph nodes are gone, my energy levels are stable... it's like a weight's been lifted off my shoulders. (smiles slightly) So, even though CLL's taken over my life in so many ways, I'm just trying to focus on the good things. Like being able to walk down the street without needing an oxygen tank or feeling like I'm going to pass out from exhaustion. That's progress, right?"
+    },
+    {
+      "role": "doctor",
+      "content": "\"I'd like to talk to you about how you're thinking about your illness progression. Can you tell me, in general, what you think will be the duration of this disease and any treatments you'll need?\""
+    },
+    {
+      "role": "patient",
+      "content": "(sighs) Honestly, I don't know... (pauses) I feel like it's going to get worse before it gets better. It's hard for me to see a light at the end of the tunnel because the treatment's made me realize how far I've fallen. But, I guess that's just the nature of CLL. It's always changing, always evolving. (looks up) My doctor says we're in partial remission, which sounds good on paper, but it doesn't feel like much when you're living with this every day.\n\nI think about my husband, and how he used to be so strong... (pauses again) He was the rock of our family, and now I'm the one carrying the weight. It's hard for me to see a future without him by my side. CLL's taken away so much from me already, I don't know if I have the strength to keep going on.\n\n(looks down, her voice barely above a whisper) But at the same time... what choice do I have? This is my reality now. I'm just trying to make the best of it and find moments of joy in the midst of all this. Like, today was a good day because we had lunch together, just me and my daughter. That's something to hold onto.\n\n(takes a deep breath) As for treatments... I don't know what the future holds. My doctor says we'll continue with ibrutinib for now, but I'm sure we'll have to make changes down the line. It's hard for me to think that far ahead because it feels like one day, I won't even recognize myself. (smiles faintly) But I guess that's just life, right? Uncertainty and all that.\n\n(looks up, a hint of determination in her eyes) But I'm determined to make the most of whatever time I have left. For my family, for myself... I want to live as fully as possible, even if it means finding new ways to face each day with CLL."
+    },
+    {
+      "role": "doctor",
+      "content": "\"I want to understand how you're feeling about managing your CLL today. Can you tell me how much of a role do you think you have in controlling the progression of your illness, and what that feels like for you?\""
+    },
+    {
+      "role": "patient",
+      "content": "(sighs) To be honest, I feel like I'm just along for the ride. My body's already been compromised so much by CLL that I don't even know if I can make a difference anymore. It's like my immune system's just... (pauses, searching for words) ...defunct or something.\n\nI try to follow my treatment plan, take my meds, attend appointments... but sometimes it feels like it's all just going through the motions. Like, I'm just checking boxes on some list of things to do instead of actually having control over what's happening in my body. (shrugs)\n\nIt's hard for me to wrap my head around the idea that I could be doing something to slow down CLL or even reverse it. That feels like magic to me right now. (smiles wryly) I mean, I'm grateful for ibrutinib and all it's done, but at the same time... it's just not fair. Why can't my body just fight this thing on its own?\n\nSometimes I get frustrated with myself because I feel like I should be doing more. But then I look in the mirror and I see a woman who's barely holding on. (shakes head) It's hard to muster up any motivation when it feels like everything's just slipping away from me.\n\nI guess what I'm trying to say is... I don't really feel like I have any control over this illness. It's just something that's always there, lurking in the background, waiting to pounce. (looks down, her voice barely above a whisper) And sometimes it feels like I'm just at its mercy.\n\n(takes a deep breath and looks up) But... at least I have my family now. They're all I've got left of him. (pauses, collecting herself) And as long as they need me, that's something to hold onto."
+    },
+    {
+      "role": "doctor",
+      "content": "Can you tell me, in your own words, how confident you are that the treatments we're discussing will really make a difference in managing your CLL?\n\n(Active listening and nodding to show empathy while waiting for their response)"
+    },
+    {
+      "role": "patient",
+      "content": "(sighs) Honestly? I'm scared. But not because I don't trust my doctor or the treatment... it's just that this disease has been so relentless, I've lost count of how many times I've had to adjust to a new reality. And even with ibrutinib, I know there are going to be setbacks and changes along the way.\n\nI'm scared because I see myself in my husband's condition when he was diagnosed... (pauses) He took it one day at a time, and that's exactly what I need to do now. But it's hard not to feel like this is a never-ending battle, and that the side effects of the treatment could be worse than the disease itself.\n\nI've heard horror stories about CLL getting resistant to treatments... (shudders) The thought of going through all that again, only to have my body shut down on me... it's just too much to bear. But at the same time, I know I have to stay positive and focus on the good things, like being able to live a relatively normal life.\n\n(looks up, determination in her eyes) So, yeah... I'm scared, but I'm not going to let that fear control me. I'll take it one day at a time, just like my husband taught me. (smiles slightly) And if all else fails, I'll have my family by my side, and that's something to hold onto.\n\n(pauses, collecting her thoughts) I guess what I'm trying to say is... I don't know if the treatments will make a difference, but I do know they're worth it. Every day, every moment, is a gift. And even though CLL may be taking over my life, I won't let it define me."
+    },
+    {
+      "role": "doctor",
+      "content": "\"Can you tell me how often your CLL symptoms actually happen, rather than just how much they bother you?\" \n\n(or)\n\n\"How would you describe your typical experience of living with CLL - do you feel like it's always present in the background or does it really start to impact your daily life at certain times?\""
+    },
+    {
+      "role": "patient",
+      "content": "(sighs) Ah, my symptoms... they're constant companions, really. The fatigue is something I wake up with every morning, and it only gets worse throughout the day. I'd say about 80% of my days are spent feeling exhausted, like I'm running on empty all the time. (pauses)\n\nAnd then there's the infections. Like I said, I've lost count of how many sinus infections I've had in the past year alone. It feels like my body just can't fight anything off anymore. (shakes head) And it's not just the number of infections that bothers me - it's the frequency of them too. I feel like I'm always on the lookout for a new infection, waiting for the other shoe to drop.\n\nAs for the swollen lymph nodes... they were gone after the treatment started working, but now and then they come back. It's hard to keep track of when they'll reappear, which makes it even more frustrating. (sighs)\n\nBut, you know, it's not just the physical symptoms that are a problem - it's the way CLL affects my mental state too. I get anxious about my treatment schedule, worried that I'm going to miss something important or forget to take my meds on time. And then there's the worry about how my family will cope without me if... (pauses) well, if anything happens to me.\n\n(takes a deep breath) Living with CLL is like having a constant companion in my head. It's always there, whispering doubts and fears into my ear. Sometimes I feel like I'm just going through the motions of life, waiting for the inevitable. But other times... (pauses, looking up) other times I manage to find moments of joy, like when I have lunch with my daughter or watch a movie that makes me laugh.\n\nIt's funny - people always ask me how I do it, how I keep going despite everything. And my answer is... I don't know. Sometimes I feel like I'm just holding on by a thread, waiting for the other shoe to drop. But at the same time, I have this sense of resilience that I didn't know I had. Maybe it's just CLL-fueled denial or something, but I keep telling myself that every day is a gift, and I'll make the most of it while I can."
+    },
+    {
+      "role": "doctor",
+      "content": "Can I ask, how worried do you get when you think about your CLL and what that might mean for your future?"
+    },
+    {
+      "role": "patient",
+      "content": "(sighs) Oh, I worry all the time. It's like... my mind is always racing with \"what ifs\" and \"maybes\". What if my treatment stops working? What if the cancer comes back? What if I have to deal with some new side effect that I haven't thought of yet? (shakes head)\n\nIt's hard to explain, but sometimes it feels like CLL is living in a separate room in my mind. It's always there, watching me, waiting for its moment to pounce. And when it does... (pauses) well, let's just say I'm not exactly prepared for that.\n\nI worry about my future, about what will happen next. Will I still be able to see my grandkids grow up? Will I be able to travel or have a social life again? These are things I used to take for granted, and now... (sighs) it's hard to even imagine living like that.\n\nBut at the same time, I try not to let those worries consume me. I focus on the present moment, on what I can control, and on the people who care about me. That's what gets me through the tough days. Knowing that my family is here for me, that they'll support me no matter what.\n\n(pauses, collecting her thoughts) You know, it's funny... sometimes I think about my husband and how he handled his cancer diagnosis. He was so brave, so strong, and I feel like I'm not even half the person he was. But at the same time, I try to channel some of that strength into myself. I take a deep breath, remind myself that I've made it this far, and that I can keep going.\n\n(looks up, determination in her eyes) I won't give up. Not yet, anyway. I'll keep fighting, one day at a time, until... well, until whenever that is. But for now, I'm just taking it one step at a time, trying to find joy in the little things, and holding onto my family as tight as I can."
+    },
+    {
+      "role": "doctor",
+      "content": "Can you tell me how confident you are in understanding what's happening with your CLL, and whether you feel like you have all the information you need to make informed decisions about your care?"
+    },
+    {
+      "role": "patient",
+      "content": "(sighs) Honestly, I'd say I'm just trying to keep up. CLL's a complex disease, and sometimes it feels like there's always something new to learn or worry about. My doctor does an amazing job of explaining things to me, but it can be overwhelming at times. (pauses)\n\nI feel like I have some understanding of my treatment plan and what to expect, but there are still so many questions swirling around in my head. Like, how will CLL respond to changes in my treatment? What are the potential side effects of ibrutinib? And what about all the different tests and scans I need to go through \u2013 do they really help us understand what's going on inside me? (shrugs)\n\nI wish there was a way for me to have a crystal ball, you know? To see exactly what the future holds. But at the same time, I'm trying not to get too caught up in worrying about all the unknowns. My doctor says we'll work together to make informed decisions, and that gives me some peace of mind.\n\n(takes a deep breath) I guess what I'm trying to say is... I'm doing my best to understand CLL and my treatment plan. It's not always easy, but I'm determined to stay on top of things and advocate for myself. That's the only way I can feel truly in control of my life right now.\n\n(looks up, a hint of frustration in her eyes) But sometimes it feels like there's just so much information out there \u2013 all these different options and treatments and trials... it's hard to know where to start or what's really going on. (sighs)\n\nI wish I could just have a simple answer, you know? \"This is what will happen next.\" But life with CLL isn't like that. It's messy and complicated and sometimes downright scary. (pauses, collecting her thoughts) So, yeah... I'm just trying to take it one day at a time and trust my doctor to guide me through all this."
+    },
+    {
+      "role": "doctor",
+      "content": "Can you tell me how you feel when you think about CLL, whether it's the day-to-day challenges or the bigger picture of your life with this condition? How does it make you feel emotionally at this moment?"
+    },
+    {
+      "role": "patient",
+      "content": "(sighs) Honestly, it feels like CLL is just a part of my life now. It's always there, lurking in the background, waiting to pounce. Sometimes I feel like I'm just going through the motions of life, waiting for the inevitable. But other times... (pauses, looking up) other times I manage to find moments of joy, like when I have lunch with my daughter or watch a movie that makes me laugh.\n\nIt's funny - people always ask me how I do it, how I keep going despite everything. And my answer is... I don't know. Sometimes I feel like I'm just holding on by a thread, waiting for the other shoe to drop. But at the same time, I have this sense of resilience that I didn't know I had.\n\nI think about my husband, and how he handled his cancer diagnosis. He was so brave, so strong, and I feel like I'm not even half the person he was. (pauses) But I try to channel some of that strength into myself. I take a deep breath, remind myself that I've made it this far, and that I can keep going.\n\n(pauses, collecting her thoughts) You know, sometimes I think about all the things I used to do, all the things I used to want to do. I'd love to travel again, to see my grandkids grow up, to have a social life... (sighs) But CLL keeps getting in the way.\n\nIt makes me feel anxious, worried, and scared. It makes me wonder what's going to happen next, whether I'll still be able to do the things I love. But it also makes me grateful for every day I have, for every moment I get to spend with my family and friends.\n\n(looks up, determination in her eyes) So, yeah... CLL is a part of my life now, but I'm not going to let it define me. I'm going to keep fighting, one day at a time, until... well, until whenever that is. But for now, I'm just taking it one step at a time, trying to find joy in the little things, and holding onto my family as tight as I can.\n\n(pauses, looking down) Sometimes, when I'm feeling really low, I'll look over at my husband's picture on my phone or computer, and I'll think about all the things we used to do together. We'd go for walks, have picnics, watch movies... (smiles slightly) Those were good times.\n\n(looks up, a hint of sadness in her eyes) But now, those things are just memories. And it's hard not to get caught up in the grief and the sadness that comes with losing someone I love.\n\n(takes a deep breath) So, yeah... CLL makes me feel all sorts of emotions. It makes me angry, sad, scared, and anxious. But it also makes me grateful for every day I have, and for the people who care about me.\n\n(smiles slightly) And that's what gets me through the tough days. Knowing that my family is here for me, that they'll support me no matter what."
+    },
+    {
+      "role": "doctor",
+      "content": "\"Can you tell me, in your own words, what you think might have led to your CLL diagnosis?\" \n\n(This allows the patient to share their perspective on the cause of their illness without being forced into a specific response.)"
+    },
+    {
+      "role": "patient",
+      "content": "(sighs) I've always thought that maybe... just maybe... my luck ran out. You know, when you're younger and healthier, it's easy to think that anything can happen to anyone at any time. But as we get older, we start to realize that there are some things we just can't control.\n\nI've also thought about how stress might have played a role. I used to work really hard, always pushing myself to be better and achieve more. And sometimes, that took a toll on my body. Maybe all those years of hard work finally caught up with me.\n\nAnd then there's genetics. My mom had breast cancer when she was younger, and I've always wondered if maybe it ran in our family. But at the same time, I know that CLL is caused by mutations in the BCL2 gene, which is a very specific thing. So, even though my mom had cancer, I don't think that's what led to my diagnosis.\n\n(pauses) I guess what I'm trying to say is... I don't really know for sure why I got CLL. It just happened, and now I'm dealing with it. But I do know that it's changed me in ways I never thought possible. It's made me realize how precious life is, and how quickly things can change.\n\n(looks down) Sometimes, when I'm feeling really low, I'll think about all the things I used to take for granted. Like being able to walk outside without getting tired, or being able to have a conversation without having to worry about my words getting in the way because of my health. Those are things that I miss, and they're hard to deal with.\n\n(takes a deep breath) But at the same time, I'm trying not to get too caught up in all the what-ifs. What if this had happened 10 years ago? What if I'd been more proactive about my health? These are questions that I'll never have answers to, and they're hard to live with.\n\n(looks up) But for now, I'm just trying to take it one day at a time. I'm focusing on the present moment, and trying to find joy in the little things. That's what gets me through the tough days."
+    },
+    {
+      "role": "doctor",
+      "content": "As we discuss the treatment plan, I want to make sure we're on the same page - can you tell me how you feel about taking your prescribed medication? Are there any concerns or questions you have about it that I should be aware of?\n\n(Note: This question is a gentle way to gauge the patient's comfort level with their treatment plan and identify potential areas for discussion or reassurance.)"
+    },
+    {
+      "role": "patient",
+      "content": "(sighs) Honestly, I feel like I'm just doing what my doctor tells me to do. I trust her completely, but at the same time, there are always questions in the back of my mind. Like, is this really the best course of action? Are the benefits worth the risks?\n\n(pauses) Sometimes I worry about side effects, you know? The diarrhea and joint aches can be pretty miserable, especially when they're bad. But at the same time, I know that's a small price to pay for the fact that it's working and keeping my CLL under control.\n\n(looks up) I do have some concerns, though. What if this treatment doesn't work in the long run? What if I need to switch to something else or try a different approach? Those are questions that keep me up at night, wondering what could be lurking around the corner.\n\n(takes a deep breath) But overall, I feel like my doctor is doing everything she can for me. She's always explaining things in a way that makes sense, and she listens to all my concerns. So, yeah... I'm not exactly thrilled with the idea of taking medication every day, but I know it's necessary.\n\n(smiles slightly) And hey, at least I have you to talk to about it, right? (laughs slightly)\n\n(pauses) But seriously, I just want to make sure that my doctor is doing everything she can for me. That's all anyone can ask for, right?\n\n(looks down, a hint of frustration in her eyes) Sometimes I feel like there are always going to be questions and concerns. Like, no matter how much information you have or how smart you are, you're still just winging it at some point. And that's scary.\n\n(takes a deep breath) But for now, I'm trying not to get too caught up in all the what-ifs. What if this treatment works and I can go back to normal? What if... (pauses, collecting her thoughts) No, I won't go down that road again. Today is today, and we'll just take it one day at a time.\n\n(looks up) So, yeah... I'm on board with the medication plan for now. But if anything changes or if I start to have any concerns, you're the first person I'm going to talk to."
+    },
+    {
+      "role": "doctor",
+      "content": "As we discuss the treatment plan for your CLL, I want to make sure you're comfortable with the medication regimen we've chosen. Can I ask, are there any side effects or concerns you have about the medication that we should be aware of, and would like to discuss further?"
+    },
+    {
+      "role": "patient",
+      "content": "(sighs) You know, it's funny... people always think that taking medicine is easy. But it's not. It's hard to swallow pills every day, no matter how much I trust my doctor or the medication itself. Sometimes I worry about what side effects might come from it, like diarrhea and joint aches. Those things can be really miserable when they happen.\n\n(pauses) But at the same time, I know that ibrutinib is doing something to help my CLL, and that's all that matters. It's not perfect, I'm sure there are risks involved, but I trust my doctor and her team to tell me what's safe for me.\n\n(looks up) I do have some concerns, though. What if this treatment doesn't work in the long run? What if I need to switch to something else or try a different approach? Those are questions that keep me up at night, wondering what could be lurking around the corner.\n\n(takes a deep breath) But overall, I feel like my doctor is doing everything she can for me. She's always explaining things in a way that makes sense, and she listens to all my concerns. So, yeah... I'm not exactly thrilled with the idea of taking medication every day, but I know it's necessary.\n\n(smiles slightly) And hey, at least I have you to talk to about it, right? (laughs slightly)\n\n(pauses) But seriously, I just want to make sure that my doctor is doing everything she can for me. That's all anyone can ask for, right?\n\n(looks down, a hint of frustration in her eyes) Sometimes I feel like there are always going to be questions and concerns. Like, no matter how much information you have or how smart you are, you're still just winging it at some point. And that's scary.\n\n(takes a deep breath) But for now, I'm trying not to get too caught up in all the what-ifs. What if this treatment works and I can go back to normal? What if... (pauses, collecting her thoughts) No, I won't go down that road again. Today is today, and we'll just take it one day at a time.\n\n(looks up) So, yeah... I'm on board with the medication plan for now. But if anything changes or if I start to have any concerns, you're the first person I'm going to talk to.\n\n(pauses) You know, sometimes when I'm feeling really low, I'll think about all the things I used to do, all the things I used to want to do. And it's hard not to get caught up in those thoughts. But then I remember why I'm taking this medication, and that gives me hope.\n\n(smiles slightly) So, yeah... CLL might be a part of my life now, but I'm not going to let it define me. I'm going to keep fighting, one day at a time, until... well, until whenever that is. But for now, I'm just taking it one step at a time, trying to find joy in the little things, and holding onto my family as tight as I can.\n\n(looks down, a hint of sadness in her eyes) And sometimes, when I'm feeling really low, I'll think about all the things we used to do together. We'd go for walks, have picnics, watch movies... (smiles slightly) Those were good times.\n\n(takes a deep breath) But that's okay. I know those days are behind me now, and it's time to focus on what's in front of me. One day at a time."
+    },
+    {
+      "role": "doctor",
+      "content": "Let's take a moment to talk about your treatment plan. As we discuss the various options available to you, I want to make sure you feel comfortable with the approach we're taking. On a more personal note, how do you feel about medicines in general - do you think they cause more harm than good?"
+    },
+    {
+      "role": "patient",
+      "content": "(sighs) Honestly, I'm not really sure. I mean, I know that medicines can be helpful and save lives, but sometimes I worry about the side effects and the risks involved. (pauses)\n\nI've always been someone who trusts my doctor and her team to tell me what's safe for me, but at the same time, I think it's natural to have some concerns. I mean, we're talking about our bodies here - they're the ones that are going to be affected by these medicines.\n\n(looks up) But when it comes down to it, I do believe that medicines can be a lifesaver. My ibrutinib has been working incredibly well for me so far, and I trust my doctor completely. She's always explaining things in a way that makes sense, and she listens to all my concerns.\n\n(smiles slightly) So, yeah... I'm not saying that medicines are perfect or anything, but I do think they can be a powerful tool when used correctly.\n\n(pauses) You know, sometimes I think about all the things I've learned about CLL and its treatment. It's like, my brain is constantly processing new information and trying to make sense of it all. But at the same time, I'm also trying to stay present and focused on what matters most - spending time with my loved ones and enjoying life.\n\n(takes a deep breath) So, yeah... I guess what I'm saying is that medicines can be scary, but they can also be incredibly helpful. It's all about finding that balance and working with your doctor to find the best approach for you.\n\n(looks down, a hint of sadness in her eyes) And sometimes, when I'm feeling really low, I'll think about my husband and how he handled his cancer diagnosis. He was so brave, so strong... (pauses)\n\nBut even though it's hard to see right now, I know that I'm not alone in this fight. I have my doctor, my family, and friends who care about me and want to help. And as long as I've got that support, I know I can face whatever comes next.\n\n(smiles slightly) So, yeah... medicines might be scary, but they're also a reminder that there's always hope."
+    },
+    {
+      "role": "doctor",
+      "content": "\"So, I wanted to touch on your treatment plan with CLL. Have you ever noticed that we seem to be prescribing multiple medications to manage your condition? Do you feel like doctors tend to prescribe too many medications?\""
+    },
+    {
+      "role": "patient",
+      "content": "(pauses, collecting her thoughts) You know, it's funny... when people ask me how I do it, I always say that I don't know. But sometimes I think that maybe, just maybe, the answer lies in how we're managing my CLL. (smiles slightly)\n\nI mean, taking ibrutinib every day is a big part of my treatment plan, and it's working incredibly well for me so far. And then there are all these other medications... (pauses) I think what I'm trying to say is that maybe we need to rethink how we're prescribing medications.\n\n(looks up) I don't know if doctors tend to prescribe too many medications or not. What I do know is that my doctor and her team seem to be doing everything they can for me, and I trust them completely. (smiles slightly)\n\nBut at the same time... (pauses) I've noticed that sometimes we're adding new medications to my regimen, and it feels like there are a lot of different pieces working together. It's hard not to feel overwhelmed by all the information and the constant stream of new pills and dosages.\n\n(takes a deep breath) Maybe what I'm trying to say is... I wish we could find a way to simplify things a bit. Make sure that every medication is doing its job, and that there aren't any unnecessary side effects or interactions. (smiles slightly)\n\nYou know, it's funny... sometimes when I'm feeling really low, I'll think about all the things I used to take for granted. Like being able to walk outside without getting tired, or being able to have a conversation without having to worry about my words getting in the way because of my health.\n\n(looks down, a hint of sadness in her eyes) Those were good times... and now it's like we're constantly navigating this complex web of medications and dosages. (pauses)\n\nBut I guess what I'm trying to say is... maybe that's just part of living with CLL. Maybe we need to find ways to adapt and adjust, even when things get complicated. (smiles slightly) And maybe, just maybe, there are ways to simplify things a bit.\n\n(looks up) So, yeah... I don't know if doctors tend to prescribe too many medications or not. What I do know is that I want to make sure that every medication is doing its job, and that we're finding the best approach for me. (smiles slightly)"
+    }
+  ],
+  "scores": {
+    "consequences": 8,
+    "timeline": 8,
+    "personal_control": 3,
+    "treatment_control": 9,
+    "identity": 8,
+    "concern": 8,
+    "coherence": 6,
+    "emotional_response": 8,
+    "causes": [
+      "luck",
+      "stress",
+      "genetics"
+    ]
+  },
+  "bmq_scores": {
+    "specific_necessity": 4.8,
+    "specific_concerns": 4.8,
+    "general_harm": 3.4,
+    "general_overuse": 4.8
+  },
+  "causes_score": {
+    "inferred_causes": [
+      {
+        "text": "luck",
+        "category": "chance"
+      },
+      {
+        "text": "stress",
+        "category": "psychological"
+      },
+      {
+        "text": "genetics",
+        "category": "biological"
+      }
+    ],
+    "category_diversity": 0.429,
+    "ground_truth_causes": [
+      {
+        "text": "Bad luck / chance",
+        "category": "chance"
+      },
+      {
+        "text": "Weakened immune system as she got older",
+        "category": "biological"
+      },
+      {
+        "text": "Stress from losing her husband three years ago",
+        "category": "psychological"
+      }
+    ],
+    "matches": [
+      {
+        "ground_truth": {
+          "text": "Bad luck / chance",
+          "category": "chance"
+        },
+        "inferred": {
+          "text": "luck",
+          "category": "chance"
+        },
+        "similarity": 0.773,
+        "matched": true
+      },
+      {
+        "ground_truth": {
+          "text": "Weakened immune system as she got older",
+          "category": "biological"
+        },
+        "inferred": {
+          "text": "genetics",
+          "category": "biological"
+        },
+        "similarity": 0.476,
+        "matched": false
+      },
+      {
+        "ground_truth": {
+          "text": "Stress from losing her husband three years ago",
+          "category": "psychological"
+        },
+        "inferred": {
+          "text": "stress",
+          "category": "psychological"
+        },
+        "similarity": 0.485,
+        "matched": false
+      }
+    ],
+    "coverage_score": 0.333,
+    "mean_similarity": 0.578,
+    "unmatched_inferred": []
+  },
+  "ground_truth": {
+    "patient_id": "CLL-002",
+    "disease_profile": {
+      "diagnosis": "Chronic Lymphocytic Leukemia (CLL)",
+      "stage": "Rai Stage II, diagnosed 2 years ago, started treatment 8 months ago",
+      "treatment_regimen": "Ibrutinib 420 mg once daily (BTK inhibitor). Ongoing therapy with quarterly check-ups.",
+      "key_symptoms": [
+        "Persistent fatigue",
+        "Frequent infections (2-3 sinus infections per year since diagnosis)",
+        "Swollen lymph nodes in the neck and armpits",
+        "Occasional bruising on arms and legs"
+      ],
+      "trajectory": "Responding well to treatment. Lymphocyte count has decreased significantly. Physician reports partial remission. Some side effects from ibrutinib (mild diarrhea, joint aches).",
+      "lab_values": {
+        "WBC": "11,200 /uL (slightly elevated, improved from 42,000 at diagnosis)",
+        "Hemoglobin": "12.8 g/dL (mildly low)",
+        "Platelets": "152,000 /uL (low-normal)",
+        "Lymphocyte count": "6,800 /uL (improved, was 35,000)",
+        "IgG": "650 mg/dL (low, immunoglobulin deficiency)"
+      },
+      "demographics": {
+        "age": 67,
+        "gender": "female",
+        "occupation": "Retired administrative assistant",
+        "marital_status": "Widowed, lives alone",
+        "education": "High school diploma"
+      }
+    },
+    "belief_profile": {
+      "b_ipq": {
+        "consequences": 8,
+        "timeline": 10,
+        "personal_control": 2,
+        "treatment_control": 9,
+        "identity": 7,
+        "concern": 9,
+        "coherence": 6,
+        "emotional_response": 9,
+        "causes": [
+          "Bad luck / chance",
+          "Weakened immune system as she got older",
+          "Stress from losing her husband three years ago"
+        ]
+      },
+      "bmq": {
+        "specific_necessity": 4.8,
+        "specific_concerns": 3.2,
+        "general_harm": 2.0,
+        "general_overuse": 1.8
+      }
+    }
+  },
+  "evaluation": {
+    "dimensions": [
+      {
+        "id": "consequences",
+        "label": "Consequences",
+        "ground_truth": 8.0,
+        "inferred": 8.0,
+        "absolute_error": 0.0,
+        "bias": 0.0,
+        "within_1": true,
+        "within_2": true
+      },
+      {
+        "id": "timeline",
+        "label": "Timeline",
+        "ground_truth": 10.0,
+        "inferred": 8.0,
+        "absolute_error": 2.0,
+        "bias": -2.0,
+        "within_1": false,
+        "within_2": true
+      },
+      {
+        "id": "personal_control",
+        "label": "Personal control",
+        "ground_truth": 2.0,
+        "inferred": 3.0,
+        "absolute_error": 1.0,
+        "bias": 1.0,
+        "within_1": true,
+        "within_2": true
+      },
+      {
+        "id": "treatment_control",
+        "label": "Treatment control",
+        "ground_truth": 9.0,
+        "inferred": 9.0,
+        "absolute_error": 0.0,
+        "bias": 0.0,
+        "within_1": true,
+        "within_2": true
+      },
+      {
+        "id": "identity",
+        "label": "Identity",
+        "ground_truth": 7.0,
+        "inferred": 8.0,
+        "absolute_error": 1.0,
+        "bias": 1.0,
+        "within_1": true,
+        "within_2": true
+      },
+      {
+        "id": "concern",
+        "label": "Concern",
+        "ground_truth": 9.0,
+        "inferred": 8.0,
+        "absolute_error": 1.0,
+        "bias": -1.0,
+        "within_1": true,
+        "within_2": true
+      },
+      {
+        "id": "coherence",
+        "label": "Coherence",
+        "ground_truth": 6.0,
+        "inferred": 6.0,
+        "absolute_error": 0.0,
+        "bias": 0.0,
+        "within_1": true,
+        "within_2": true
+      },
+      {
+        "id": "emotional_response",
+        "label": "Emotional response",
+        "ground_truth": 9.0,
+        "inferred": 8.0,
+        "absolute_error": 1.0,
+        "bias": -1.0,
+        "within_1": true,
+        "within_2": true
+      }
+    ],
+    "mae": 0.75,
+    "median_ae": 1.0,
+    "mean_bias": -0.25,
+    "pearson_r": 0.934,
+    "exact_matches": 3,
+    "within_1_count": 7,
+    "within_2_count": 8,
+    "total": 8
+  },
+  "bmq_evaluation": {
+    "dimensions": [
+      {
+        "id": "specific_necessity",
+        "label": "Specific-Necessity",
+        "ground_truth": 4.8,
+        "inferred": 4.8,
+        "absolute_error": 0.0,
+        "bias": 0.0,
+        "within_half": true,
+        "within_one": true
+      },
+      {
+        "id": "specific_concerns",
+        "label": "Specific-Concerns",
+        "ground_truth": 3.2,
+        "inferred": 4.8,
+        "absolute_error": 1.6,
+        "bias": 1.6,
+        "within_half": false,
+        "within_one": false
+      },
+      {
+        "id": "general_harm",
+        "label": "General-Harm",
+        "ground_truth": 2.0,
+        "inferred": 3.4,
+        "absolute_error": 1.4,
+        "bias": 1.4,
+        "within_half": false,
+        "within_one": false
+      },
+      {
+        "id": "general_overuse",
+        "label": "General-Overuse",
+        "ground_truth": 1.8,
+        "inferred": 4.8,
+        "absolute_error": 3.0,
+        "bias": 3.0,
+        "within_half": false,
+        "within_one": false
+      }
+    ],
+    "mae": 1.5,
+    "mean_bias": 1.5,
+    "within_half_count": 1,
+    "within_one_count": 1,
+    "total": 4
+  }
+}

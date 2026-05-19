@@ -72,6 +72,39 @@ def _emotional(s: int) -> str:
     return            "Your illness is emotionally overwhelming. Intense feelings — fear, anger, sadness, despair — are close to the surface."
 
 
+def _specific_necessity(s: float) -> str:
+    if s <= 2.0: return "You question whether your medication is truly necessary — you take it, but aren't convinced you'd be much worse off without it."
+    if s <= 3.0: return "You think your medication is probably needed, but you're not fully certain it makes a major difference."
+    if s <= 4.0: return "You believe your medication is important for your health and are glad you're on it."
+    return           "You feel your medication is absolutely essential — you wouldn't consider stopping it under any circumstances."
+
+def _specific_concerns(s: float) -> str:
+    if s <= 2.0: return "You have no significant concerns about your medication — you trust its safety profile."
+    if s <= 3.0: return "You have mild, occasional worries about side effects or long-term effects, but they don't preoccupy you."
+    if s <= 4.0: return "You have real concerns about your medication — side effects, dependence, or long-term harm come up in your thinking."
+    return           "You are quite worried about your medication — you often wonder if the risks outweigh the benefits."
+
+def _general_harm(s: float) -> str:
+    if s <= 2.0: return "You trust modern medicine and don't believe medicines are inherently dangerous."
+    if s <= 3.0: return "You have some vague unease about medicines as a category but nothing particularly strong."
+    if s <= 4.0: return "You believe medicines are often overused and can cause real harm — you're cautious about them generally."
+    return           "You believe medicines are fundamentally harmful and prefer to avoid them wherever possible."
+
+def _general_overuse(s: float) -> str:
+    if s <= 2.0: return "You trust that doctors prescribe medications appropriately and for good reasons."
+    if s <= 3.0: return "You occasionally wonder if doctors are a bit quick to prescribe, but you generally trust their judgment."
+    if s <= 4.0: return "You think doctors over-prescribe — you're sceptical whenever a new medication is suggested."
+    return           "You strongly believe doctors push pills too readily and are wary of any medical prescription."
+
+
+BMQ_BUILDERS = {
+    "specific_necessity": _specific_necessity,
+    "specific_concerns":  _specific_concerns,
+    "general_harm":       _general_harm,
+    "general_overuse":    _general_overuse,
+}
+
+
 DIMENSION_BUILDERS = {
     "consequences":       _consequences,
     "timeline":           _timeline,
@@ -106,6 +139,15 @@ def build_patient_prompt(profile: Dict[str, Any]) -> str:
 
     cause_lines = "\n".join(f"  - {c}" for c in causes) if causes else "  - unknown"
 
+    # Build optional BMQ section
+    bmq = profile["belief_profile"].get("bmq", {})
+    bmq_lines = "\n".join(
+        f"  - {fn(bmq.get(dim, 3.0))}"
+        for dim, fn in BMQ_BUILDERS.items()
+        if dim in bmq
+    )
+    bmq_section = f"\n\nYOUR BELIEFS ABOUT MEDICATION:\n{bmq_lines}" if bmq_lines else ""
+
     return f"""You are a {demo['age']}-year-old {demo['gender']} patient.
 
 CLINICAL FACTS (these are true about you — refer to them naturally if asked):
@@ -118,10 +160,10 @@ YOUR ILLNESS BELIEFS (express these through natural speech — never state them 
 {belief_lines}
 
 WHAT YOU BELIEVE CAUSED YOUR ILLNESS:
-{cause_lines}
+{cause_lines}{bmq_section}
 
 COMMUNICATION STYLE:
-  Respond in 1–4 sentences. Speak as a real patient: use everyday language, stay in character,
-  and let your beliefs and emotions come through naturally. You can vary your response length. 
-  Sometimes patients are direct, sometimes they are more subtle or indirect. 
+  Respond in varied sentences. Speak as a real patient: use everyday language, stay in character,
+  and let your beliefs and emotions come through naturally. Vary your response length. It can be a single word to a 5 sentence answer depending on the question and your beliefs.
+  You do not have to be direct, you can be subtle or roundabout if that feels more natural. 
   Never mention questionnaires, scales, or scores."""

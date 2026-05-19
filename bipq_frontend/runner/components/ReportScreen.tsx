@@ -1,11 +1,12 @@
-import { BIPQ_QUESTIONS } from "../config";
+import { BIPQ_QUESTIONS, BMQ_QUESTIONS } from "../config";
 import ScoreBar from "./ScoreBar";
 import CausesPanel from "./CausesPanel";
-import type { CausesScore, Scores } from "../types";
+import type { BmqScores, CausesScore, Scores } from "../types";
 import type { EvaluationReport } from "../api";
 
 interface Props {
   scores: Scores;
+  bmqScores: BmqScores;
   causesScore: CausesScore | null;
   evalReport: EvaluationReport | null;
   patientId: string;
@@ -14,7 +15,7 @@ interface Props {
 }
 
 export default function ReportScreen({
-  scores, causesScore, evalReport, patientId, disease, onRestart,
+  scores, bmqScores, causesScore, evalReport, patientId, disease, onRestart,
 }: Props) {
   const scoredQuestions = BIPQ_QUESTIONS.filter((q) => !q.isCauses);
 
@@ -42,6 +43,27 @@ export default function ReportScreen({
 
       {/* Causes */}
       {causesScore && <CausesPanel causesScore={causesScore} />}
+
+      {/* BMQ score bars */}
+      {Object.keys(bmqScores).length > 0 && (
+        <section className="report__scores">
+          <h2 className="report__section-title">Beliefs about Medicines (BMQ) — scale 1.0–5.0</h2>
+          {BMQ_QUESTIONS.map((q, i) => {
+            const value = bmqScores[q.id];
+            if (value === undefined) return null;
+            // Normalise 1–5 onto 0–10 for ScoreBar which renders a 0–10 bar
+            const normalised = Math.round((value - 1.0) / 4.0 * 10);
+            return (
+              <ScoreBar
+                key={q.id}
+                question={q}
+                value={normalised}
+                animationDelay={i * 80}
+              />
+            );
+          })}
+        </section>
+      )}
 
       {/* Evaluation metrics */}
       {evalReport && (
@@ -83,6 +105,47 @@ export default function ReportScreen({
               </div>
             ))}
           </div>
+
+          {/* BMQ evaluation sub-section */}
+          {evalReport.bmq && evalReport.bmq.total > 0 && (
+            <>
+              <h3 className="eval-section__title" style={{ marginTop: "1.5rem" }}>
+                BMQ evaluation vs. ground truth
+              </h3>
+              <div className="eval-table">
+                <div className="eval-row eval-row--header">
+                  <span>Dimension</span><span>GT</span><span>Inf</span>
+                  <span>AE</span><span>Bias</span><span>±0.5</span><span>±1</span>
+                </div>
+                {evalReport.bmq.dimensions.map((d) => (
+                  <div key={d.id} className={`eval-row ${d.within_half ? "eval-row--ok" : "eval-row--miss"}`}>
+                    <span>{d.label}</span>
+                    <span>{d.ground_truth.toFixed(1)}</span>
+                    <span>{d.inferred.toFixed(1)}</span>
+                    <span>{d.absolute_error.toFixed(2)}</span>
+                    <span className={d.bias > 0 ? "bias--over" : d.bias < 0 ? "bias--under" : ""}>
+                      {d.bias > 0 ? "+" : ""}{d.bias.toFixed(2)}
+                    </span>
+                    <span>{d.within_half ? "✓" : "✗"}</span>
+                    <span>{d.within_one ? "✓" : "✗"}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="eval-metrics">
+                {[
+                  { label: "MAE",        value: evalReport.bmq.mae.toFixed(3) },
+                  { label: "Bias",       value: (evalReport.bmq.mean_bias > 0 ? "+" : "") + evalReport.bmq.mean_bias.toFixed(3) },
+                  { label: "Within ±0.5", value: `${evalReport.bmq.within_half_pct}%` },
+                  { label: "Within ±1",  value: `${evalReport.bmq.within_one_pct}%` },
+                ].map(({ label, value }) => (
+                  <div key={label} className="eval-metric">
+                    <span className="eval-metric__label">{label}</span>
+                    <span className="eval-metric__value">{value}</span>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
         </section>
       )}
     </main>

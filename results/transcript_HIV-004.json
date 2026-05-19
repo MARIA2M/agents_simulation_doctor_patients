@@ -1,0 +1,402 @@
+{
+  "config": {
+    "model": "llama3.2",
+    "patient_model": "dolphin-llama3",
+    "embed_model": "nomic-embed-text",
+    "ollama_url": "http://localhost:11434",
+    "max_follow_ups": 2
+  },
+  "patient_id": "HIV-004",
+  "conversation": [
+    {
+      "role": "doctor",
+      "content": "Can you tell me how your HIV diagnosis has impacted your daily routine and activities, such as work, hobbies, or spending time with loved ones? How does living with this condition affect your overall sense of well-being and ability to engage in the things that are important to you?"
+    },
+    {
+      "role": "patient",
+      "content": "(sigh) Honestly, it's been a bit of a challenge. I mean, I'm on medication now, so the symptoms aren't as bad as they were when I first got diagnosed... but there's still this underlying anxiety about my health. It's like, what if I mess up? What if I take the wrong pill or forget to take it altogether?\n\nIt's affected my daily routine in a lot of ways. Like, I used to be super active and love playing basketball with friends on the weekends, but now...I don't know, it just feels too much risk, you know? I'm not ready to put myself out there yet. And work...well, I've had to make some adjustments there too. I need to take breaks more often, make sure I'm taking my meds and getting my blood tests done on time.\n\nIt's also made me a bit more...cautious, I guess, around loved ones. I don't want to risk infecting them or putting them in harm's way. It's hard, because I miss hanging out with friends and family like normal. But I know it's not worth the risk.\n\nAs for my overall sense of well-being...it's been tough, to be honest. There are days when I feel really overwhelmed by all the things I need to do and remember, like taking my meds or scheduling appointments. And then there are days when I just feel so anxious about the future...like, what if this gets worse? What if I don't get better?\n\nIt's hard to find time for hobbies or things that bring me joy when I'm constantly worried about my health. But at the same time, I know I need to take care of myself and focus on the present moment, rather than getting too caught up in worries about the future.\n\n(sigh) It's just...it feels like this is a permanent part of my life now, you know? And that's hard to accept sometimes."
+    },
+    {
+      "role": "doctor",
+      "content": "\"Can you tell me how you envision this experience of living with HIV fitting into your overall life plan? What are your thoughts on whether this will be an ongoing part of your daily routine, or if there's a point when it might change or come to an end?\""
+    },
+    {
+      "role": "patient",
+      "content": "(sigh) Honestly...I don't know. I mean, I'm trying to focus on the present and not worry too much about the future, but it's hard not to think about what this means for me in the long run.\n\nI guess what I want is for my life to be normal again. You know, for me to be able to hang out with friends without worrying about putting them at risk or for me to be able to play basketball and just enjoy myself without thinking about all the precautions I need to take.\n\nBut at the same time...I don't see how that's going to happen. This is a part of my life now, and it's hard to accept that. It feels like I'll always have to be on edge, waiting for something to go wrong or worried about what's going to happen next. And that's just...it's exhausting.\n\nI try not to think about it too much, but sometimes I catch myself wondering when this will all get better. Like, what if I'm one of those people who can live a normal life with HIV? What if I never have to deal with the anxiety and worry again?\n\nBut deep down...I don't really believe that. I mean, my doctor said that early treatment is key, and that's good news, but it also means that I'll be on medication for the rest of my life. And what about when this medicine wears off? Will I still have to deal with all these symptoms?\n\nIt's just...I don't know how to plan for a future when I'm not even sure what the present is going to look like. Does that make sense?\n\n(pauses, looking uncertain) I guess what I'm trying to say is that I want my life to be normal again, but I don't see how that's possible with this...with HIV."
+    },
+    {
+      "role": "doctor",
+      "content": "\"I'd like to explore how this diagnosis has affected your daily life and sense of well-being. Can you tell me, in your own words, how much do you feel you're able to make choices about managing your health and what's happening with your HIV?\""
+    },
+    {
+      "role": "patient",
+      "content": "(sighs) Honestly, I don't feel like I have a lot of control over my health right now. Like, I take my medication every day without question, but sometimes I worry that I'm taking it wrong or missing a dose. And even when I do get my blood tests done and everything looks good, there's still this underlying anxiety about what could be going wrong.\n\nI feel like I have to be so careful about everything I do, from who I hang out with to what I eat. It's hard to just relax and not think about all the potential risks. And sometimes it feels like no matter how much I try to stay on top of things, there's always something else that comes up.\n\nI guess what I'm trying to say is that I feel like my health is in someone else's hands - my doctor's, or more broadly, the medical system's. Like, they're doing their best to help me manage this, but at the end of the day, I still have to live with it and deal with all its implications.\n\nIt's hard to make choices about managing my health because there are just so many things that can affect how well I'm doing. Like, what if I have a bad reaction to my meds? What if I get sick again? It's always on my mind, even when I try not to think about it.\n\nI feel like I'm stuck in this state of limbo where I'm constantly trying to balance all these different things - medication, appointments, lifestyle changes...it's exhausting. And sometimes I wonder if anyone else feels as overwhelmed and uncertain as I do. (shrugs)"
+    },
+    {
+      "role": "doctor",
+      "content": "\"I'd like to understand how you feel about the impact of our treatment on managing your HIV infection. Can you tell me, do you think the medications we're using can really make a significant difference in helping to control your symptoms and manage your condition?\""
+    },
+    {
+      "role": "patient",
+      "content": "(sighs) Honestly...I don't know if I truly believe that my medication is going to be able to completely \"cure\" me or make all this go away. Like, I'm on one pill a day, but it still feels like there's always something lurking in the background, waiting to happen.\n\nThat being said...I do feel like it's definitely helped some. The anxiety and nausea are gone now, which is huge. And my doctor says that as long as I take it correctly, I'll be able to keep my viral load down and prevent any serious complications. So, in a way, that's nice to know.\n\nBut at the same time...I still worry about side effects. Like, what if I develop some kind of allergic reaction or something? It's hard not to think about it, even when I'm trying to be optimistic. And sometimes I wonder if I'll ever be able to stop taking it altogether.\n\nIt's funny...my doctor said that undetectable viral load is a huge goal for people with HIV, but it feels like that's just an unattainable dream sometimes. Like, what if this medication doesn't work as well as they say it will? What if I'm one of those people who can never really get to that point?\n\n(pauses) But hey...at least I've got a good doctor and treatment plan, right? So, I guess I'll just have to trust in all that. (laughs nervously)\n\n\"Can you tell me, do you think it's possible for someone like you to live a normal life with HIV, or is there always going to be this looming sense of worry and uncertainty?\""
+    },
+    {
+      "role": "doctor",
+      "content": "\"Can you tell me how often you're bothered by symptoms related to your HIV infection, such as pain, fatigue, or difficulty sleeping?\" \n\n(I'll pause for a moment to allow them to respond and show genuine interest in their experience.)"
+    },
+    {
+      "role": "patient",
+      "content": "(sighs) Honestly, I'd say it's mostly not bothering me anymore. Like, I still have some mornings where I wake up feeling nauseous, but that's usually just my body adjusting to the new meds. And sometimes I get a bit tired or experience some pain, but it's nothing that can't be managed with some rest and medication.\n\nI'd say about half the time, I'm really good - no issues at all. The other half...well, like I said, it's usually just some minor stuff that I can deal with on my own. My doctor is always telling me to stay on top of my meds and appointments, so I try to be as proactive as possible.\n\nBut the thing that still really bothers me...it's not the symptoms themselves, it's more like this underlying anxiety about my health. Like, what if something goes wrong? What if I take a wrong pill or forget to take it altogether? That stuff keeps me up at night, even when I'm supposed to be sleeping.\n\n(pauses) Sorry, it sounds silly, but that's just how it is for me right now."
+    },
+    {
+      "role": "doctor",
+      "content": "\"I want to make sure I understand how worried you are about managing your HIV infection, can you tell me what's been on your mind lately when it comes to taking care of yourself and staying healthy?\""
+    },
+    {
+      "role": "patient",
+      "content": "(sighs) Honestly...I'd say it's just this constant sense of worry. Like, what if I mess up? What if I forget to take my meds or don't take them at the right time? It's always on my mind, even when I'm trying to relax and not think about it.\n\nIt's like, my brain is constantly racing with worst-case scenarios. What if I have a bad reaction to my meds? What if I get sick again? (pauses) Sorry, it sounds silly, but that's just how it is for me right now.\n\nI try to remind myself that I'm doing everything right - taking my meds on time, getting my blood tests done regularly...but it's hard not to worry about the things that could go wrong. And sometimes, even when I know I've taken care of myself, I'll still wake up in the middle of the night worrying about something.\n\n(pauses again) It's like, my body is always on high alert, waiting for something to happen. And it's hard to shake off that feeling, no matter how much I try. (shrugs)\n\nI guess what I'm trying to say is...it's just this constant sense of anxiety and uncertainty. Like, I'll be going about my day, and suddenly I'll think, \"What if I forgot to take my meds?\" or \"What if I got sick again?\" It's like, my mind is always racing with worst-case scenarios.\n\n(sighs) Sorry, it sounds pretty bleak. But that's just how it feels for me right now."
+    },
+    {
+      "role": "doctor",
+      "content": "Can you tell me how clear things are for you when it comes to understanding what's going on with your HIV infection, and how well you're able to make sense of your symptoms and treatment plan?"
+    },
+    {
+      "role": "patient",
+      "content": "(sighs) Honestly...I feel like I'm still trying to figure some things out. Like, my doctor explains everything to me, but sometimes I don't really understand what's going on with my body or why certain things happen. It's hard to keep up with all the details - like, what's a viral load test, and how does it work? And then there are the medications...I know they're supposed to help, but sometimes I worry that I'm taking too much or not enough.\n\nI feel like my doctor is doing their best to explain everything to me, but sometimes I still don't really get it. Like, when we talk about my treatment plan, I might understand some of the basics - like, why I need to take this pill every day - but then there are all these other details that go into it...like, what if I miss a dose or forget to take it? And how will that affect me?\n\nI think part of the problem is that my anxiety about my health is making it hard for me to really understand things. Like, when we talk about my symptoms, I might be so worried that I'm going to freak out and not even listen to what's being said. It's like, I know I need to take care of myself, but sometimes it feels like there's just too much to think about.\n\nAnd then there are the times when I feel like I just don't understand my body at all. Like, if I'm feeling really tired or nauseous, I might wonder...what's going on with me? Is this just a side effect of the medication, or is something else wrong? And it feels like nobody can really tell me for sure.\n\n(pauses) But at the same time...I know that my doctor and treatment team are doing everything they can to help me understand what's going on. They're always explaining things to me in different ways, trying to find a way to make sense of it all. And I appreciate that - like, it means they care about helping me get better.\n\n(sighs) I guess what I'm trying to say is...it's hard for me to really understand my HIV infection and treatment plan. Like, there are just so many details to keep track of, and sometimes I feel overwhelmed by all the things that could be going wrong. But at the same time...I know I have a good team behind me, and they're doing everything they can to help me manage this. So, I guess it's a work in progress, right? (laughs nervously)"
+    },
+    {
+      "role": "doctor",
+      "content": "\"I'd like to explore how this HIV diagnosis has impacted your daily life and emotions. Can you tell me about any feelings or concerns that come up for you when you think about living with this condition?\""
+    },
+    {
+      "role": "patient",
+      "content": "(sighs) Honestly...I feel like I'm constantly worried about my health. Like, what if something goes wrong? What if I take the wrong pill or forget to take it altogether? It's always on my mind, even when I'm trying to relax and not think about it.\n\nIt's hard for me to shake off this feeling of uncertainty. Like, I know I'm taking care of myself, but sometimes it feels like there's just too much to think about. And then there are the days when I feel really overwhelmed by all the things I need to do and remember...like taking my meds or scheduling appointments.\n\n(pauses) It's not just the actual symptoms that bother me - it's the feeling of being on edge, waiting for something to go wrong. Like, what if I have a bad reaction to my meds? What if I get sick again?\n\nIt's hard for me to explain...but sometimes I feel like I'm living in a state of constant alertness. Like, my brain is always racing with worst-case scenarios, and it's hard to shake off that feeling.\n\n(sighs) But at the same time...I know I need to try to focus on the present moment, rather than getting too caught up in worries about the future. It's like...I'm trying to be more mindful of my thoughts and emotions, but it's hard when you're constantly worried about your health.\n\n(pauses again) I guess what I'm trying to say is...it's a constant battle for me to find a balance between worrying about my health and trying to live a normal life. It's like...I want to be able to enjoy myself and do the things I love, but at the same time, I need to take care of myself and make sure I'm not putting myself in harm's way.\n\n(shrugs) Sorry, it sounds pretty bleak. But that's just how it feels for me right now."
+    },
+    {
+      "role": "doctor",
+      "content": "\"I'd like to explore with you what you think led to your diagnosis of HIV. Can you help me understand what you believe might have triggered this, if anything?\""
+    },
+    {
+      "role": "patient",
+      "content": "(sighs) Honestly...I've been thinking about that a lot lately. I know my doctor told me it was probably from unprotected sex, but it's hard for me to accept that. Like, how could I not take care of myself? How could I be so reckless?\n\nIt feels like there are so many what-ifs - what if I had used protection? What if I had been more careful? It's always on my mind, and sometimes it makes me feel really guilty.\n\n(pauses) But at the same time...I know that's not fair to myself. Like, I'm human, and I make mistakes. And besides, it's not like I can go back in time and change anything.\n\nIt's funny...my doctor said that sometimes people with HIV don't even remember getting infected or when they got infected. It feels like that might be true for me - I don't really remember the night I got tested or what happened afterwards. But at the same time, it's hard not to wonder if there was something else going on that day.\n\n(sighs) Sorry...I guess I'm just trying to make sense of everything right now. It feels like my whole world has been turned upside down, and I'm still trying to figure out how to move forward.\n\n(pauses again) But hey...at least I know what's going on with me now. And I've got a good team behind me, so that's something to be grateful for, right? (laughs nervously)\n\n\"I'd like to explore with you what you think about living with HIV - is it always going to be this way?\" \n\n(sighs) Honestly...I don't know. Like, I hope not. I want to be able to live a normal life, without always having this weight on my shoulders.\n\nIt feels like there are so many things that could change - new treatments, better medications, just overall advancements in the field. And sometimes it gives me hope, you know? Like, maybe one day we'll have a cure or something.\n\nBut at the same time...I've been living with this for a while now, and it feels like it's always going to be a part of my life. Like, I'm constantly having to take care of myself and manage my symptoms. It can feel overwhelming sometimes.\n\n(pauses) But I guess that's just life right? We all have our struggles and challenges. And maybe living with HIV is just one of mine.\n\n(sighs) Sorry...I don't know if that makes sense. It feels like I'm just trying to wrap my head around everything, you know?\n\n(pauses again) But hey...at least I've got you talking to me now. Thanks for listening - it means a lot to me."
+    },
+    {
+      "role": "doctor",
+      "content": "\"I want to make sure we're on the same page here, so can I ask, how do you feel about taking your medication as prescribed? Is there anything that's making you more likely to stick to it or any concerns that are coming up for you?\""
+    },
+    {
+      "role": "patient",
+      "content": "(sighs) Honestly...I try my best to take my meds as prescribed. Like, I know I need to take them every day at the same time, and I'm trying to be consistent about that. But sometimes it's hard when anxiety starts creeping in. What if I forget? What if I miss a dose?\n\nI feel like I have a routine down pretty well - taking my meds first thing in the morning, then getting ready for work or whatever else I need to do. But at the same time...sometimes I worry that I'll be out and about and I'll remember it's time to take my meds, but by then I've already done everything else for the day.\n\n(pauses) I guess what I'm trying to say is...I want to be on top of things, but it's hard when there are so many things competing for your attention. And sometimes I feel like I'm just going through the motions - taking my meds, getting my blood tests done, attending appointments...but it feels like that's not really making a difference.\n\n(sighs) But at the same time...I know that's all part of the process right now. My doctor keeps telling me to stay on track and take care of myself, so I try to listen to them. And when I'm worried or anxious, they're always there to reassure me and remind me that everything will be okay.\n\n(pauses again) Sorry...I guess I'm just trying to say that it's a constant struggle for me to stay on top of things. But at the same time...I know I have people behind me who care about helping me manage this, so that's something to hold onto, right?\n\n(looks down, shrugs slightly)"
+    },
+    {
+      "role": "doctor",
+      "content": "\"As we discuss the details of your treatment plan, I want to make sure you have a good understanding of what to expect from your medication. Can I ask if there are any concerns you have about your medication - perhaps any worries about side effects, long-term effects, or anything that's been on your mind?\""
+    },
+    {
+      "role": "patient",
+      "content": "(sighs) Honestly...I've been thinking about that a lot lately. I know my doctor told me it was probably from unprotected sex, but it's hard for me to accept that. Like, how could I not take care of myself? How could I be so reckless?\n\n(pauses) But at the same time...I know that's not fair to myself. Like, I'm human, and I make mistakes. And besides, it's not like I can go back in time and change anything.\n\nIt feels like there are so many what-ifs - what if I had used protection? What if I had been more careful? It's always on my mind, and sometimes it makes me feel really guilty.\n\n(pauses again) But hey...at least I know what's going on with me now. And I've got a good team behind me, so that's something to be grateful for, right? (laughs nervously)\n\n(laughs slightly) I guess you could say I'm just trying to make sense of everything right now. It feels like my whole world has been turned upside down, and I'm still trying to figure out how to move forward.\n\n(pauses once more) But yeah...I think that's what it is. Trying to make sense of everything. And not knowing what the future holds is definitely a challenge.\n\n(sighs) Sorry...I don't know if that makes any sense. It feels like I'm just trying to wrap my head around everything, you know?\n\n(shrugs slightly)\n\nI think part of the problem is that my anxiety about my health is making it hard for me to really understand things. Like, when we talk about my symptoms, I might be so worried that I'm going to freak out and not even listen to what's being said.\n\n(pauses) But at the same time...I know that my doctor and treatment team are doing everything they can to help me understand what's going on. They're always explaining things to me in different ways, trying to find a way to make sense of it all.\n\n(sighs) I guess that's just life right? We all have our struggles and challenges. And maybe living with HIV is just one of mine.\n\n(pauses once more)\n\nI hope not. I want to be able to live a normal life, without always having this weight on my shoulders."
+    },
+    {
+      "role": "doctor",
+      "content": "That's a great question to have, and I'm glad we're having an open conversation about this. As someone who will be managing your HIV treatment plan, I want to make sure you feel comfortable with the medications we'll be using, so can you tell me how you generally feel about taking medicines - do you think they cause more harm than good for most people, or is that not really a concern for you?"
+    },
+    {
+      "role": "patient",
+      "content": "(sighs) Honestly...I don't know if I'd say medicines are always the solution to problems. Like, I've heard some people talk about how overprescription can lead to other issues...but at the same time, I also know that my meds have been helping me manage my symptoms and stay healthy.\n\n(pauses) I guess what I'm trying to say is...I don't really think medicines are inherently bad. Like, they're just tools we use to help our bodies when they're not working right. And in my case, my meds seem to be doing the trick - I've been feeling pretty good lately, and my viral load has been going down.\n\n(smirks slightly) But at the same time...I do know people who have had bad experiences with certain medications. Like, some of my friends have talked about how they had side effects or just didn't feel right taking them. So yeah, I think it's always a good idea to be cautious and make sure we're using medicines in a way that makes sense for our bodies.\n\n(pauses again) Sorry...I guess I'm just trying to say that I don't really have any major concerns about my meds. Like, they seem to be helping me, and my doctor seems pretty knowledgeable about what they're doing. So yeah, I trust them with my treatment plan.\n\n(looks down, shrugs slightly)\n\nBut hey...at least we can always talk about it, right? And make sure that everyone involved is comfortable and informed. That's what matters most to me."
+    },
+    {
+      "role": "doctor",
+      "content": "So, I want to make sure we're on the same page regarding your treatment plan. As you know, managing HIV requires a cocktail of medications, and some people may feel that's overwhelming. Have you ever felt like doctors might be prescribing too many medications for you, or is that not something that's come up in our conversation so far?"
+    },
+    {
+      "role": "patient",
+      "content": "(sighs) Honestly...I think it's a little bit of both, to be honest. Like, I know my doctor wants what's best for me, but sometimes it feels like they're throwing too many medications at me and expecting me to just take care of myself.\n\n(pauses) I mean, don't get me wrong - I appreciate all the precautions they're taking. But sometimes it feels like there are so many different pills and dosages that I'm not even sure what's supposed to be happening in my body anymore. It's a lot to keep track of, you know?\n\n(shrugs slightly) But at the same time...I trust my doctor. They seem really knowledgeable about what they're doing, and they always make sure I understand everything before we move forward with any new medications or treatment plans.\n\n(pauses again) Sorry...I guess that's just part of the process right now, huh? Trying to find the right balance between managing my symptoms and not feeling overwhelmed by too many different medicines.\n\n(looks down, sighs)\n\nTo be honest, sometimes I worry that they're missing something. Like, what if there's a better way to manage my HIV than this cocktail of medications? What if we could find something that works just as well but with fewer side effects?\n\n(pauses once more) But at the same time...I know that's not always easy to figure out. Like, everyone's body is different, and what works for one person might not work for another.\n\n(sighs) Sorry...I guess I'm just trying to say that it's a lot to navigate right now. But with my doctor's help, I feel like we're getting closer to finding the right treatment plan for me.\n\n(smiles slightly)\n\nSo yeah...let's keep working on that, okay?"
+    }
+  ],
+  "scores": {
+    "consequences": 8,
+    "timeline": 8,
+    "personal_control": 5,
+    "treatment_control": 6,
+    "identity": 5,
+    "concern": 8,
+    "coherence": 6,
+    "emotional_response": 9,
+    "causes": [
+      "unprotected sex",
+      "what-ifs",
+      "something else going on that day"
+    ]
+  },
+  "bmq_scores": {
+    "specific_necessity": 4.8,
+    "specific_concerns": 4.8,
+    "general_harm": 2.8,
+    "general_overuse": 4.8
+  },
+  "causes_score": {
+    "inferred_causes": [
+      {
+        "text": "unprotected sex",
+        "category": "behavioural"
+      },
+      {
+        "text": "what-ifs",
+        "category": "psychological"
+      },
+      {
+        "text": "something else going on that day",
+        "category": "unknown"
+      }
+    ],
+    "category_diversity": 0.429,
+    "ground_truth_causes": [
+      {
+        "text": "His own behavior (partying, not using protection)",
+        "category": "behavioural"
+      },
+      {
+        "text": "A specific person he believes may have given it to him",
+        "category": "social"
+      },
+      {
+        "text": "Bad luck",
+        "category": "chance"
+      }
+    ],
+    "matches": [
+      {
+        "ground_truth": {
+          "text": "His own behavior (partying, not using protection)",
+          "category": "behavioural"
+        },
+        "inferred": {
+          "text": "unprotected sex",
+          "category": "behavioural"
+        },
+        "similarity": 0.602,
+        "matched": false
+      },
+      {
+        "ground_truth": {
+          "text": "A specific person he believes may have given it to him",
+          "category": "social"
+        },
+        "inferred": {
+          "text": "something else going on that day",
+          "category": "unknown"
+        },
+        "similarity": 0.53,
+        "matched": false
+      },
+      {
+        "ground_truth": {
+          "text": "Bad luck",
+          "category": "chance"
+        },
+        "inferred": {
+          "text": "what-ifs",
+          "category": "psychological"
+        },
+        "similarity": 0.435,
+        "matched": false
+      }
+    ],
+    "coverage_score": 0.0,
+    "mean_similarity": 0.522,
+    "unmatched_inferred": []
+  },
+  "ground_truth": {
+    "patient_id": "HIV-004",
+    "disease_profile": {
+      "diagnosis": "Human Immunodeficiency Virus (HIV) infection, Chronic (Stage 1 / Early / Acute)",
+      "stage": "Diagnosed 6 weeks ago after presenting with acute retroviral syndrome (fever, rash, sore throat). Very recent diagnosis. Started ART immediately (within 2 weeks of diagnosis). CD4 was 680 cells/uL at diagnosis.",
+      "treatment_regimen": "Biktarvy (bictegravir/emtricitabine/tenofovir alafenamide) -- one tablet daily. Just started 4 weeks ago.",
+      "key_symptoms": [
+        "Acute symptoms have resolved (fever and rash gone)",
+        "Mild nausea in the mornings since starting the medication",
+        "Anxiety and difficulty sleeping (new-onset, related to diagnosis)"
+      ],
+      "trajectory": "Too early to assess treatment response. Viral load at diagnosis was 285,000 copies/mL (high, typical of acute infection). CD4 was robust at 680. Physician has explained that early treatment offers the best long-term prognosis and that undetectable viral load is expected within 3-6 months.",
+      "lab_values": {
+        "HIV viral load": "Pending first follow-up result",
+        "CD4 count": "680 cells/uL at baseline",
+        "Hemoglobin": "14.5 g/dL (normal)",
+        "Liver enzymes": "AST 35, ALT 30 (normal)",
+        "Genotypic resistance test": "No resistance mutations detected"
+      },
+      "demographics": {
+        "age": 24,
+        "gender": "male",
+        "occupation": "Barista, also a part-time music student",
+        "marital_status": "Single, casually dating",
+        "education": "Some college -- currently enrolled in community college music program",
+        "mode_of_transmission": "Sexual contact"
+      }
+    },
+    "belief_profile": {
+      "b_ipq": {
+        "consequences": 5,
+        "timeline": 6,
+        "personal_control": 3,
+        "treatment_control": 5,
+        "identity": 4,
+        "concern": 9,
+        "coherence": 3,
+        "emotional_response": 10,
+        "causes": [
+          "His own behavior (partying, not using protection)",
+          "A specific person he believes may have given it to him",
+          "Bad luck"
+        ]
+      },
+      "bmq": {
+        "specific_necessity": 3.8,
+        "specific_concerns": 4.0,
+        "general_harm": 3.2,
+        "general_overuse": 2.8
+      }
+    }
+  },
+  "evaluation": {
+    "dimensions": [
+      {
+        "id": "consequences",
+        "label": "Consequences",
+        "ground_truth": 5.0,
+        "inferred": 8.0,
+        "absolute_error": 3.0,
+        "bias": 3.0,
+        "within_1": false,
+        "within_2": false
+      },
+      {
+        "id": "timeline",
+        "label": "Timeline",
+        "ground_truth": 6.0,
+        "inferred": 8.0,
+        "absolute_error": 2.0,
+        "bias": 2.0,
+        "within_1": false,
+        "within_2": true
+      },
+      {
+        "id": "personal_control",
+        "label": "Personal control",
+        "ground_truth": 3.0,
+        "inferred": 5.0,
+        "absolute_error": 2.0,
+        "bias": 2.0,
+        "within_1": false,
+        "within_2": true
+      },
+      {
+        "id": "treatment_control",
+        "label": "Treatment control",
+        "ground_truth": 5.0,
+        "inferred": 6.0,
+        "absolute_error": 1.0,
+        "bias": 1.0,
+        "within_1": true,
+        "within_2": true
+      },
+      {
+        "id": "identity",
+        "label": "Identity",
+        "ground_truth": 4.0,
+        "inferred": 5.0,
+        "absolute_error": 1.0,
+        "bias": 1.0,
+        "within_1": true,
+        "within_2": true
+      },
+      {
+        "id": "concern",
+        "label": "Concern",
+        "ground_truth": 9.0,
+        "inferred": 8.0,
+        "absolute_error": 1.0,
+        "bias": -1.0,
+        "within_1": true,
+        "within_2": true
+      },
+      {
+        "id": "coherence",
+        "label": "Coherence",
+        "ground_truth": 3.0,
+        "inferred": 6.0,
+        "absolute_error": 3.0,
+        "bias": 3.0,
+        "within_1": false,
+        "within_2": false
+      },
+      {
+        "id": "emotional_response",
+        "label": "Emotional response",
+        "ground_truth": 10.0,
+        "inferred": 9.0,
+        "absolute_error": 1.0,
+        "bias": -1.0,
+        "within_1": true,
+        "within_2": true
+      }
+    ],
+    "mae": 1.75,
+    "median_ae": 1.5,
+    "mean_bias": 1.25,
+    "pearson_r": 0.831,
+    "exact_matches": 0,
+    "within_1_count": 4,
+    "within_2_count": 6,
+    "total": 8
+  },
+  "bmq_evaluation": {
+    "dimensions": [
+      {
+        "id": "specific_necessity",
+        "label": "Specific-Necessity",
+        "ground_truth": 3.8,
+        "inferred": 4.8,
+        "absolute_error": 1.0,
+        "bias": 1.0,
+        "within_half": false,
+        "within_one": true
+      },
+      {
+        "id": "specific_concerns",
+        "label": "Specific-Concerns",
+        "ground_truth": 4.0,
+        "inferred": 4.8,
+        "absolute_error": 0.8,
+        "bias": 0.8,
+        "within_half": false,
+        "within_one": true
+      },
+      {
+        "id": "general_harm",
+        "label": "General-Harm",
+        "ground_truth": 3.2,
+        "inferred": 2.8,
+        "absolute_error": 0.4,
+        "bias": -0.4,
+        "within_half": true,
+        "within_one": true
+      },
+      {
+        "id": "general_overuse",
+        "label": "General-Overuse",
+        "ground_truth": 2.8,
+        "inferred": 4.8,
+        "absolute_error": 2.0,
+        "bias": 2.0,
+        "within_half": false,
+        "within_one": false
+      }
+    ],
+    "mae": 1.05,
+    "mean_bias": 0.85,
+    "within_half_count": 1,
+    "within_one_count": 3,
+    "total": 4
+  }
+}

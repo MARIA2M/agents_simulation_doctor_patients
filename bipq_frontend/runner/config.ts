@@ -77,6 +77,41 @@ export const BIPQ_QUESTIONS: BIPQQuestion[] = [
   },
 ];
 
+export const BMQ_QUESTIONS: BIPQQuestion[] = [
+  {
+    id: "specific_necessity",
+    label: "Specific-Necessity",
+    text: "How necessary do you feel your prescribed medication is for your health?",
+    low: "not at all necessary",
+    high: "absolutely essential",
+    isCauses: false,
+  },
+  {
+    id: "specific_concerns",
+    label: "Specific-Concerns",
+    text: "Do you have any concerns or worries about your medication — side effects, long-term effects, dependence?",
+    low: "no concerns at all",
+    high: "very strongly concerned",
+    isCauses: false,
+  },
+  {
+    id: "general_harm",
+    label: "General-Harm",
+    text: "How do you feel about medicines in general — do you think they cause more harm than good?",
+    low: "medicines are safe and beneficial",
+    high: "medicines are fundamentally harmful",
+    isCauses: false,
+  },
+  {
+    id: "general_overuse",
+    label: "General-Overuse",
+    text: "Do you feel that doctors tend to prescribe too many medications?",
+    low: "doctors prescribe appropriately",
+    high: "doctors massively over-prescribe",
+    isCauses: false,
+  },
+];
+
 // Maximum follow-up questions per BIPQ item before forcing a score
 export const MAX_FOLLOW_UPS = 2;
 

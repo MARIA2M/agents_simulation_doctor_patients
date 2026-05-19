@@ -10,7 +10,7 @@ from typing import List, Optional
 
 from langchain_core.messages import HumanMessage, SystemMessage
 
-from .config import BIPQ_QUESTIONS, CONFIG, OLLAMA_URL
+from .config import BIPQ_QUESTIONS, BMQ_QUESTIONS, CONFIG
 from .llm import get_chat_llm, get_scorer_llm
 from .state import State
 
@@ -38,9 +38,11 @@ def doctor_node(state: State) -> State:
             "One or two sentences only."
         )
 
+    gt = state.get("ground_truth") or {}
+    diagnosis = gt.get("disease_profile", {}).get("diagnosis", "a chronic illness")
     system = SystemMessage(content=(
         f"You are a compassionate doctor administering the Brief Illness Perception "
-        f"Questionnaire to a patient with {CONFIG['disease']}. Be warm and professional."
+        f"Questionnaire to a patient with {diagnosis}. Be warm and professional."
     ))
 
     response = _llm.invoke([system, HumanMessage(content=instruction)])
@@ -163,6 +165,79 @@ def scorer_node(state: State) -> State:
         "scores": scores,
         "causes_score": causes_score,
         "q_index": state["q_index"] + 1,
+        "follow_up_count": 0,
+        "current_exchange": [],
+    }
+
+
+# ── BMQ Doctor ───────────────────────────────
+
+def bmq_doctor_node(state: State) -> State:
+    """Ask the current BMQ question (or a follow-up) on the 1–5 medicine-beliefs scale."""
+    q = BMQ_QUESTIONS[state["bmq_index"]]
+    is_follow_up = state["follow_up_count"] > 0
+
+    if is_follow_up:
+        instruction = (
+            f'The patient gave a brief or unclear answer about: "{q["text"]}". '
+            "Ask a warm, natural follow-up to help them elaborate. One sentence only."
+        )
+    else:
+        instruction = (
+            f'Ask the patient about: "{q["text"]}". '
+            "Phrase it naturally and conversationally — work it into the flow of the consultation. "
+            "Do NOT ask for a number or rating. One or two sentences only."
+        )
+
+    gt = state.get("ground_truth") or {}
+    diagnosis = gt.get("disease_profile", {}).get("diagnosis", "a chronic illness")
+    system = SystemMessage(content=(
+        f"You are a compassionate doctor in consultation with a patient who has {diagnosis}. "
+        "Be warm and professional."
+    ))
+
+    response = _llm.invoke([system, HumanMessage(content=instruction)])
+    doctor_msg = response.content.strip()
+    print(f"\n🩺  Doctor (BMQ): {doctor_msg}")
+
+    return {
+        **state,
+        "conversation": state["conversation"] + [{"role": "doctor", "content": doctor_msg}],
+    }
+
+
+# ── BMQ Scorer ───────────────────────────────
+
+def bmq_scorer_node(state: State) -> State:
+    """Extract a 1.0–5.0 BMQ score from the patient's exchange and advance the BMQ index."""
+    q = BMQ_QUESTIONS[state["bmq_index"]]
+    exchange_text = " | ".join(state["current_exchange"])
+
+    prompt = (
+        f'The patient was asked: "{q["text"]}"\n'
+        f'Patient said: "{exchange_text}"\n\n'
+        f'Scale: 1.0 = {q["low"]}, 5.0 = {q["high"]}\n'
+        "Assign a score from 1.0 to 5.0 (one decimal place) that best reflects what the patient expressed. "
+        "Respond ONLY with valid JSON — no extra text, no markdown:\n"
+        '{"score": <number 1.0–5.0>}'
+    )
+
+    raw = _scorer.invoke([HumanMessage(content=prompt)]).content.strip()
+    raw = re.sub(r"```(?:json)?|```", "", raw).strip()
+
+    bmq_scores = dict(state["bmq_scores"])
+    try:
+        result = json.loads(raw)
+        score = float(result.get("score", 3.0))
+        bmq_scores[q["id"]] = round(max(1.0, min(5.0, score)), 1)
+    except (json.JSONDecodeError, ValueError):
+        found = re.findall(r"\b[1-5](?:\.\d)?\b", raw)
+        bmq_scores[q["id"]] = float(found[0]) if found else 3.0
+
+    return {
+        **state,
+        "bmq_scores": bmq_scores,
+        "bmq_index": state["bmq_index"] + 1,
         "follow_up_count": 0,
         "current_exchange": [],
     }

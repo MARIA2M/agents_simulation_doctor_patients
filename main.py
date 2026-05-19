@@ -14,11 +14,13 @@
 # ─────────────────────────────────────────────
 
 import argparse
+import dataclasses
 import json
 from pathlib import Path
 
 from ahead_agent import build_graph, print_report, save_transcript
 from ahead_agent.config import CONFIG
+from ahead_agent.evaluation import evaluate, evaluate_bmq
 from ahead_agent.state import State
 
 
@@ -74,10 +76,12 @@ def main() -> None:
 
     initial_state: State = {
         "q_index": 0,
+        "bmq_index": 0,
         "follow_up_count": 0,
         "conversation": [],
         "current_exchange": [],
         "scores": {},
+        "bmq_scores": {},
         "causes_score": None,
         "ground_truth": profile,
     }
@@ -85,17 +89,35 @@ def main() -> None:
     app = build_graph()
     final_state = app.invoke(initial_state)
 
+    scores = final_state["scores"]
+    bmq_scores = final_state.get("bmq_scores") or None
+    causes_score = final_state.get("causes_score")
+
+    # Evaluate against ground truth
+    gt_bipq = profile["belief_profile"]["b_ipq"]
+    inferred_numeric = {k: v for k, v in scores.items() if isinstance(v, (int, float))}
+    eval_report = evaluate(gt_bipq, inferred_numeric)
+    eval_dict = dataclasses.asdict(eval_report)
+
+    gt_bmq = profile["belief_profile"].get("bmq", {})
+    bmq_report = evaluate_bmq(gt_bmq, bmq_scores) if bmq_scores and gt_bmq else None
+    bmq_dict = dataclasses.asdict(bmq_report) if bmq_report else None
+
     print_report(
-        scores=final_state["scores"],
-        causes_score=final_state.get("causes_score"),
+        scores=scores,
+        bmq_scores=bmq_scores,
+        causes_score=causes_score,
         ground_truth=profile,
     )
 
     save_transcript(
         conversation=final_state["conversation"],
-        scores=final_state["scores"],
-        causes_score=final_state.get("causes_score"),
+        scores=scores,
+        bmq_scores=bmq_scores,
+        causes_score=causes_score,
         ground_truth=profile,
+        evaluation=eval_dict,
+        bmq_evaluation=bmq_dict,
         path=args.output,
     )
 

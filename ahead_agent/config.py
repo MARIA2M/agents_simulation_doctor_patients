@@ -3,15 +3,16 @@
 # All user-facing settings live here.
 # ─────────────────────────────────────────────
  
+import os
 from typing import Any, Dict, List
- 
+
 # ── Top-level knobs ──────────────────────────
- 
+
 CONFIG: Dict[str, Any] = {
     "model":          "llama3.2",          # doctor + scorer — aligned model
     "patient_model":  "dolphin-llama3",    # patient — unaligned for realism
     "embed_model":    "nomic-embed-text",  # ollama pull nomic-embed-text
-    "ollama_url":     "http://localhost:11434",
+    "ollama_url":     os.getenv("OLLAMA_URL", "http://localhost:11434"),
     "max_follow_ups": 2,
 }
  
@@ -94,6 +95,41 @@ BIPQ_QUESTIONS: List[Dict[str, Any]] = [
         "low": None,
         "high": None,
         "is_causes": True,
+    },
+]
+
+BMQ_QUESTIONS: List[Dict[str, Any]] = [
+    {
+        "id": "specific_necessity",
+        "label": "Specific-Necessity",
+        "text": "How necessary do you feel your prescribed medication is for your health?",
+        "low": "not at all necessary",
+        "high": "absolutely essential",
+        "is_bmq": True,
+    },
+    {
+        "id": "specific_concerns",
+        "label": "Specific-Concerns",
+        "text": "Do you have any concerns or worries about your medication — side effects, long-term effects, dependence?",
+        "low": "no concerns at all",
+        "high": "very strongly concerned",
+        "is_bmq": True,
+    },
+    {
+        "id": "general_harm",
+        "label": "General-Harm",
+        "text": "How do you feel about medicines in general — do you think they cause more harm than good?",
+        "low": "medicines are safe and beneficial",
+        "high": "medicines are fundamentally harmful",
+        "is_bmq": True,
+    },
+    {
+        "id": "general_overuse",
+        "label": "General-Overuse",
+        "text": "Do you feel that doctors tend to prescribe too many medications?",
+        "low": "doctors prescribe appropriately",
+        "high": "doctors massively over-prescribe",
+        "is_bmq": True,
     },
 ]
  

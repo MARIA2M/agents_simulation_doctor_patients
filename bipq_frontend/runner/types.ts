@@ -19,6 +19,7 @@ export interface BIPQQuestion {
 }
 
 export type ScoreValue = number | (string | null)[];
+export type BmqScores = Record<string, number>; // floats 1.0–5.0
 export type Scores = Record<string, ScoreValue>;
 
 export interface ScorerResult {

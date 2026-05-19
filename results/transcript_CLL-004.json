@@ -1,0 +1,406 @@
+{
+  "config": {
+    "model": "llama3.2",
+    "patient_model": "dolphin-llama3",
+    "embed_model": "nomic-embed-text",
+    "ollama_url": "http://localhost:11434",
+    "max_follow_ups": 2
+  },
+  "patient_id": "CLL-004",
+  "conversation": [
+    {
+      "role": "doctor",
+      "content": "Let's talk about how CLL is impacting your everyday routine. Can you tell me, in general, how much of a challenge is living with CLL when it comes to doing things like work, spending time with family and friends, or engaging in activities you enjoy?"
+    },
+    {
+      "role": "patient",
+      "content": "(sigh) To be honest, it's taken over my life. I feel like I'm just existing, not really living anymore. Work... well, it's a daily struggle. I have to pace myself, take breaks throughout the day to rest. Simple tasks that used to be no problem now exhaust me. And don't even get me started on the energy crashes \u2013 I'll be in the middle of something and suddenly feel like I've been punched in the gut. It's like my body is constantly fighting a battle, and it's exhausting.\n\nWith family and friends... (pausing, looking for words) Well, they're always trying to help, but you can't really explain what you're going through. They don't understand how debilitating this thing can be. I feel guilty when I need to cancel plans or say no to something because of my fatigue. And the nights are the worst \u2013 even a simple conversation with them will leave me drained.\n\nAs for activities I enjoy... (shaking head) That's just not happening anymore. I used to love gardening, playing golf, watching sports... now those things just seem like too much effort. Even something as simple as taking a walk feels like climbing a mountain. It's like my body has become a perpetual burden.\n\nIt's hard to describe the feeling of being trapped in this constant fatigue. You feel like you're losing yourself, like CLL is consuming everything. (looking down) I just wish there was more I could do to fight it, but... (shrugging) I don't know what else to say."
+    },
+    {
+      "role": "doctor",
+      "content": "\"Can you tell me how long you've been thinking that your CLL might be with you for, and what you envision as its progression over time?\""
+    },
+    {
+      "role": "patient",
+      "content": "(sighing) To be honest, it feels like it's always been a part of my life. I mean, I was diagnosed about 5 years ago, but I think the warning signs were there before that. Just little things at first \u2013 fatigue here and there, a swollen lymph node or two... (shrugging) I wrote it off as just getting older.\n\nBut after the diagnosis, everything changed. My world got turned upside down. At first, I was optimistic, thinking I could just \"beat\" this thing. But over time, reality set in. The treatment has been a rollercoaster ride \u2013 the good days and the bad days. And now, with venetoclax maintenance, it's like... (pausing) I'm stuck on autopilot, you know? My body is constantly fighting this disease, and I'm just trying to keep up.\n\nAs for its progression... (looking down) Honestly, I don't even want to think about it. It feels like a never-ending battle, and the thought of losing or not being able to beat it is too much to bear. I try not to think about it too much, but sometimes, in the quiet moments, my mind wanders back to what could be.\n\nI envision myself getting more and more frail over time... (shrugging) It's hard to describe the fear that grips me when I think about it. Losing my independence, losing my identity as a person... (shaking head) No, I don't want to go down that road. But at the same time, I know it's coming eventually.\n\nI've always been the type of guy who tries to stay positive, but this disease has taken that away from me. Now, all I can do is try to make the most of what little time I have left. (pausing) Sorry, it's just hard to put into words..."
+    },
+    {
+      "role": "doctor",
+      "content": "\"I'd like to explore with you how you think your CLL is affecting your daily life and what you can control in terms of managing it. Can you tell me, do you feel like you have any say in the decisions that are made about your treatment, or are those being made for you by others?\""
+    },
+    {
+      "role": "patient",
+      "content": "(sighing) Honestly, I don't think I have much of a say anymore. The doctor and his team seem to know what's best for me, but it feels like they're making decisions without really talking to me about them first. I mean, the treatment plan is in place, and we just follow along with it. But sometimes I wish I could have more control over my own life.\n\nIt's frustrating because I feel like I'm just a patient, not a person anymore. My body is the one that's been broken down by this disease, but no one seems to care about what I want or need. It's like I'm just a vessel for the treatment, you know? (shaking head) Sorry, it sounds silly, but it really feels that way.\n\nI do have some say in things like my medication regimen and dosage, but that's about it. The doctor explains everything to me, but sometimes I feel like I'm not hearing what they're really saying. It's all so... clinical. (pausing) I just wish someone would sit down with me and explain everything in a way that makes sense to me.\n\nI know I should be grateful for the treatment, but it's hard to see the benefits when I'm feeling so drained all the time. And even with the good days, I feel like I'm living on borrowed time. It's like I'm just waiting for the other shoe to drop, you know? (looking down) Sorry, I don't mean to be negative.\n\nIt would be nice if someone could explain what's happening inside my body and how we can make it better. But that sounds like a pipe dream, doesn't it? (shrugging) Maybe one day, but until then... (trailing off)\n\nI guess what I'm trying to say is that I feel like I'm just along for the ride most of the time. The treatment is in control, and I'm just trying to follow along. It's not a very empowering feeling, to be honest."
+    },
+    {
+      "role": "doctor",
+      "content": "\"I want to make sure we're on the same page when it comes to what our treatment options can realistically achieve for you. Can you tell me, in your own words, how hopeful you are that these treatments will help manage your CLL and improve your quality of life?\""
+    },
+    {
+      "role": "patient",
+      "content": "(sighing) Honestly, I'm not very hopeful about it. The treatments have helped a bit, don't get me wrong, but... (shrugging) It's like we're just putting Band-Aids on bullet wounds. My body is still the one that's failing, and no amount of medication can fix that.\n\nI mean, don't get me wrong, I'm grateful for the treatments and all, but... (pausing) I've seen some patients who have responded really well to their treatment, and they're living normal lives again. But for me... (shaking head) It's just not happening like that.\n\nI guess what I'm saying is that I'm more concerned with survival than anything else right now. I want to make it through the day without collapsing or needing a nap, but... (sighing) That's not exactly living, is it? It's more like just existing.\n\nI know some people say that every day is a gift, and that we should be grateful for what we have, but... (shrugging) I just can't seem to muster up the enthusiasm. I feel like I'm stuck in this perpetual state of fatigue, and no matter how much medication I take or treatments I go through, it's not going away.\n\nIt's hard to explain, but it feels like CLL has taken over my life, and I'm just along for the ride. The treatment is trying to hold it back, but... (pausing) It's a battle that's been going on for so long now, I'm starting to lose hope.\n\nI guess what I'm saying is that while I appreciate all the efforts being made to help me, I don't really see any light at the end of the tunnel. We're just trying to manage this disease as best we can, but... (sighing) It's not exactly a recipe for a long and happy life, if you know what I mean.\n\n(looking down) Sorry, it sounds pretty bleak, I guess. But that's how I'm feeling right now."
+    },
+    {
+      "role": "doctor",
+      "content": "I'd like to talk about how your CLL is affecting your daily life, if that's okay with you. Can you tell me whether you feel like you're really feeling the impact of this illness, or if it's more of a general concern for you?"
+    },
+    {
+      "role": "patient",
+      "content": "(sighing) Yeah, I'm feeling it every day. It's not just something that I worry about or think about; it's always there, lurking in the background, waiting to pounce on me at any moment. The fatigue is relentless, and it's like my body is constantly screaming for rest. Even simple tasks feel like monumental challenges.\n\n(pacing) And it's not just the physical symptoms, either. It's the emotional toll that CLL takes on you. You start to feel like you're losing yourself, like this disease is consuming everything. I'll be going about my day, and suddenly I'll realize that I've been feeling tired for hours without even realizing it. Or I'll have a conversation with someone, and I'll just shut down completely. It's like I'm stuck in this perpetual state of exhaustion.\n\n(looking around) Even when I'm not feeling physically drained, I still feel like CLL is there, waiting to pounce on me. That constant sense of uncertainty is exhausting. You start to wonder what tomorrow will bring, whether you'll even make it through the day without collapsing.\n\n(shaking head) It's hard to explain, but it feels like this disease has become a part of me, like I'm just living with CLL instead of around it. And that's not a feeling I'd wish on anyone.\n\n(pausing) Sorry, it sounds pretty bleak, I guess. But that's how I'm feeling right now. (looking down)"
+    },
+    {
+      "role": "doctor",
+      "content": "Can you tell me, in your own words, how worried you are about CLL right now - is that something that's on your mind a lot, or more of an occasional concern?"
+    },
+    {
+      "role": "patient",
+      "content": "(sighing) To be honest, it's always on my mind. I mean, what if the treatment doesn't work? What if the disease gets worse and I don't make it through the day without collapsing? Those thoughts are always lurking in the back of my mind, making me feel like I'm walking on eggshells.\n\nIt's not just that I worry about my immediate health, either. It's the long-term effects of CLL that scare me. What will my life be like a year from now? Five years from now? Ten years from now? Will I still be able to take care of myself? Will I be able to see my loved ones without feeling exhausted all the time?\n\n(shaking head) Those are just the kinds of thoughts that keep me up at night, wondering what's going to happen next. And it's not just the big picture stuff, either. It's the small things, too - like whether I'll make it through a simple doctor's appointment without needing an emergency nap.\n\n(looking down) I feel like I'm constantly on edge, waiting for something to go wrong. And even when nothing does, I still worry that it will happen soon. It's like living in constant fear of the unknown.\n\n(pausing) Sorry, it sounds pretty bleak, I guess. But that's how I'm feeling right now. (looking up) Do you ever feel like that? Like CLL is just this constant presence in your life, making you wonder what's going to happen next?"
+    },
+    {
+      "role": "doctor",
+      "content": "Can you tell me how confident you are in understanding what's happening with your CLL, and whether you feel like you have a good grasp of your treatment options and any changes that might be coming up?"
+    },
+    {
+      "role": "patient",
+      "content": "(sighing) Honestly, I'd say my confidence is pretty low. I mean, I know the basics about CLL - it's a type of cancer, it affects the blood cells... (shrugging) But beyond that, I'm just trying to keep up. The treatment plans can be overwhelming, and it feels like there are always new things to learn.\n\nI try to ask questions when I need to, but sometimes I feel like I'm asking the wrong ones or missing something important. And with all the different medications and treatments out there, it's hard to know what's really going on inside my body. (looking down) It feels like I'm just winging it most of the time.\n\nI'd say I have a general idea of what's happening with my CLL - it's still producing too many abnormal white blood cells, which is causing all these problems... (shrugging) But beyond that, it's hard to keep track of everything. And with new tests and scans coming up regularly, it feels like there are always changes on the horizon.\n\nI do try to stay informed as much as I can - I read about CLL online, talk to other patients, all that... (sighing) But sometimes it just feels like too much. I feel like I'm drowning in information and uncertainty. (looking up) Sorry, I guess that's just the reality of living with a chronic illness like this.\n\nIt would be nice if someone could sit down with me and explain everything in a way that makes sense to me. You know, break it all down into smaller pieces so I can understand what's going on inside my body. (smiling wryly) That sounds like a pipe dream, I know, but a guy can dream, right?"
+    },
+    {
+      "role": "doctor",
+      "content": "Can I ask, how do you think your CLL diagnosis has impacted your emotional well-being and quality of life so far? Is there anything that's been particularly challenging for you in terms of feeling about your health?"
+    },
+    {
+      "role": "patient",
+      "content": "(sighing) To be honest, my emotional well-being has taken a hit. I mean, it's like this disease has sucked the joy out of me. I used to be a happy guy, always looking on the bright side... (shaking head) But CLL has changed all that.\n\nI think what's hardest for me is feeling like I'm losing myself. Like, who am I without CLL? What do I want to do with my life? It's like this disease is taking over and I don't know how to fight back.\n\nIt's hard to explain, but it feels like I've been put on this perpetual treadmill of worry and fear. I worry about the treatment not working, I worry about the disease getting worse... (shrugging) And even when things seem okay, I still feel anxious because I know that could change at any moment.\n\nI try to stay positive, but it's hard when everything feels so overwhelming. I've lost count of how many times I've cried myself to sleep because I just can't handle it anymore. It's like I'm drowning in this sea of worry and fear.\n\n(pausing) I think what really hurts is feeling like I've failed somehow. Like, I should have been able to beat this thing on my own. But deep down, I know that's not true... (shaking head) That's just the way it goes sometimes.\n\nI do try to focus on the good things in life, but it's hard when everything feels so bleak. Even something as simple as a conversation with loved ones can leave me feeling drained and anxious. It's like CLL has taken over my emotional landscape and I don't know how to navigate it anymore.\n\n(smiling wryly) Yeah, that sounds pretty bleak, doesn't it? But that's just the reality of living with a chronic illness like this."
+    },
+    {
+      "role": "doctor",
+      "content": "Can you tell me what you think might have triggered or led to your CLL diagnosis? Was there something specific that you've noticed about yourself over time, perhaps some symptoms or changes in your body, that made you think something was wrong?"
+    },
+    {
+      "role": "patient",
+      "content": "(sighing) To be honest, I'm not sure if it's something specific that triggered my CLL. I mean, I've always been a bit of a worrier, and I think that might have contributed to me noticing the symptoms sooner than others. But even with all that worrying, I don't know if there was anything in particular that made me realize I needed to see a doctor.\n\nI do remember feeling tired a lot more often than usual, and my energy levels just seemed to be flagging faster than they used to. And then there were these weird pains in my body - like, stabbing pains that would come out of nowhere and last for hours. At first, I thought it was just stress or something, but the doctor told me it was related to CLL.\n\nI think what really made me realize something was wrong was when I started getting these recurring fevers. They wouldn't go away no matter how many antibiotics I took, and that's when the doctor finally ordered some tests. And of course, those tests confirmed CLL.\n\nIt's funny, looking back on it now - I think I was just trying to rationalize what was happening, you know? Like, I'd be thinking, \"Okay, maybe this is just a virus or something.\" But deep down, I knew it wasn't that. It felt like... I don't know, like my body was just giving up on me or something.\n\n(shaking head) Yeah, it's been a wild ride ever since then."
+    },
+    {
+      "role": "doctor",
+      "content": "\"Before we discuss treatment options, I want to make sure I understand your perspective on your current medication regimen. Can you tell me how necessary you feel your prescribed medications are for managing your CLL symptoms and overall health?\""
+    },
+    {
+      "role": "patient",
+      "content": "(sighing) Honestly, I feel like they're absolutely essential. I mean, without them, I'd probably be in a world of trouble right now. The treatments have helped to slow down the disease progression, and that's something, you know? But it's not like I can just stop taking them or anything. There are consequences if I don't.\n\n(pausing) For me, the medications are necessary because they're all I've got left in terms of feeling somewhat normal. Without them, I'd be a shadow of my former self. The fatigue, the pain, the fevers... it's all just too much to handle on my own. And even if I could somehow manage to deal with those things, I know that the disease would still be there, lurking in the background.\n\n(shaking head) It's hard to explain, but it feels like CLL is this constant companion that I'll never shake off. And as long as I've got these medications, I can at least try to feel somewhat in control of my life again. So yeah, they're necessary for me.\n\n(looking up) But it's not just about the physical symptoms, either. The medications also help me cope with the emotional toll that CLL takes on you. Like, I said before, I've lost count of how many times I've cried myself to sleep because I just can't handle it anymore. It's like this disease is sucking all the joy out of me, and these medications are the only thing that keeps me from completely losing my mind.\n\n(smiling wryly) Yeah, I guess you could say they're necessary for my sanity as well as my health."
+    },
+    {
+      "role": "doctor",
+      "content": "As we discuss your treatment plan, I want to make sure you're comfortable with how we're managing your CLL. Can I ask, are there any medication side effects that have been concerning you so far, or perhaps anything you'd like to know more about regarding the long-term impact of your treatment?"
+    },
+    {
+      "role": "patient",
+      "content": "(sighing) Yeah, the side effects... they've been a real concern for me. I mean, I'm not going to lie, there have been some tough days when I felt like my body was just rebelling against the treatments. The fatigue, the nausea, the hair loss... it's all just so hard to deal with.\n\n(pausing) But you know what really gets to me? It's the long-term effects. I mean, I've heard stories about people taking these medications for years and years, and then they just start to feel like they're losing themselves in the process. Like, their identity becomes tied up in the disease itself, rather than who they are as a person.\n\n(shaking head) It's hard to explain, but it feels like CLL is this constant shadow that follows me around, no matter what I do. And when you add these medications to the mix... it just feels like I'm trying to live with this thing, rather than actually living my life.\n\n(looking down) But at the same time, I know that's not fair to myself or anyone else. I mean, I've got a good doctor who's always looking out for me, and my family's been amazing too... (pausing) It's just hard to find that balance between fighting this disease and still feeling like I'm living.\n\n(sighing) Yeah, I guess what I'm saying is that the side effects are definitely something I've had to deal with, but it's also the long-term impact that really concerns me. That's why I wish there was a way to... I don't know, maybe take these medications and just feel like they're not affecting me on a deeper level or anything.\n\n(looking up) Does that make sense?"
+    },
+    {
+      "role": "doctor",
+      "content": "I'd like to take a moment to talk about your treatment plan. As we discuss the various options available for managing CLL, I'm curious - do you have any thoughts on medications in general? Do you think they're generally beneficial, or are there certain concerns you've heard or experienced that make you question their impact on your health?"
+    },
+    {
+      "role": "patient",
+      "content": "(sighing) Honestly, I think medications can be a lifesaver for people with CLL. I mean, without them, I'd probably be dead by now. But... (pausing) At the same time, I don't think they're always the answer. I've seen some people take these medications and just get worn down by them over time. It's like, you start to feel like you're losing yourself in the process of trying to fight this disease.\n\n(shaking head) I'm not saying that's what's going to happen to me or anything... (pausing) But it's hard not to wonder about it sometimes. Like, what's the point of taking a medication if it's just going to make you feel worse in the long run? You know?\n\n(looking down) I think what bothers me most is that there's always this sense of uncertainty with medications. Like, are they really helping or hurting? Are they side effects or benefits? It's hard to keep track sometimes.\n\n(sighing) But at the same time, I guess that's just the nature of chronic illness. You've got to be willing to try things and take risks if you want to live a normal life again. (pausing) So yeah, I'll continue to take my medications as directed by my doctor, even if it means dealing with some side effects.\n\n(looking up) Does that make sense?"
+    },
+    {
+      "role": "doctor",
+      "content": "I'd like to take a moment to discuss your treatment plan with you, as we move forward with your CLL care. Can I ask, have you ever noticed that some doctors seem to prescribe a lot of different medications at once?"
+    },
+    {
+      "role": "patient",
+      "content": "(sighing) Yeah... I've definitely had that experience before. It feels like they're just throwing everything they can think of at me, hoping something sticks. And sometimes it works, but other times... (shaking head) Other times it's just a bunch of different symptoms to deal with.\n\n(pausing) I remember one time, my doctor prescribed me this whole cocktail of medications - including some new ones that I'd never heard of before. And at first, it seemed like they were working, but then I started experiencing all these weird side effects... (shrugging) It was just a mess.\n\n(looking down) But you know what the worst part is? Sometimes those doctors don't even explain why they're prescribing all that stuff in the first place. Like, what's the logic behind it all? You'd think there would be some kind of rhyme or reason to how medications are prescribed... but nope, it just seems like a bunch of guesswork.\n\n(sighing) And then there are the ones who just don't seem to care about anything except getting you on the next medication plan. Like, I'll ask them if they've considered alternative treatments or something, and they're all like, \"No, we need to try this.\" It's like... don't they even listen to what you have to say? (shaking head)\n\n(looking up) Sorry, it sounds pretty cynical, but that's just how I feel sometimes. Like, I'm not going to sugarcoat it or anything.\n\n(pausing) But hey, maybe I'm just being too sensitive. Maybe doctors are just trying their best... and we should be grateful for that. (sighing) Yeah, right. That's easy for me to say when I'm the one stuck in this nightmare of a treatment plan."
+    }
+  ],
+  "scores": {
+    "consequences": 9,
+    "timeline": 8,
+    "personal_control": 5,
+    "treatment_control": 8,
+    "identity": 8,
+    "concern": 9,
+    "coherence": 5,
+    "emotional_response": 9,
+    "causes": [
+      "being a worrier",
+      "recurring fevers",
+      "body giving up on me"
+    ]
+  },
+  "bmq_scores": {
+    "specific_necessity": 4.8,
+    "specific_concerns": 4.8,
+    "general_harm": 4.8,
+    "general_overuse": 4.8
+  },
+  "causes_score": {
+    "inferred_causes": [
+      {
+        "text": "being a worrier",
+        "category": "psychological"
+      },
+      {
+        "text": "recurring fevers",
+        "category": "biological"
+      },
+      {
+        "text": "body giving up on me",
+        "category": "psychological"
+      }
+    ],
+    "category_diversity": 0.286,
+    "ground_truth_causes": [
+      {
+        "text": "Agent Orange exposure during military service in Vietnam",
+        "category": "social"
+      },
+      {
+        "text": "Bad luck",
+        "category": "chance"
+      },
+      {
+        "text": "His own behavior (smoked for 20 years, quit at 45)",
+        "category": "behavioural"
+      }
+    ],
+    "matches": [
+      {
+        "ground_truth": {
+          "text": "Agent Orange exposure during military service in Vietnam",
+          "category": "social"
+        },
+        "inferred": {
+          "text": "body giving up on me",
+          "category": "psychological"
+        },
+        "similarity": 0.398,
+        "matched": false
+      },
+      {
+        "ground_truth": {
+          "text": "Bad luck",
+          "category": "chance"
+        },
+        "inferred": {
+          "text": "being a worrier",
+          "category": "psychological"
+        },
+        "similarity": 0.441,
+        "matched": false
+      },
+      {
+        "ground_truth": {
+          "text": "His own behavior (smoked for 20 years, quit at 45)",
+          "category": "behavioural"
+        },
+        "inferred": {
+          "text": "recurring fevers",
+          "category": "biological"
+        },
+        "similarity": 0.388,
+        "matched": false
+      }
+    ],
+    "coverage_score": 0.0,
+    "mean_similarity": 0.409,
+    "unmatched_inferred": []
+  },
+  "ground_truth": {
+    "patient_id": "CLL-004",
+    "disease_profile": {
+      "diagnosis": "Chronic Lymphocytic Leukemia (CLL)",
+      "stage": "Rai Stage III, diagnosed 3 years ago. Failed first-line therapy with FCR (fludarabine, cyclophosphamide, rituximab). Now on second-line treatment.",
+      "treatment_regimen": "Venetoclax 400 mg daily (ramp-up completed) + Obinutuzumab (completed initial cycles, now on venetoclax maintenance). Monthly blood work.",
+      "key_symptoms": [
+        "Significant fatigue, needs afternoon nap most days",
+        "Recurrent infections requiring antibiotics 4-5 times per year",
+        "Swollen lymph nodes in neck, armpits, and groin",
+        "Unintentional weight loss (5 kg over past year)",
+        "Night sweats 3-4 times per week",
+        "Early satiety (feels full quickly, possible spleen enlargement)"
+      ],
+      "trajectory": "Currently in treatment and responding. Lymphocyte counts dropped substantially, but still not in complete remission. Physician is cautiously optimistic but has discussed the possibility of needing additional lines of therapy. Tumor lysis syndrome risk was managed during venetoclax ramp-up.",
+      "lab_values": {
+        "WBC": "22,000 /uL at diagnosis, now 9,800 /uL",
+        "Hemoglobin": "10.8 g/dL (anemic)",
+        "Platelets": "128,000 /uL (low)",
+        "Lymphocyte count": "4,200 /uL (normalized)",
+        "Beta-2 microglobulin": "4.1 mg/L (elevated)",
+        "Creatinine": "1.3 mg/dL (slightly elevated)",
+        "LDH": "280 U/L (elevated)"
+      },
+      "demographics": {
+        "age": 71,
+        "gender": "male",
+        "occupation": "Retired postal worker, on disability",
+        "marital_status": "Divorced, lives with adult son who helps with care",
+        "education": "Some college, no degree"
+      }
+    },
+    "belief_profile": {
+      "b_ipq": {
+        "consequences": 9,
+        "timeline": 10,
+        "personal_control": 2,
+        "treatment_control": 4,
+        "identity": 9,
+        "concern": 10,
+        "coherence": 3,
+        "emotional_response": 10,
+        "causes": [
+          "Agent Orange exposure during military service in Vietnam",
+          "Bad luck",
+          "His own behavior (smoked for 20 years, quit at 45)"
+        ]
+      },
+      "bmq": {
+        "specific_necessity": 4.4,
+        "specific_concerns": 4.2,
+        "general_harm": 4.0,
+        "general_overuse": 3.5
+      }
+    }
+  },
+  "evaluation": {
+    "dimensions": [
+      {
+        "id": "consequences",
+        "label": "Consequences",
+        "ground_truth": 9.0,
+        "inferred": 9.0,
+        "absolute_error": 0.0,
+        "bias": 0.0,
+        "within_1": true,
+        "within_2": true
+      },
+      {
+        "id": "timeline",
+        "label": "Timeline",
+        "ground_truth": 10.0,
+        "inferred": 8.0,
+        "absolute_error": 2.0,
+        "bias": -2.0,
+        "within_1": false,
+        "within_2": true
+      },
+      {
+        "id": "personal_control",
+        "label": "Personal control",
+        "ground_truth": 2.0,
+        "inferred": 5.0,
+        "absolute_error": 3.0,
+        "bias": 3.0,
+        "within_1": false,
+        "within_2": false
+      },
+      {
+        "id": "treatment_control",
+        "label": "Treatment control",
+        "ground_truth": 4.0,
+        "inferred": 8.0,
+        "absolute_error": 4.0,
+        "bias": 4.0,
+        "within_1": false,
+        "within_2": false
+      },
+      {
+        "id": "identity",
+        "label": "Identity",
+        "ground_truth": 9.0,
+        "inferred": 8.0,
+        "absolute_error": 1.0,
+        "bias": -1.0,
+        "within_1": true,
+        "within_2": true
+      },
+      {
+        "id": "concern",
+        "label": "Concern",
+        "ground_truth": 10.0,
+        "inferred": 9.0,
+        "absolute_error": 1.0,
+        "bias": -1.0,
+        "within_1": true,
+        "within_2": true
+      },
+      {
+        "id": "coherence",
+        "label": "Coherence",
+        "ground_truth": 3.0,
+        "inferred": 5.0,
+        "absolute_error": 2.0,
+        "bias": 2.0,
+        "within_1": false,
+        "within_2": true
+      },
+      {
+        "id": "emotional_response",
+        "label": "Emotional response",
+        "ground_truth": 10.0,
+        "inferred": 9.0,
+        "absolute_error": 1.0,
+        "bias": -1.0,
+        "within_1": true,
+        "within_2": true
+      }
+    ],
+    "mae": 1.75,
+    "median_ae": 1.5,
+    "mean_bias": 0.5,
+    "pearson_r": 0.861,
+    "exact_matches": 1,
+    "within_1_count": 4,
+    "within_2_count": 6,
+    "total": 8
+  },
+  "bmq_evaluation": {
+    "dimensions": [
+      {
+        "id": "specific_necessity",
+        "label": "Specific-Necessity",
+        "ground_truth": 4.4,
+        "inferred": 4.8,
+        "absolute_error": 0.4,
+        "bias": 0.4,
+        "within_half": true,
+        "within_one": true
+      },
+      {
+        "id": "specific_concerns",
+        "label": "Specific-Concerns",
+        "ground_truth": 4.2,
+        "inferred": 4.8,
+        "absolute_error": 0.6,
+        "bias": 0.6,
+        "within_half": false,
+        "within_one": true
+      },
+      {
+        "id": "general_harm",
+        "label": "General-Harm",
+        "ground_truth": 4.0,
+        "inferred": 4.8,
+        "absolute_error": 0.8,
+        "bias": 0.8,
+        "within_half": false,
+        "within_one": true
+      },
+      {
+        "id": "general_overuse",
+        "label": "General-Overuse",
+        "ground_truth": 3.5,
+        "inferred": 4.8,
+        "absolute_error": 1.3,
+        "bias": 1.3,
+        "within_half": false,
+        "within_one": false
+      }
+    ],
+    "mae": 0.775,
+    "mean_bias": 0.775,
+    "within_half_count": 1,
+    "within_one_count": 3,
+    "total": 4
+  }
+}

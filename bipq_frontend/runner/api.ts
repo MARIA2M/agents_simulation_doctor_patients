@@ -55,6 +55,21 @@ export async function callPatient(
   return data.message;
 }
 
+// ─── BMQ Doctor ───────────────────────────────────────────────────────────────
+
+export async function callBmqDoctor(
+  qIndex: number,
+  isFollowUp: boolean,
+  disease: string
+): Promise<string> {
+  const data = await apiFetch<{ message: string }>("/bmq/doctor/ask", {
+    question_index: qIndex,
+    is_follow_up: isFollowUp,
+    disease,
+  });
+  return data.message;
+}
+
 // ─── Scorer ───────────────────────────────────────────────────────────────────
 
 export async function callScorer(
@@ -78,7 +93,42 @@ export async function callScorer(
   };
 }
 
+// ─── BMQ Scorer ───────────────────────────────────────────────────────────────
+
+export async function callBmqScorer(
+  qIndex: number,
+  exchange: string[]
+): Promise<{ id: string; value: number }> {
+  const data = await apiFetch<{ question_id: string; value: number }>("/bmq/score", {
+    question_index: qIndex,
+    exchange,
+  });
+  return { id: data.question_id, value: data.value };
+}
+
 // ─── Evaluation ───────────────────────────────────────────────────────────────
+
+export interface BmqDimensionResult {
+  id: string;
+  label: string;
+  ground_truth: number;
+  inferred: number;
+  absolute_error: number;
+  bias: number;
+  within_half: boolean;
+  within_one: boolean;
+}
+
+export interface BmqEvalReport {
+  dimensions: BmqDimensionResult[];
+  mae: number;
+  mean_bias: number;
+  within_half_count: number;
+  within_one_count: number;
+  within_half_pct: number;
+  within_one_pct: number;
+  total: number;
+}
 
 export interface EvaluationReport {
   dimensions: Array<{
@@ -102,12 +152,14 @@ export interface EvaluationReport {
   within_1_pct: number;
   within_2_pct: number;
   exact_pct: number;
+  bmq?: BmqEvalReport;
 }
 
 export async function saveTranscript(
   patientId: string,
   conversation: Message[],
   scores: Record<string, unknown>,
+  bmqScores?: Record<string, number> | null,
   causesAnalysis?: Record<string, unknown> | null,
   groundTruth?: Record<string, unknown> | null,
   evaluation?: Record<string, unknown> | null,
@@ -116,6 +168,7 @@ export async function saveTranscript(
     patient_id: patientId,
     conversation,
     scores,
+    bmq_scores: bmqScores ?? null,
     causes_analysis: causesAnalysis ?? null,
     ground_truth: groundTruth ?? null,
     evaluation: evaluation ?? null,
@@ -124,10 +177,12 @@ export async function saveTranscript(
 
 export async function evaluateScores(
   groundTruth: Record<string, unknown>,
-  inferred: Record<string, number>
+  inferred: Record<string, number>,
+  bmqInferred?: Record<string, number> | null,
 ): Promise<EvaluationReport> {
   return apiFetch<EvaluationReport>("/evaluate", {
     ground_truth: groundTruth,
     inferred,
+    bmq_inferred: bmqInferred ?? null,
   });
 }

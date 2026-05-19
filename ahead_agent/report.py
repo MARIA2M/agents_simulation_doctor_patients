@@ -8,11 +8,12 @@ import dataclasses
 import json
 from typing import Any, Dict, List, Optional
 
-from .config import BIPQ_QUESTIONS, CONFIG
+from .config import BIPQ_QUESTIONS, BMQ_QUESTIONS, CONFIG
 
 
 def print_report(
     scores: Dict[str, Any],
+    bmq_scores: Optional[Dict[str, float]] = None,
     causes_score: Optional[Any] = None,
     ground_truth: Optional[Dict[str, Any]] = None,
 ) -> None:
@@ -50,24 +51,45 @@ def print_report(
         if causes_score.mean_similarity is not None:
             print(f"  Mean similarity    : {causes_score.mean_similarity:.3f}")
 
+    if bmq_scores:
+        print("\n" + "─" * 62)
+        print("   BELIEFS ABOUT MEDICINES (BMQ)   scale: 1.0 – 5.0")
+        print("─" * 62)
+        for q in BMQ_QUESTIONS:
+            val = bmq_scores.get(q["id"])
+            if val is None:
+                continue
+            label = q["label"]
+            filled = int(round((val - 1.0) / 4.0 * 10))
+            bar = "█" * filled + "░" * (10 - filled)
+            print(f"\n  {label:<22}  {bar}  {val:.1f}/5.0")
+            if q["low"]:
+                print(f"  {'':22}  1 = {q['low'][:35]}")
+
     print("\n" + "═" * 62)
 
 
 def save_transcript(
     conversation: List[Dict],
     scores: Dict[str, Any],
+    bmq_scores: Optional[Dict[str, float]] = None,
     causes_score: Optional[Any] = None,
     ground_truth: Optional[Dict[str, Any]] = None,
+    evaluation: Optional[Dict[str, Any]] = None,
+    bmq_evaluation: Optional[Dict[str, Any]] = None,
     path: str = "transcripts/transcript.json",
 ) -> None:
-    """Persist the full conversation and extracted scores to a JSON file."""
+    """Persist the full conversation, extracted scores, and evaluation to JSON."""
     payload = {
         "config": CONFIG,
         "patient_id": ground_truth.get("patient_id") if ground_truth else None,
         "conversation": conversation,
         "scores": scores,
+        "bmq_scores": bmq_scores,
         "causes_score": dataclasses.asdict(causes_score) if causes_score else None,
         "ground_truth": ground_truth,
+        "evaluation": evaluation,
+        "bmq_evaluation": bmq_evaluation,
     }
     with open(path, "w") as f:
         json.dump(payload, f, indent=2)

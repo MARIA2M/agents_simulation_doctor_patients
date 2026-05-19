@@ -7,7 +7,7 @@ import math
 from dataclasses import dataclass
 from typing import Any
 
-from .config import BIPQ_QUESTIONS
+from .config import BIPQ_QUESTIONS, BMQ_QUESTIONS
 
 
 # ─── Per-dimension result ─────────────────────────────────────────────────────
@@ -135,5 +135,90 @@ def evaluate(
         exact_matches=sum(1 for e in errors if e == 0),
         within_1_count=sum(1 for d in dimensions if d.within_1),
         within_2_count=sum(1 for d in dimensions if d.within_2),
+        total=n,
+    )
+
+
+# ─── BMQ per-dimension result ─────────────────────────────────────────────────
+
+@dataclass
+class BMQDimensionMetrics:
+    id: str
+    label: str
+    ground_truth: float
+    inferred: float
+    absolute_error: float
+    bias: float
+    within_half: bool   # ±0.5 on 1–5 ≈ ±1 on 0–10
+    within_one: bool
+
+
+# ─── BMQ aggregate report ─────────────────────────────────────────────────────
+
+@dataclass
+class BMQEvaluationReport:
+    dimensions: list
+    mae: float
+    mean_bias: float
+    within_half_count: int
+    within_one_count: int
+    total: int
+
+    @property
+    def within_half_pct(self) -> float:
+        return round(self.within_half_count / self.total * 100, 1) if self.total else 0.0
+
+    @property
+    def within_one_pct(self) -> float:
+        return round(self.within_one_count / self.total * 100, 1) if self.total else 0.0
+
+
+# ─── BMQ main function ────────────────────────────────────────────────────────
+
+def evaluate_bmq(
+    ground_truth: dict,
+    inferred: dict,
+) -> "BMQEvaluationReport":
+    """
+    Compare inferred BMQ scores (1.0–5.0 floats) against ground truth.
+
+    Parameters
+    ----------
+    ground_truth : dict mapping bmq dimension id → float score
+    inferred     : dict mapping bmq dimension id → float score
+    """
+    dimensions = []
+    for q in BMQ_QUESTIONS:
+        qid = q["id"]
+        if qid not in ground_truth or qid not in inferred:
+            continue
+        gt = float(ground_truth[qid])
+        inf = float(inferred[qid])
+        ae = abs(inf - gt)
+        dimensions.append(BMQDimensionMetrics(
+            id=qid,
+            label=q["label"],
+            ground_truth=round(gt, 1),
+            inferred=round(inf, 1),
+            absolute_error=round(ae, 3),
+            bias=round(inf - gt, 3),
+            within_half=ae <= 0.5,
+            within_one=ae <= 1.0,
+        ))
+
+    if not dimensions:
+        return BMQEvaluationReport(
+            dimensions=[], mae=0.0, mean_bias=0.0,
+            within_half_count=0, within_one_count=0, total=0,
+        )
+
+    errors = [d.absolute_error for d in dimensions]
+    n = len(errors)
+    return BMQEvaluationReport(
+        dimensions=dimensions,
+        mae=round(sum(errors) / n, 3),
+        mean_bias=round(sum(d.bias for d in dimensions) / n, 3),
+        within_half_count=sum(1 for d in dimensions if d.within_half),
+        within_one_count=sum(1 for d in dimensions if d.within_one),
         total=n,
     )

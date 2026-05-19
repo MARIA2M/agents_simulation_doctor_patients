@@ -32,7 +32,9 @@ async def ask_doctor(question_index: int, is_follow_up: bool, disease: str) -> s
                         "role": "system",
                         "content": (
                             f"You are a compassionate doctor administering the Brief Illness "
-                            f"Perception Questionnaire to a patient with {disease}. "
+                            f"Perception Questionnaire to a patient with {disease}. Do not say why you are asking these questions or mention the questionnaire."
+                            f" Do NOT repeat the question verbatim. This should be a natural conversation that incorporates the question."
+                            f" Do NOT include any reference to why youare asking these questions or about eliciting certain responses from the patient. "
                             "Be warm and professional."
                         ),
                     },
