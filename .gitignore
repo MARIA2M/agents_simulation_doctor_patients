@@ -6,8 +6,6 @@ runs/
 logs/
 papers/*.pdf
 
-.claude/
-CLAUDE.md
 greasy_tasks/
 docs/
 *.rst
