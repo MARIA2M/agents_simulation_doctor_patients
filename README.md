@@ -788,3 +788,19 @@ This README is the entry point. Six documents go deeper, each with one job:
 
 Status lives in exactly one place. If TASKS and STATUS disagree, STATUS wins; if
 STATUS and the code disagree, the code wins.
+
+---
+
+## Contributors
+
+This repository builds on the work of:
+
+- **Summer Devlin** ([@summerdevlin46](https://github.com/summerdevlin46)): the initial
+  `ahead_agent` architecture, the B-IPQ questionnaire, scorer and evaluator, and the first
+  BMQ integration ([summerdevlin46/ahead_agent](https://github.com/summerdevlin46/ahead_agent);
+  branch `ahead_agent-sdevlin2` here).
+- **Christine Kakalou** ([@ckakalou](https://github.com/ckakalou)): the modular doctor
+  communication styles, the prompt builder and run metadata, and the "Possible Adherence
+  Risk" flag ([ckakalou/ahead_agent_ckakalou](https://github.com/ckakalou/ahead_agent_ckakalou)).
+- **Miguel Vázquez** ([@mikisvaz](https://github.com/mikisvaz)): [scout-ai](https://github.com/mikisvaz/scout-ai),
+  the Ruby framework behind the Ruby version of the simulation (branch `scout-ai-mikisvaz` here).
