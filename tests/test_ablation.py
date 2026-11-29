@@ -1,179 +1,87 @@
 # tests/test_ablation.py
-# 5.4 — quitar la evidencia alegada y volver a puntuar. Aquí solo la parte
-# determinista: qué se quita y cómo se compara. La llamada al modelo no se toca.
+# Evaluates metrics/ablation.py (C11) with a fake model in place of Ollama: what
+# the cold reader is shown, which sentences the ablation takes out, and how the
+# outcomes are counted.
 
 import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src" / "agents_simulations"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import pytest
-
-from ahead_agent import ablation
-from ahead_agent.report import Evidence
-
-from test_coverage import CONVERSATION, DOSE, SHIFT, quote, report_body
-
-
-def parsed(**dimensions):
-    from ahead_agent import report as report_module
-
-    return report_module.parse(json.dumps(report_body(**dimensions)), "TEST-001")
-
-
-# ── Trocear ──────────────────────────────────
-
-
-@pytest.mark.parametrize(
-    "text",
-    ["One. Two! Three?", "Sin puntuación final", "  Espacios.  Y más.  ", ""],
-    ids=["tres frases", "sin punto", "espacios", "vacío"],
-)
-def test_the_pieces_rebuild_the_text(text):
-    """Si trocear pierde un carácter, el transcript ablado deja de ser el mismo
-    texto menos la evidencia y pasa a ser otro texto."""
-    assert "".join(ablation.sentences(text)) == text
-
-
-# ── Qué se quita ─────────────────────────────
-
-
-def test_the_sentence_that_carries_the_quote_goes():
-    turn = "I can barely get through a shift any more. The tiredness is constant."
-
-    assert ablation.ablate_turn(turn, [SHIFT]) == "The tiredness is constant."
-
-
-def test_the_rest_of_the_turn_stays():
-    """Se abla la evidencia, no el turno: lo que no se citó sigue ahí porque
-    quitarlo mediría otra cosa."""
-    turn = "I sleep badly. I can barely get through a shift any more. My wife worries."
-
-    assert ablation.ablate_turn(turn, [SHIFT]) == "I sleep badly. My wife worries."
-
-
-def test_a_quote_spanning_several_sentences_takes_all_of_them():
-    turn = "I sleep badly. It is constant. And it wears me down."
-
-    assert ablation.ablate_turn(turn, ["It is constant. And it wears me down."]) == "I sleep badly."
-
-
-def test_a_quote_that_is_not_there_removes_nothing():
-    turn = "I sleep badly."
-
-    assert ablation.ablate_turn(turn, ["something nobody said"]) == turn
-
-
-# ── Sobre la conversación ────────────────────
-
-
-def cited(*evidence):
-    return {turn: [q for q, t in evidence if t == turn] for _, turn in evidence}
-
-
-def test_only_the_patient_is_ablated():
-    """Quitarle frases al médico cambiaría las preguntas, que es otro
-    experimento. Aquí la cita es literalmente la línea del médico y aun así se
-    queda: la regla es del hablante, no del texto."""
-    per_turn = {2: ["And the tablets?", DOSE]}
-
-    ablated = ablation.ablate(CONVERSATION, per_turn)
-    doctor = next(l for l in ablated if l["turn"] == 2 and l["role"] == "doctor")
-    patient = next(l for l in ablated if l["turn"] == 2 and l["role"] == "patient")
-
-    assert doctor["content"] == "And the tablets?"      # intacta
-    assert DOSE not in patient["content"]               # y la del paciente, fuera
-
-
-def test_turn_numbers_survive():
-    """Si se renumerara, el Evidence.turn del informe nuevo apuntaría a otro
-    sitio y las dos condiciones dejarían de ser comparables."""
-    ablated = ablation.ablate(CONVERSATION, {1: [SHIFT]})
-
-    assert [l["turn"] for l in ablated] == [l["turn"] for l in CONVERSATION]
-    assert len(ablated) == len(CONVERSATION)
-
-
-def test_a_turn_emptied_completely_stays_as_an_empty_turn():
-    ablated = ablation.ablate(CONVERSATION, {1: [SHIFT]})
-    patient = next(l for l in ablated if l["turn"] == 1 and l["role"] == "patient")
-
-    assert patient["content"] == ""
-
-
-def test_only_verified_quotes_are_removed():
-    """Una cita que no existe en el transcript no está ahí para quitarla, y
-    contarla como ablada inflaría lo que creemos haber quitado."""
-    report = parsed(consequences=([quote(SHIFT, 1), quote("nunca dicho", 1)], 8))
-
-    assert ablation.cited_quotes(report, CONVERSATION) == {1: [SHIFT]}
-
-
-def test_the_quotes_of_every_dimension_are_collected():
-    report = parsed(consequences=([quote(SHIFT, 1)], 8),
-                    specific_necessity=([quote(DOSE, 2)], 4.5))
-
-    assert ablation.cited_quotes(report, CONVERSATION) == {1: [SHIFT], 2: [DOSE]}
-
-
-# ── Cuánto se quitó ──────────────────────────
-
-
-def test_the_size_of_the_removal_is_reported():
-    """Una ablación que no quitó nada no es una ablación, y sin esta cifra un
-    resultado idéntico se leería como hallazgo en vez de como fallo."""
-    ablated = ablation.ablate(CONVERSATION, {1: [SHIFT]})
-    turns, words = ablation.removal_size(CONVERSATION, ablated)
-
-    assert turns == 1
-    assert words == len(SHIFT.split())
-
-
-def test_removing_nothing_is_visible():
-    assert ablation.removal_size(CONVERSATION, CONVERSATION) == (0, 0)
-
-
-# ── La comparación ───────────────────────────
-
-
-def test_a_score_that_does_not_move():
-    moved = ablation.shifts(parsed(consequences=([], 8)), parsed(consequences=([], 8)))
-    consequences = next(s for s in moved if s.dimension == "consequences")
-
-    assert consequences.moved == 0.0
-    assert not consequences.lost
-
-
-def test_a_score_that_moves_keeps_its_sign():
-    moved = ablation.shifts(parsed(consequences=([], 8)), parsed(consequences=([], 5)))
-
-    assert next(s for s in moved if s.dimension == "consequences").moved == -3.0
-
-
-def test_losing_the_number_is_also_moving():
-    """Sin evidencia, la política NA dice que no hay número. Eso es un efecto de
-    la ablación, no un dato que falte."""
-    moved = ablation.shifts(parsed(consequences=([], 8)), parsed(consequences=([], None)))
-    consequences = next(s for s in moved if s.dimension == "consequences")
-
-    assert consequences.moved is None
-    assert consequences.lost
-
-
-def test_causes_is_out_of_the_comparison():
-    """No lleva número, así que no puede desplazarse."""
-    assert not [s for s in ablation.shifts(parsed(), parsed()) if s.dimension == "causes"]
-
-
-# ── El invariante ────────────────────────────
-
-
-def test_ablation_is_post_process_only():
-    import ast
-    from pathlib import Path
-
-    source = Path(ablation.__file__).read_text()
-    imported = {
-        node.module
-        for node in ast.walk(ast.parse(source))
-        if isinstance(node, ast.ImportFrom) and node.module
-    }
-
-    assert not {"nodes", "graph"} & imported
+from ollama import ChatResponse, Message
+
+from agents import llm
+from conftest_runs import CONVERSATION, PATIENT, report, write_run
+from metrics.ablation import ablated, ablation_summary, consultation_ablation, outcome, run_ablations, without_cited
+
+# ── 1. Taking the evidence out ─────
+
+def test_the_whole_cited_sentence_goes_and_the_rest_stays():
+    text, removed = without_cited("I had to cut my hours. Work is hard now. The weather is fine.", ["cut my hours"])
+    assert (text, removed) == ("Work is hard now. The weather is fine.", 1)
+
+def test_only_the_patient_loses_sentences_and_every_turn_keeps_its_number():
+    cut, removed = ablated(CONVERSATION, ["how has it been?", "for life"])
+    assert [l["turn"] for l in cut] == [l["turn"] for l in CONVERSATION]
+    assert cut[0]["content"] == "How has it been?"               # the doctor's line is never cut
+    assert cut[3]["content"] == "" and removed == 1
+
+@pytest.mark.parametrize("before, after, expected", [
+    (6, 6, "unmoved"), (6, 8, "moved"), (6, None, "to_na"), (None, 6, "from_na"), (None, None, "both_na")])
+def test_the_five_outcomes(before, after, expected):
+    assert outcome(before, after) == expected
+
+# ── 2. Two cold readings ───────────
+
+class FakeServer:
+    """Answers each reading with the next report; keeps what it was sent."""
+    def __init__(self, *replies):
+        self.replies, self.sent = list(replies), []
+    def chat(self, model, messages, tools=None, options=None, **_):
+        self.sent.append((model, messages, options))
+        return ChatResponse(message=Message(role="assistant", content=json.dumps(self.replies.pop(0))),
+                            done_reason="stop", prompt_eval_count=100, eval_count=10)
+
+@pytest.fixture
+def server(monkeypatch):
+    def install(*replies):
+        fake = FakeServer(*replies)
+        monkeypatch.setattr(llm, "connect", lambda host, timeout: fake)
+        return fake
+    return install
+
+def test_the_cold_reader_gets_one_message_and_the_ablated_one_lacks_the_evidence(tmp_path, server):
+    run = write_run(tmp_path, "TEST-001_r1_20261028-000001",
+                    the_report=report(quotes={"consequences": ("I had to cut my hours", 1)}))
+    fake = server(report(), report(scores={"consequences": None}))
+    result = consultation_ablation(run, PATIENT)
+    (model, intact, options), (_, ablate, _) = fake.sent
+    assert model == "doctor-model" and options["temperature"] == 0.0     # the run's own report settings
+    assert len(intact) == 1 and intact[0]["content"].startswith("# Report")
+    assert "I had to cut my hours" in intact[0]["content"]
+    assert "I had to cut my hours" not in ablate[0]["content"]
+    assert result["ablation"]["consequences"] == "to_na"
+    assert result["ablation"]["timeline"] == "unmoved"
+
+def test_a_reading_that_times_out_leaves_no_ablation_so_it_is_read_again(tmp_path, monkeypatch):
+    """First test, 28-10: one cold reading ran past the timeout and the task stopped."""
+    import httpx
+    class Slow:
+        def chat(self, *args, **kwargs):
+            raise httpx.ReadTimeout("timed out")
+    monkeypatch.setattr(llm, "connect", lambda host, timeout: Slow())
+    run = write_run(tmp_path, "TEST-001_r1_20261028-000001", the_report=report())
+    run_ablations(tmp_path, {"TEST-001": PATIENT})
+    assert not (run / "ablation.json").exists()
+
+def test_each_run_keeps_its_ablation_and_is_not_read_twice(tmp_path, server):
+    write_run(tmp_path, "TEST-001_r1_20261028-000001", the_report=report())
+    fake = server(report(), report())
+    run_ablations(tmp_path, {"TEST-001": PATIENT})
+    run_ablations(tmp_path, {"TEST-001": PATIENT})               # resumed: nothing left to read
+    assert len(fake.sent) == 2
+    summary = ablation_summary(tmp_path)
+    assert summary["consultations"] == 1 and summary["ablation"]["unmoved_share"] == 1.0

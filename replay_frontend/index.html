@@ -5,31 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AHEAD — consultation viewer</title>
 <!--
-  No build step. The original is React + Vite; here the page is one file and
-  replay_server.py serves it. Not laziness: node_modules on GPFS is the same
-  metadata storm that makes `import langgraph` take three minutes (RUN.md,
-  §Tests), and a demo you have to compile before showing is a demo that one day
-  will not start.
+  Ported from agents_simulations/replay_frontend/index.html. No build step: the
+  page is one file and src/agents_simulations/replay_server.py serves it, because
+  node_modules on GPFS is a metadata storm and a demo you have to compile before
+  showing is a demo that one day will not start.
 
-  Four things are done differently from the original frontend, each for a reason
-  that can be named:
+  Kept from the original, each for the reason it gave:
 
-  1. NO ELICITATION LOOP. App.tsx walked BIPQ_QUESTIONS by index, re-asked when
-     the reply was short, and called the scorer question by question — the
-     frontend *was* the elicitation arm. Here the transcript already exists and
-     this only plays it back.
-  2. THE TWO SCALES ARE NOT MIXED. The original normalised BMQ from 1-5 onto
-     0-10 to reuse one bar. B-IPQ and BMQ are judged separately
-     (test_report.py::test_the_two_scales_are_judged_separately), so each is
-     drawn on its own scale with that scale written next to it.
-  3. NA IS A VALUE, NOT A HOLE. The original did `if (typeof value !== "number")
-     return null` and the dimension vanished. `general_overuse` comes back NA in
-     every consultation of this matrix: hiding it would erase from the screen the
-     very finding of 1.10. An NA is drawn, with its reasoning.
-  4. EVIDENCE COMES BEFORE THE NUMBER. That is the field order of DimensionScore
-     and the specification of 2.1, not a layout preference. And every quote is
-     clickable: it jumps to the turn it claims to come from, which is what makes
-     the trail auditable instead of decorative.
+  1. NO ELICITATION LOOP. The transcript already exists; this only plays it back.
+  2. THE TWO SCALES ARE NOT MIXED. B-IPQ 0-10 and BMQ 1-5 are drawn and judged
+     each on its own scale, with the scale written next to it.
+  3. NA IS A VALUE, NOT A HOLE. An NA is drawn, with its reasoning, and stays
+     out of the error.
+  4. EVIDENCE COMES BEFORE THE NUMBER, the field order of DimensionScore, and
+     every quote is clickable: it jumps to the turn it claims to come from.
+
+  Changed for this project: runs/ has no batches, so consultations are grouped
+  by arm (style, mode, models, temperatures); the accuracy is metrics/accuracy.py,
+  one table per instrument; and the warnings and errors of core/alerts.py have
+  their own section.
 -->
 <style>
 :root {
@@ -135,6 +129,7 @@ mark { background: #4a3d16; color: #f2dfae; border-radius: 3px; padding: 0 2px; 
 /* ── the report ─────────────────────────────── */
 .section { margin: 30px 0 14px; }
 .section h2 { font-size: 16px; margin-bottom: 4px; }
+.section h3 { font-size: 14px; margin: 18px 0 8px; }
 .section p  { color: var(--ink-dim); font-size: 13.5px; margin: 4px 0 0; }
 
 .dim {
@@ -164,13 +159,15 @@ mark { background: #4a3d16; color: #f2dfae; border-radius: 3px; padding: 0 2px; 
 .reasoning { font-size: 13.5px; color: var(--ink-dim); margin: 0; }
 .dim__conf { font-size: 11.5px; color: var(--ink-faint); margin-top: 7px; }
 
-/* ── evaluation table ───────────────────────── */
+/* ── accuracy and events tables ─────────────── */
+.table-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
 th, td { padding: 7px 9px; text-align: right; border-bottom: 1px solid var(--line); }
 th:first-child, td:first-child { text-align: left; font-family: var(--mono); font-size: 12.5px; }
 th { color: var(--ink-faint); font-weight: 500; font-size: 11.5px;
      text-transform: uppercase; letter-spacing: .06em; }
 td { font-variant-numeric: tabular-nums; }
+td.details { text-align: left; font-family: var(--mono); font-size: 12px; color: var(--ink-dim); }
 tr.is-na td { color: var(--ink-faint); }
 .over  { color: var(--bad); }
 .under { color: var(--doctor); }
@@ -206,25 +203,26 @@ tr.is-na td { color: var(--ink-faint); }
 "use strict";
 
 // ── the two scales ────────────────────────────
-// Kept apart on purpose. The original frontend normalised BMQ onto 0-10 to reuse
-// one bar; not here, because they are different scales and conflating them
+// Kept apart on purpose: they are different scales, and conflating them
 // shifts every value.
 const BIPQ = ["consequences","timeline","personal_control","treatment_control",
               "identity","concern","coherence","emotional_response"];
 const BMQ  = ["specific_necessity","specific_concerns","general_harm","general_overuse"];
 const SCALE = { bipq: [0, 10], bmq: [1, 5] };
+const TRUTH_KEY = { bipq: "b_ipq", bmq: "bmq" };
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = (v, signed) => v === null || v === undefined ? "—"
+  : (signed && v > 0 ? "+" : "") + Number(v).toFixed(2);
 
 let current = null;   // the consultation on screen
 let timer = null;
 
 // ── 1. pick, in two steps ─────────────────────
-// One person at a time. The original ran one interview and showed one report;
-// ten patients side by side is a corpus summary, and cover.py already does that
-// better than a wall of buttons could.
+// One person at a time: what the doctor inferred about them, against what
+// their profile says.
 
 let patient = null;   // whose consultations are on screen
 
@@ -260,13 +258,16 @@ async function showPatients() {
           <span class="run__id">${esc(p.patient_id)}</span>
           <span class="run__meta">${esc(p.diagnosis || "—")}${p.age ? ` · ${p.age}` : ""}</span>
           <span class="run__meta">${esc(p.treatment_regimen || "")}</span>
-          <span class="run__meta">${p.consultations} consultations · ${p.batches} arms</span>
+          <span class="run__meta">${p.consultations} consultations · ${p.arms} arms</span>
         </button>`).join("")}
     </div>`;
 
   host.querySelectorAll(".run").forEach((el) =>
     el.addEventListener("click", () => showRuns(el.dataset.patient)));
 }
+
+// The temperatures of an arm, or "default" for runs that sent none.
+const temps = (t) => t ? `temp ${t.doctor} / ${t.patient} / ${t.report}` : "temp: Ollama default";
 
 async function showRuns(who) {
   resetChrome();
@@ -276,54 +277,58 @@ async function showRuns(who) {
   const host = $("screen-pick");
   host.innerHTML = "<p class='note'>loading consultations…</p>";
 
-  const batches = await (await fetch(`/api/runs?patient=${encodeURIComponent(who)}`)).json();
-  if (!batches.length) { host.innerHTML = `<p class='note'>Nothing for ${esc(who)}.</p>`; return; }
+  const arms = await (await fetch(`/api/runs?patient=${encodeURIComponent(who)}`)).json();
+  if (!arms.length) { host.innerHTML = `<p class='note'>Nothing for ${esc(who)}.</p>`; return; }
 
   host.innerHTML = `
     <h2 style="margin-bottom:6px">${esc(who)}</h2>
     <p class="note">
-      One block per arm, one button per repeat. Each plays back exactly as it was
-      written: no model is called and nothing is generated.
-      <b>The stamp says how it ended</b> — <code>doctor</code> means the doctor
-      closed it, <code>turn_cap</code> means the turn limit did, and that is not
-      a fault to fix but a result to read. A repeat missing from a run of five is
-      a consultation that left nothing on disk.
+      One block per arm — style, mode, models and temperatures — and one button per
+      consultation. Each plays back exactly as it was written: no model is called
+      and nothing is generated. <b>The stamp says how it ended</b>:
+      <code>doctor</code> means the doctor closed it, <code>turn_cap</code> means the
+      turn limit did, and that is not a fault to fix but a result to read.
     </p>` +
-    batches.map((b) => `
+    arms.map((a) => `
       <div class="batch">
         <div class="batch__head">
-          <span class="batch__name">${esc(b.batch)}</span>
-          ${b.profile ? `<span class="badge">${esc(b.profile)}</span>` : ""}
-          ${b.features && b.features.coverage_hint
-              ? `<span class="badge">hint: ${esc(b.features.coverage_hint)}</span>` : ""}
-          <span class="badge">${b.consultations.length} consultations</span>
-          ${Object.entries(b.has || {}).filter(([, v]) => v)
-             .map(([k]) => `<span class="badge badge--ok">${esc(k)}</span>`).join("")}
+          <span class="batch__name">${esc(a.style || "no style recorded")}</span>
+          ${a.mode ? `<span class="badge">${esc(a.mode)}</span>` : ""}
+          ${a.doctor ? `<span class="badge">doctor: ${esc(a.doctor)}</span>` : ""}
+          ${a.patient ? `<span class="badge">patient: ${esc(a.patient)}</span>` : ""}
+          <span class="badge ${a.temperature ? "" : "badge--warn"}">${esc(temps(a.temperature))}</span>
+          <span class="badge">${a.consultations.length} consultations</span>
         </div>
         <div class="batch__runs">
-          ${b.consultations.map((c) => `
-            <button class="run" data-batch="${esc(b.batch)}" data-run="${esc(c.run)}">
-              <span class="run__id">${esc(c.run)}</span>
+          ${a.consultations.map((c) => `
+            <button class="run" data-run="${esc(c.run)}" title="${esc(c.run)}">
+              <span class="run__id">r${esc(c.repeat)}${c.started_at ? ` · ${esc(c.started_at.replace("T", " ").slice(0, 16))}` : ""}</span>
               <span class="run__meta">
                 ${stopLabel(c.stop_reason)}${c.turns != null ? ` · ${c.turns} turns` : ""}
-                ${c.events ? ` · ${c.events} ev` : ""}
               </span>
+              <span class="run__meta">${alertsLabel(c.errors, c.warnings)}</span>
             </button>`).join("")}
         </div>
       </div>`).join("");
 
   host.querySelectorAll(".run").forEach((el) =>
-    el.addEventListener("click", () => load(el.dataset.batch, el.dataset.run)));
+    el.addEventListener("click", () => load(el.dataset.run)));
 }
 
 const stopLabel = (r) =>
-  r === "doctor" ? "doctor closed" : r ? `⚠ ${esc(r)}` : "not in the index";
+  r === "doctor" ? "doctor closed" : r ? `⚠ ${esc(r)}` : "no stop reason";
+
+const alertsLabel = (errors, warnings) =>
+  !errors && !warnings ? "no warnings" : [
+    errors ? `<span style="color:var(--bad)">${errors} errors</span>` : "",
+    warnings ? `<span style="color:var(--warn)">${warnings} warnings</span>` : "",
+  ].filter(Boolean).join(" · ");
 
 // ── 2. play it back ───────────────────────────
 
-async function load(batch, run) {
-  const res = await fetch(`/api/runs/${encodeURIComponent(batch)}/${encodeURIComponent(run)}`);
-  if (!res.ok) { alert(`Could not read ${batch}/${run}`); return; }
+async function load(run) {
+  const res = await fetch(`/api/runs/${encodeURIComponent(run)}`);
+  if (!res.ok) { alert(`Could not read ${run}`); return; }
   current = await res.json();
 
   $("screen-pick").classList.add("hidden");
@@ -331,7 +336,7 @@ async function load(batch, run) {
   backLabel();
   $("btn-report").classList.remove("hidden");
   const crumb = $("crumb");
-  crumb.textContent = `${current.batch} · ${current.run}`;
+  crumb.textContent = current.run;
   crumb.classList.remove("hidden");
   playScreen();
 }
@@ -344,6 +349,8 @@ function playScreen() {
 
   const t = current.transcript;
   const lines = t.conversation;
+  const errors = t.events.filter((e) => e.level === "error").length;
+  const warnings = t.events.length - errors;
 
   host.innerHTML = `
     <div class="controls">
@@ -366,9 +373,8 @@ function playScreen() {
           ? `<span class="badge">${esc(current.clinical.treatment_regimen)}</span>` : ""}
       <span class="badge ${t.stop_reason === "doctor" ? "badge--ok" : "badge--warn"}">
         ${esc(t.stop_reason || "?")}</span>
-      ${t.events.length ? `<span class="badge badge--warn">${t.events.length} events</span>` : ""}
-      ${current.fidelity && !current.fidelity.passed
-          ? `<span class="badge badge--bad">fidelity: ${current.fidelity.contradictions} hard</span>` : ""}
+      ${errors ? `<span class="badge badge--bad">${errors} errors</span>` : ""}
+      ${warnings ? `<span class="badge badge--warn">${warnings} warnings</span>` : ""}
     </div>
     <div id="stream"></div>`;
 
@@ -401,9 +407,9 @@ function playScreen() {
   });
 }
 
-// A turn is an exchange, not an intervention: nodes.py gives the doctor's
-// question and the patient's reply THE SAME number (D13). That is why the label
-// carries turn *and* role — the number alone identifies nobody.
+// A turn is an exchange, not an intervention: the doctor's question and the
+// patient's reply carry THE SAME number. That is why the label carries turn
+// *and* role — the number alone identifies nobody.
 function bubble(line) {
   const who = line.role === "doctor" ? "Doctor" : "Patient";
   return `
@@ -428,7 +434,8 @@ function reportScreen() {
   const r = current.report;
   if (!r) {
     host.innerHTML = `<p class="note">This consultation left no readable report
-      (<code>parsed: ${esc(current.report_parsed)}</code>, ${esc(current.report_attempts)} attempts).</p>`;
+      (<code>parsed: ${esc(current.report_parsed)}</code>, ${esc(current.report_attempts)} attempts).</p>
+      ${eventsBlock()}`;
     return;
   }
 
@@ -440,7 +447,8 @@ function reportScreen() {
     ${block("B-IPQ", BIPQ, r.bipq, "bipq")}
     ${block("BMQ", BMQ, r.bmq, "bmq")}
     ${causesBlock(r)}
-    ${evalBlock()}`;
+    ${accuracyBlock()}
+    ${eventsBlock()}`;
 
   host.querySelectorAll(".quote").forEach((el) =>
     el.addEventListener("click", () => jumpTo(Number(el.dataset.turn), el.dataset.quote)));
@@ -452,7 +460,7 @@ function block(title, names, scored, scale) {
     <div class="section">
       <h2>${title} <span class="dim__scale">scale ${lo}–${hi}</span></h2>
       <p>Evidence comes before the number, which is the order the report is
-         written in (2.1). Click a quote to jump to the turn it came from.</p>
+         written in. Click a quote to jump to the turn it came from.</p>
     </div>
     ${names.map((n) => dimension(scored[n], n, scale)).join("")}`;
 }
@@ -460,7 +468,7 @@ function block(title, names, scored, scale) {
 function dimension(d, name, scale) {
   const [lo, hi] = SCALE[scale];
   const na = !d || d.score === null || d.score === undefined;
-  const truth = current.truth ? (current.truth[scale === "bipq" ? "b_ipq" : "bmq"] || {})[name] : null;
+  const truth = current.truth ? (current.truth[TRUTH_KEY[scale]] || {})[name] : null;
   const pct = (v) => ((v - lo) / (hi - lo)) * 100;
 
   return `
@@ -489,11 +497,11 @@ function causesBlock(r) {
   if (!r.causes || !r.causes.length) {
     return `<div class="section"><h2>Causes</h2>
       <p>The report attributed no cause it could back with a quote. A cause
-         without evidence is dropped at parse time (N3).</p></div>`;
+         without evidence is dropped at parse time.</p></div>`;
   }
   return `
     <div class="section"><h2>Causes</h2>
-      <p>Open text: it carries no number and stays out of the MAE (4.3).</p></div>
+      <p>Open text: it carries no number and stays out of the accuracy.</p></div>
     <div class="dim">
       <ol>${r.causes.map((c) => `<li>${esc(c)}</li>`).join("")}</ol>
       ${r.causes_evidence.length ? `<ul class="quotes">${r.causes_evidence.map((e) => `
@@ -503,61 +511,95 @@ function causesBlock(r) {
     </div>`;
 }
 
-function evalBlock() {
-  const ev = current.evaluation;
-  if (!ev) return `<div class="section"><h2>Evaluation</h2>
+// ── 4. accuracy: metrics/accuracy.py, one instrument at a time ──
+
+function accuracyBlock() {
+  const acc = current.accuracy;
+  if (!acc) return `<div class="section"><h2>Accuracy</h2>
     <p>No ground truth for this patient, so there is nothing to compare against.</p></div>`;
 
-  const rows = ev.dimensions.map((d) => {
-    const na = d.absolute_error === null;
-    const bias = d.bias;
+  return `
+    <div class="section">
+      <h2>Accuracy against the patient's profile</h2>
+      <p>Ground truth from <code>patients/*.json</code> and nowhere else, computed by
+         <code>metrics/accuracy.py</code> — the same numbers as <code>accuracy.json</code>.
+         <b>An NA is not an error of zero</b>: it stays out of every error and is
+         counted apart, because counting it as a hit would give an empty report a
+         perfect score.</p>
+      ${instrument("B-IPQ", acc.bipq, "bipq")}
+      ${instrument("BMQ", acc.bmq, "bmq")}
+    </div>
+    <p class="note">
+      <b>Bias</b> is report − truth: positive means it scored high.
+      <b>Pearson r</b> is this person against themselves, across the dimensions of
+      one instrument: whether the profile has the right shape, not whether it hits
+      the right level. It is empty with fewer than two scores or no spread.
+    </p>`;
+}
+
+function instrument(title, ins, scale) {
+  const [lo, hi] = SCALE[scale];
+  const rows = ins.dimensions.map((d) => {
+    const na = d.score === null;
     return `<tr class="${na ? "is-na" : ""}">
       <td>${esc(d.dimension)}</td>
-      <td>${d.ground_truth ?? "—"}</td>
-      <td>${d.inferred ?? "NA"}</td>
-      <td>${na ? "—" : d.absolute_error.toFixed(2)}</td>
-      <td class="${na ? "" : bias > 0 ? "over" : bias < 0 ? "under" : ""}">
-        ${na ? "—" : (bias > 0 ? "+" : "") + bias.toFixed(2)}</td>
+      <td>${d.truth}</td>
+      <td>${na ? "NA" : d.score}</td>
+      <td>${fmt(d.absolute_error)}</td>
+      <td class="${na ? "" : d.bias > 0 ? "over" : d.bias < 0 ? "under" : ""}">${fmt(d.bias, true)}</td>
     </tr>`;
   }).join("");
 
   return `
-    <div class="section">
-      <h2>Evaluation against the patient's profile</h2>
-      <p>Ground truth from <code>patients/*.json</code> and nowhere else (4.1).
-         <b>An NA is not an error of zero</b>: it stays out of the MAE and is
-         counted separately, because counting it as a hit would give an empty
-         report a perfect score.</p>
-    </div>
-    <table>
+    <h3>${title} <span class="dim__scale">scale ${lo}–${hi}</span></h3>
+    <div class="table-wrap"><table>
       <thead><tr><th>Dimension</th><th>Truth</th><th>Report</th><th>Error</th><th>Bias</th></tr></thead>
       <tbody>${rows}</tbody>
-    </table>
+    </table></div>
     <div class="tiles">
-      ${tile("MAE", ev.mae === null ? "—" : ev.mae.toFixed(2))}
-      ${tile("Mean bias", ev.mean_bias === null ? "—" :
-             (ev.mean_bias > 0 ? "+" : "") + ev.mean_bias.toFixed(2))}
-      ${tile("Coverage", `${ev.scored}/${ev.scored + ev.na}`)}
-      ${tile("Exact", ev.exact_matches)}
-      ${tile("Within-patient r", ev.within_patient_r === null ? "—" : ev.within_patient_r.toFixed(2))}
-    </div>
-    <p class="note">
-      <b>Bias</b> is report − truth: positive means it scored high.
-      <b>Within-patient r</b> asks whether the profile has the right shape, not
-      whether it hits the right level — it is this person against themselves, and
-      says nothing about telling people apart. That is
-      <code>between_patient_r</code>, which needs three distinct patients, so on a
-      single-patient batch it comes back empty by design and not by fault.
-    </p>`;
+      ${tile("MAE", fmt(ins.mae))}
+      ${tile("Mean bias", fmt(ins.mean_bias, true))}
+      ${tile("Scored", `${ins.scored}/${ins.scored + ins.na}`)}
+      ${tile("Exact", ins.exact)}
+      ${tile("Pearson r", fmt(ins.pearson_r))}
+      ${Object.entries(ins.within_pct).map(([tol, pct]) =>
+          tile(`Within ±${tol}`, pct === null ? "—" : `${pct}%`)).join("")}
+    </div>`;
 }
 
 const tile = (label, value) =>
   `<div class="tile"><div class="tile__label">${esc(label)}</div>
      <div class="tile__value">${esc(value)}</div></div>`;
 
+// ── 5. warnings and errors: core/alerts.py ────
+
+function eventsBlock() {
+  const events = current.transcript.events;
+  if (!events.length) return `<div class="section"><h2>Warnings and errors</h2>
+    <p>None raised in this consultation.</p></div>`;
+
+  const details = (e) => Object.entries(e)
+    .filter(([k]) => k !== "event" && k !== "level")
+    .map(([k, v]) => `${k}=${typeof v === "object" ? JSON.stringify(v) : v}`).join("  ");
+
+  return `
+    <div class="section">
+      <h2>Warnings and errors</h2>
+      <p>As <code>transcript.json</code> kept them, in the order they were raised.</p>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Event</th><th>Level</th><th style="text-align:left">Details</th></tr></thead>
+      <tbody>${events.map((e) => `<tr>
+        <td>${esc(e.event)}</td>
+        <td class="${e.level === "error" ? "over" : ""}">${esc(e.level || "?")}</td>
+        <td class="details">${esc(details(e))}</td>
+      </tr>`).join("")}</tbody>
+    </table></div>`;
+}
+
 // ── the bridge from quote to turn ─────────────
-// What makes the trail of 2.1 auditable instead of decorative: the quote leads
-// to the place it says it came from, and if it is not there you see it at once.
+// What makes the evidence auditable instead of decorative: the quote leads to
+// the place it says it came from, and if it is not there you see it at once.
 
 function jumpTo(turn, quote) {
   $("screen-report").classList.add("hidden");
@@ -571,8 +613,8 @@ function jumpTo(turn, quote) {
   $("c-count").textContent = `${n} / ${n}`;
   $("c-bar").style.width = "100%";
 
-  // Turn AND role: the turn alone does not identify the speaker (D13), and
-  // taking the first line with that number lands on the doctor every time.
+  // Turn AND role: the turn alone does not identify the speaker, and taking
+  // the first line with that number lands on the doctor every time.
   const target = [...stream.querySelectorAll(".bubble")].find(
     (el) => Number(el.dataset.turn) === turn && el.dataset.role === "patient");
 
@@ -588,8 +630,7 @@ function jumpTo(turn, quote) {
   target.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
-// The same normalisation coverage.py uses: whitespace collapsed, quotes and
-// dashes unified, case folded.
+// Whitespace collapsed, quotes and dashes unified, case folded.
 const norm = (s) => String(s)
   .replace(/[‘’]/g, "'").replace(/[“”]/g, '"')
   .replace(/[–—]/g, "-").replace(/…/g, "...")
@@ -605,14 +646,14 @@ function highlight(el, quote) {
 
 // ── start ─────────────────────────────────────
 // One step back, not all the way out: from a consultation to this patient's
-// other repeats, and only from there to the list of people.
+// other consultations, and only from there to the list of people.
 $("btn-back").addEventListener("click", () => {
   if (current) { showRuns(patient); } else { showPatients(); }
 });
 // The label has to say which of the two it is, or the only way to find out is
 // to press it.
 const backLabel = () =>
-  $("btn-back").textContent = current ? "← other repeats" : "← another patient";
+  $("btn-back").textContent = current ? "← other consultations" : "← another patient";
 $("btn-report").addEventListener("click", reportScreen);
 showPatients();
 </script>

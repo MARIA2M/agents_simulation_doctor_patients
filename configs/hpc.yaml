@@ -1,0 +1,30 @@
+# configs/hpc.yaml
+
+llm:
+  host: http://127.0.0.1:11500
+  request_timeout: 1200    # 300 until 28-10 ~10:00: two CLL-001 consultations of the factorial were lost to it (httpx.ReadTimeout); not part of arm()
+  keep_alive: "4h"
+  models:
+    doctor: "glm-4.7-flash:q8_0"
+    patient: "glm-4.7-flash:q8_0"  # trial since 2026-10-27, "same model" condition; before: dolphin-llama3:8b-v2.9-q8_0
+  num_ctx:                 # per model, sent on every call; the report runs on the doctor's
+    doctor: 65536          # glm-4.7-flash takes up to 202752
+    patient: 65536         # same model, same window: a different one makes Ollama reload it
+  temperature:             # per role, sent on every call so Ollama never picks it
+    doctor: 0.7
+    patient: 0.7
+    report: 0.0
+  seed: 42                 # repeat r starts at seed + 1000 (r - 1), each call adds its number; null for none
+
+prompts:                   # prompts/<file>, one per role; the file name is the version
+  doctor: DOCTOR_v2.md
+  patient: PATIENT_v2.md
+  report: REPORT_v2.md
+
+limits:
+  max_turns: 20
+  report_attempts: 3
+
+features:
+  coverage_hint: "off"     # off | show, quoted: bare off is the YAML boolean False
+  working_notes: false

@@ -1,215 +1,96 @@
 # tests/test_causes.py
-# El módulo de causas (4.3). Sin servidor: el clasificador y los embeddings
-# están sustituidos. Incluye la regresión del parser viejo, que borraba toda
-# `b` y `r` del texto ("Stress" → "St ess").
+# Evaluates metrics/causes.py (C13) with a fake model: reading the category, the
+# greedy match in order of importance, and the fallback that names itself.
 
-import math
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src" / "agents_simulations"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import pytest
-
-from ahead_agent import causes
-from ahead_agent.causes import scorer, similarity, taxonomy
-from ahead_agent.causes.types import CausesScore, ClassifiedCause
-
-CONFIG = {
-    "models": {"doctor": "doc", "patient": "pat", "embed": "emb"},
-    "sampling": {"doctor_temperature": 0.7, "patient_temperature": 0.7,
-                 "report_temperature": 0.0, "seed": None, "context_length": 32768},
-    "server": {"ollama_url": "http://127.0.0.1:11434", "request_timeout": 300,
-               "keep_alive": "1h"},
-}
-
-
-@pytest.fixture
-def classifier(monkeypatch):
-    """The classifier answers whatever the test queued for that text."""
-    answers = {}
-
-    def fake_chat(config, role, messages, tools=None, events=None, usage=None):
-        prompt = messages[0]["content"]
-        for text, category in answers.items():
-            if f'"{text}"' in prompt:
-                return {"content": category}
-        return {"content": "unknown"}
-
-    monkeypatch.setattr(scorer.llm, "chat", fake_chat)
-    return answers
-
-
-@pytest.fixture
-def vectors(monkeypatch):
-    """Deterministic embeddings: each text gets the vector it is assigned."""
-    table = {}
-
-    monkeypatch.setattr(scorer, "embedding_model_available", lambda config: True)
-    monkeypatch.setattr(
-        scorer, "get_embeddings", lambda config, texts: [table[t] for t in texts]
-    )
-    return table
-
-
-# ── PORTADO: cosine and matching ─────────────
-
-
-def test_cosine_of_identical_vectors_is_one():
-    assert similarity.cosine_similarity([1.0, 0.0], [1.0, 0.0]) == 1.0
-
-
-def test_cosine_of_orthogonal_vectors_is_zero():
-    assert similarity.cosine_similarity([1.0, 0.0], [0.0, 1.0]) == 0.0
-
-
-def test_a_zero_vector_does_not_divide_by_zero():
-    assert similarity.cosine_similarity([0.0, 0.0], [1.0, 1.0]) == 0.0
-
-
-def test_each_inferred_cause_is_matched_at_most_once():
-    """Greedy in order of importance: the first true cause takes the best one."""
-    truth = [ClassifiedCause("genetics", "biological"),
-             ClassifiedCause("family history", "biological")]
-    inferred = [ClassifiedCause("my father had it", "biological")]
-    matrix = [[0.9], [0.8]]
-
-    matches, unmatched = similarity.greedy_match(truth, inferred, matrix)
-
-    assert matches[0].inferred.text == "my father had it"
-    assert matches[1].inferred is None and matches[1].similarity == 0.0
-    assert unmatched == []
-
-
-def test_below_the_threshold_is_a_pairing_but_not_a_match():
-    """The pairing is kept so it can be inspected; it just does not count as a hit."""
-    truth = [ClassifiedCause("stress at work", "psychological")]
-    inferred = [ClassifiedCause("the weather", "social")]
-
-    matches, _ = similarity.greedy_match(truth, inferred, [[0.30]])
-
-    assert matches[0].inferred is not None
-    assert matches[0].matched is False
-    assert similarity.coverage_score(matches) == 0.0
-
-
-# ── NUEVO: with no data, no number is invented ──
-
-
-def test_coverage_without_ground_truth_is_none_not_zero():
-    """0.0 would read as "it found none", which is a result."""
-    assert similarity.coverage_score([]) is None
-    assert similarity.mean_similarity([]) is None
-
-
-# ── NUEVO: an unreadable category is not "unknown" ──
-
-
-def test_a_category_the_model_names_is_read():
-    assert taxonomy.parse_category("behavioural") == "behavioural"
-    assert taxonomy.parse_category("  Biological.  ") == "biological"
-
-
-def test_an_unreadable_answer_is_none():
-    """The original returned "unknown", which means *the patient does not know* —
-    a clinical finding. A parsing failure is not one."""
-    assert taxonomy.parse_category("I am not sure how to classify this") is None
-    assert taxonomy.parse_category("") is None
-
-
-def test_the_patient_not_knowing_is_still_a_real_category():
-    assert taxonomy.parse_category("unknown") == "unknown"
-
-
-# ── NUEVO: the method used is recorded ───────
-
-
-def test_embeddings_are_used_and_named(classifier, vectors):
-    classifier.update({"genetics": "biological", "my father had it": "biological"})
-    vectors.update({"genetics": [1.0, 0.0], "my father had it": [0.99, 0.14]})
-
-    score = causes.score_causes(CONFIG, ["my father had it"], ["genetics"])
-
-    assert score.method == "embeddings"
-    assert score.coverage_score == 1.0
-    assert score.threshold == similarity.MATCH_THRESHOLD
-
-
-def test_falling_back_to_categories_says_so(classifier, monkeypatch):
-    """The old module switched metric silently, so one batch could carry
-    `coverage_score` computed two different ways."""
-    monkeypatch.setattr(scorer, "embedding_model_available", lambda config: False)
-    classifier.update({"genetics": "biological", "my father had it": "biological"})
-
-    score = causes.score_causes(CONFIG, ["my father had it"], ["genetics"])
-
-    assert score.method == "categories"
-    assert score.coverage_score == 1.0          # misma categoría, mucho más grueso
-    assert score.mean_similarity is None
-    assert any(e["event"] == "embeddings_unavailable" for e in score.events)
-
-
-def test_an_embedding_failure_is_recorded_not_swallowed(classifier, monkeypatch):
-    def explode(config, texts):
-        raise scorer.EmbeddingError("connection refused")
-
-    monkeypatch.setattr(scorer, "embedding_model_available", lambda config: True)
-    monkeypatch.setattr(scorer, "get_embeddings", explode)
-    classifier.update({"genetics": "biological"})
-
-    score = causes.score_causes(CONFIG, ["my father had it"], ["genetics"])
-
-    assert score.method == "categories"
-    assert any(e["event"] == "embeddings_failed" for e in score.events)
-
-
-# ── Regression of the old parser (4.3) ───────
-
-
-def test_text_with_b_and_r_survives_intact(classifier, vectors):
-    """The old parser stripped every `b` and `r`: "Stress" came out "St ess"."""
-    classifier.update({"Stress from work": "psychological",
-                       "Being too trusting of a partner": "social"})
-    vectors.update({"Stress from work": [1.0, 0.0],
-                    "Being too trusting of a partner": [1.0, 0.0]})
-
-    score = causes.score_causes(
-        CONFIG, ["Being too trusting of a partner"], ["Stress from work"]
-    )
-
-    assert score.inferred_causes[0].text == "Being too trusting of a partner"
-    assert score.ground_truth_causes[0].text == "Stress from work"
-
-
-def test_markup_in_a_cause_is_left_alone(classifier, vectors):
-    """The Ruby arm's causes carried `<br/>` and asterisks."""
-    text = "Genetics <br/> **family history**"
-    classifier.update({text: "biological"})
-    vectors.update({text: [1.0, 0.0]})
-
-    score = causes.score_causes(CONFIG, [text])
-
-    assert score.inferred_causes[0].text == text
-
-
-# ── Diversity and empty lists ────────────────
-
-
-def test_diversity_counts_distinct_categories_over_the_taxonomy(classifier, vectors):
-    classifier.update({"genetics": "biological", "stress": "psychological"})
-
-    score = causes.score_causes(CONFIG, ["genetics", "stress"])
-
-    assert score.category_diversity == round(2 / len(causes.CAUSE_CATEGORIES), 3)
-
-
-def test_no_causes_at_all_is_none_not_zero(classifier):
-    """A doctor who never asked returns an empty list, and that is not zero
-    diversity: it is absence of data."""
-    score = causes.score_causes(CONFIG, [])
-
-    assert score.inferred_causes == []
-    assert score.category_diversity is None
-    assert score.coverage_score is None
-
-
-def test_empty_strings_are_dropped_before_classifying(classifier):
-    score = causes.score_causes(CONFIG, ["", None, "   "])
-
-    assert score.inferred_causes == []
+from ollama import ChatResponse, Message
+
+from agents import llm
+from conftest_runs import PATIENT, report, write_run
+from metrics import causes
+from metrics.causes import (MATCH_THRESHOLD, category_in, causes_summary, consultation_causes, coverage_by_categories,
+                            greedy_matches, run_causes)
+
+@pytest.fixture(autouse=True)
+def no_categories_remembered():
+    """The classifier remembers causes within a process; each test starts with none."""
+    causes.CATEGORY_OF.clear()
+
+@pytest.mark.parametrize("reply, expected", [
+    ("Category: social", "social"), ("biological or social", None), ("no idea", None)])
+def test_the_category_is_read_or_left_unread(reply, expected):
+    assert category_in(reply) == expected
+
+def test_each_true_cause_takes_the_closest_free_one_above_the_threshold():
+    """The first true cause takes inferred 0 (0.9); the second cannot take it again."""
+    matches = greedy_matches([[0.9, 0.5], [0.95, 0.6]])
+    assert [(t, i, hit) for t, i, _, hit in matches] == [(0, 0, True), (1, 1, False)]
+    assert greedy_matches([[0.9], [0.8]])[1] == (1, None, 0.0, False)      # nothing left: a miss
+    assert greedy_matches([[MATCH_THRESHOLD]])[0][3] is True
+    assert greedy_matches([[MATCH_THRESHOLD - 0.01]])[0][3] is False
+
+def test_by_categories_a_shared_category_is_a_hit():
+    truth = [{"text": "stress", "category": "psychological"}, {"text": "genes", "category": "biological"}]
+    inferred = [{"text": "worry", "category": "psychological"}]
+    assert coverage_by_categories(truth, inferred)["coverage"] == 0.5
+
+class FakeServer:
+    """Classifies by keyword, embeds by keyword, and has no embedding model unless told."""
+    def __init__(self, embed=False):
+        self.embed_listed = embed
+    def ps(self):                       # the server answers
+        return []
+    def chat(self, model, messages, tools=None, **_):
+        cause = messages[-1]["content"].split('Cause: "')[1].split('"')[0]
+        category = "psychological" if "stress" in cause or "worry" in cause else "biological"
+        return ChatResponse(message=Message(role="assistant", content=category), done_reason="stop",
+                            prompt_eval_count=10, eval_count=1)
+    def list(self):
+        return type("Listed", (), {"models": [type("M", (), {"model": "nomic-embed-text:latest"})()] if self.embed_listed else []})()
+    def embed(self, model, input):
+        self.embedded = input
+        return type("Embedded", (), {"embeddings": [[1.0, 0.0] if ("stress" in t or "worry" in t) else [0.0, 1.0] for t in input]})()
+
+def with_causes(tmp_path, inferred):
+    patient = json.loads(json.dumps(PATIENT))
+    patient["belief_profile"]["b_ipq"]["causes"] = ["stress at work", "genes"]
+    r = {**report(), "causes": inferred, "causes_evidence": [{"quote": "I had to cut my hours", "turn": 1}]}
+    return write_run(tmp_path, "TEST-001_r1_20261028-000001", the_report=r), patient
+
+def test_with_embeddings_similar_causes_are_hits(tmp_path, monkeypatch):
+    server = FakeServer(embed=True)
+    monkeypatch.setattr(llm, "connect", lambda host, timeout: server)
+    run, patient = with_causes(tmp_path, ["worry about my job"])
+    result = consultation_causes(run, patient, "nomic-embed-text", has_embeddings=True)
+    assert result["method"] == "embeddings" and result["coverage"] == 0.5
+    assert result["matches"][0]["inferred"] == "worry about my job"
+    # nomic v1.5 needs its task prefix, on the profile's causes and the report's alike
+    assert server.embedded == [causes.EMBED_PREFIX + t for t in ("stress at work", "genes", "worry about my job")]
+    assert result["embed_prefix"] == causes.EMBED_PREFIX
+
+def test_without_embeddings_the_method_says_categories(tmp_path, monkeypatch):
+    monkeypatch.setattr(llm, "connect", lambda host, timeout: FakeServer(embed=False))
+    _, patient = with_causes(tmp_path, ["worry about my job"])
+    run_causes(tmp_path, {"TEST-001": patient}, "nomic-embed-text")
+    summary = causes_summary(tmp_path)
+    assert summary["methods"] == {"categories": 1} and summary["coverage"] == 0.5
+
+def test_the_classifier_runs_without_thinking_and_a_timeout_leaves_the_cause_unclassified(monkeypatch):
+    """First test, 28-10: GLM thought past the 300 s timeout on every cause."""
+    import httpx
+    sent = {}
+    class Slow:
+        def chat(self, model, messages, think=None, options=None, **_):
+            sent["think"] = think
+            raise httpx.ReadTimeout("timed out")
+    monkeypatch.setattr(llm, "connect", lambda host, timeout: Slow())
+    config = {"llm": {"host": "h", "models": {"doctor": "m"}, "num_ctx": {"doctor": 4096}, "seed": 1}}
+    assert causes.classified(["stress at work"], config, []) == [{"text": "stress at work", "category": None}]
+    assert sent["think"] is False
