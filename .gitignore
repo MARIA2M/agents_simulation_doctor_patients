@@ -9,3 +9,6 @@ papers/*.pdf
 greasy_tasks/
 docs/
 *.rst
+
+# patient profiles: kept locally, never in git
+patients/*.json
