@@ -173,7 +173,7 @@ Every command runs from the project root. There are two virtual environments:
 nodes). Every launcher starts the project's own Ollama server
 (`launchers/serve_ollama.sh`, port 11500).
 
-### Option A — one consultation
+### Option A: one consultation
 
 ```bash
 bash launchers/one_consultation/run_local.sh          # laptop
@@ -201,7 +201,7 @@ Or call `main.py` yourself:
 Each consultation leaves a folder in `runs/` with `transcript.json`, `report.json`,
 `metadata.json` and `accuracy.json`.
 
-### Option B — an experiment with GREASY (MareNostrum 5)
+### Option B: GREASY (MareNostrum 5)
 
 One task = one line = one consultation, then its ablation and its causes, in its
 own folder. The default experiment is 3 styles × 3 tools (`none`, `hint`, `notes`)
