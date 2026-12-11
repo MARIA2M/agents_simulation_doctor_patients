@@ -173,6 +173,18 @@ Every command runs from the project root. There are two virtual environments:
 nodes). Every launcher starts the project's own Ollama server
 (`launchers/serve_ollama.sh`, port 11500).
 
+### Setup
+
+```bash
+python3.12 -m venv venv-local                 # laptop; venv-hpc is the same with Python 3.9
+venv-local/bin/pip install -r requirements.txt
+ollama pull llama3.2 && ollama pull dolphin-llama3 && ollama pull nomic-embed-text
+```
+
+[Ollama](https://ollama.com) is installed apart; the models are those in
+[Models](#models). The patient profiles (`patients/*.json`) are not in git: copy
+them into `patients/` before the first run.
+
 ### Option A: one consultation
 
 ```bash
